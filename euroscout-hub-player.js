@@ -23,4 +23,12 @@ window.addEventListener('euroscout:profile-fields-updated',()=>{if(parent===wind
 window.addEventListener('euroscout:routes-ready',open);
 window.addEventListener('euroscout:catalogue-ready',open);
 window.addEventListener('euroscout:profile-opened',acknowledge);
+// Player links in an embedded profile reuse the authenticated document, even
+// if the link was copied with a standalone URL or target="_blank".
+document.addEventListener('click',e=>{
+ if(!HUB_EMBED||!window.ESAccess?.internal||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const a=e.target.closest('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href);}catch{return;}
+ if(u.origin!==location.origin||!/^#p=[a-zA-Z0-9_.:%-]+$/.test(u.hash))return;
+ e.preventDefault();e.stopImmediatePropagation();history.replaceState(null,'',location.pathname+location.search+u.hash);openFromHash(u.hash,true);
+},true);
 })();

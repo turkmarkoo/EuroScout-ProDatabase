@@ -20,3 +20,9 @@ test('availability enumerates native free agents in exactly three levels, keeps 
  pool[2].assignment='league|signed';await request();assert.equal(posts.at(-1).data.result.players.length,2);
  c.ESAccess.internal=false;await request();assert.match(posts.at(-1).data.error,/Reconnect/);assert.equal(posts.at(-1).data.result,undefined);
 });
+
+test('current NCAA stats action is authenticated, bounded, and requires numeric ESPN IDs',async()=>{
+ const {c,listeners,posts}=fixture();let calls=0;c.EuroScoutDragons.ncaaStats=(ids,season)=>{calls++;assert.equal(season,'2026/27');return ids.map(id=>({id,espnId:id,status:'ok',lines:[{team:'College',season,gp:8,ppg:12,rpg:4,apg:2}]}));};
+ const send=(ids,origin='https://dragonshub.mtscouting.com',source=c.parent)=>listeners.message({origin,source,data:{type:'dragonshub:scouting-facts',action:'ncaa-stats',ids,season:'2026/27',requestId:'ncaa'}});
+ await send(['123'],'https://invalid.test');await send(['123'],undefined,{});await send(['bad']);await send(Array.from({length:101},(_,i)=>String(i)));assert.equal(calls,0);await send(['123','123']);assert.equal(calls,1);assert.equal(posts.at(-1).data.result.players.length,1);assert.equal(posts.at(-1).data.result.players[0].lines[0].ppg,12);c.ESAccess.internal=false;await send(['123']);assert.equal(calls,1);assert.match(posts.at(-1).data.error,/Reconnect/);
+});
