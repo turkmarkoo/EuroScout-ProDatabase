@@ -31,7 +31,7 @@ function validate(data){
 }
 async function refresh(force=false){
  if(!allowed()){if(feed){feed=null;headId='';resetTeams();}return false;}
- if(pending)return pending;if(!force&&Date.now()-checked<60000)return false;checked=Date.now();
+ if(pending)return pending;if(!force&&Date.now()-checked<86400000)return false;checked=Date.now();
  pending=(async()=>{try{const head=await ESAccess.get('dragonsBoardState/current');if(!head)return false;const id=ESAccess.field(head,'snapshot');if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid private schedule pointer.');if(id===headId)return false;const next=validate(await (ESAccess.readJSONPayload?ESAccess.readJSONPayload('dragonsBoardSnapshots',id):ESAccess.readPayload('dragonsBoardSnapshots',id).then(JSON.parse)));if(!allowed())return false;feed=next;headId=id;problem='';resetTeams();return true;}catch(error){problem='Additional league schedules could not refresh. The last loaded schedules are retained.';console.warn(problem,error);return false;}})();
  try{return await pending;}finally{pending=null;}
 }

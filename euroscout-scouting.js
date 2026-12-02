@@ -16,9 +16,9 @@
  async function prepare(ids,force){
   await ready();
   if(prep)await prep;
-  if(!preparedAt||force||Date.now()-preparedAt>60000){
+  if(!preparedAt||force||Date.now()-preparedAt>86400000){
    const initial=!preparedAt&&sourceMode;
-   prep=(async()=>{if(!initial||force){await Store.refreshPrivate?.();await window.EuroScoutDragons?.refresh?.();}await window.ESFixtures?.refresh?.(false);preparedAt=Date.now();})();
+   prep=(async()=>{if(!initial||force){await Store.refreshPrivate?.();await window.EuroScoutDragons?.refresh?.(force);}await window.ESFixtures?.refresh?.(!!force);preparedAt=Date.now();})();
    try{await prep;}finally{prep=null;}
   }
   // Core European players need no NBA/G League or NCAA packs. Load only an explicitly requested missing source.

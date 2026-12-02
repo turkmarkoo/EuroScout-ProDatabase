@@ -9,7 +9,7 @@
       Empty scores mean the game has not been played. */
 (function(){
 'use strict';
-const SEASON=2026, CACHE='euroscout:fixtures:v1', TTL=6*3600*1000;
+const SEASON=2026, CACHE='euroscout:fixtures:v1', TTL=24*3600*1000;
 const LIVE=[{id:'euroleague',code:'E',name:'EuroLeague'},{id:'eurocup',code:'U',name:'EuroCup'}];
 let games=[],loadedAt=0,pending=null,state='idle',problems=[],lastRows={};
 const fold=s=>String(s||'').replace(/[đĐ]/g,'dj').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
