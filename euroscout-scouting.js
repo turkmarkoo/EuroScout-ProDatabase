@@ -2,7 +2,7 @@
 (function(){'use strict';
  const HUB='https://dragonshub.mtscouting.com',sourceMode=new URLSearchParams(location.search).get('scouting')==='1';
  const safe=v=>{if(typeof v!=='string'||!v.trim())return '';try{const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}};
- function basic(p){const b=window.ESDossierSource?.basic(p);if(!b)throw Error('Profile data is still loading.');return {id:String(p.id),canonicalId:String(gid(p)),sourceIds:b.sourceIds,name:b.name,born:b.born,height:b.height,country:b.country,position:b.position,photo:/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(b.photo||'')?b.photo:safe(b.photo),club:b.club,competitions:b.leagues||[],url:location.origin+location.pathname+'#p='+encodeURIComponent(p.id)};}
+ function basic(p){const b=window.ESDossierSource?.basic(p);if(!b)throw Error('Profile data is still loading.');return {id:String(p.id),canonicalId:String(gid(p)),sourceIds:b.sourceIds,name:b.name,born:b.born,height:b.height,country:b.country,position:b.position,projection:b.projection||'',projectionAutomatic:b.projectionAutomatic!==false,photo:/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(b.photo||'')?b.photo:safe(b.photo),club:b.club,competitions:b.leagues||[],url:location.origin+location.pathname+'#p='+encodeURIComponent(p.id)};}
  function facts(id,season){
   const p=player(id)||assignPool().find(x=>gid(x)===id);if(!p)return {id,status:'unavailable'};
   const b=basic(p),rows=ESQuickStats.distinctLines(personLines(p).filter(x=>!isOtherLeague(leagueOf(x)?.meta)&&ESQuickStats.seasonOf(x)===season&&Number(x.g)>0));
