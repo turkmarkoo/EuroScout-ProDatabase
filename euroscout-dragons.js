@@ -305,13 +305,17 @@ function connectData(raw,data){
  window.dispatchEvent?.(new Event('euroscout-dragons'));
  return result;
 }
+let preloadJob=null;
+function preload(){
+ if(!reader())return Promise.resolve(null);if(feed)return Promise.resolve(feed);if(preloadJob)return preloadJob;
+ // The current results and supplemental schedules are independent protected reads.
+ preloadJob=Promise.all([(async()=>{const head=await ESAccess.get('dragonsDataState/current');if(!head)return null;const id=ESAccess.field(head,'snapshot');if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid statistics snapshot pointer.');const data=await (ESAccess.readJSONPayload?ESAccess.readJSONPayload('dragonsDataSnapshots',id):ESAccess.readPayload('dragonsDataSnapshots',id).then(JSON.parse));lastSnapshot=id;return Object.assign(valid(data),{_sourceLabel:'cloud snapshot'});})(),window.ESPrivateFixtures?.refresh()]).then(([data])=>data).catch(error=>{preloadJob=null;problem='Dragons Data could not load. Existing EuroScout data is unchanged.';console.warn(problem,error);return null;});
+ return preloadJob;
+}
 async function apply(raw){
  if(!reader())return raw;
- await window.ESPrivateFixtures?.refresh();
- if(feed)return connectData(raw,supplement(feed));
- const cloud=async()=>{const head=await ESAccess.get('dragonsDataState/current');if(!head)return null;const id=ESAccess.field(head,'snapshot');if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid statistics snapshot pointer.');return Object.assign(valid(JSON.parse(await ESAccess.readPayload('dragonsDataSnapshots',id))),{_sourceLabel:'cloud snapshot'});};
- try{const data=await cloud();if(data)return reader()?connectData(raw,supplement(data)):raw;}
- catch(error){problem='Dragons Data could not load. Existing EuroScout data is unchanged.';console.warn(problem,error);}
+ const data=await preload();if(data)return reader()?connectData(raw,supplement(data)):raw;
+
  if(window.EUROSCOUT_ESTLAT_ROSTERS){
   const result={...raw,leagues:(raw.leagues||[]).map(league=>({...league,players:[...(league.players||[])],teams:[...(league.teams||[])]}))};
   window.EuroScoutLeagueRosters?.apply(result,[]);
@@ -323,7 +327,7 @@ let refreshJob=null,lastSourceCheck=0,lastSnapshot='';
 async function refresh(){
  if(!reader()||typeof STATE==='undefined'||!STATE.data)return false;
  if(refreshJob)return refreshJob;if(Date.now()-lastSourceCheck<60000)return false;lastSourceCheck=Date.now();
- refreshJob=(async()=>{const head=await ESAccess.get('dragonsDataState/current');if(!head)return false;const id=ESAccess.field(head,'snapshot');if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid statistics snapshot pointer.');const changed=await window.ESPrivateFixtures?.refresh();if(id===lastSnapshot&&!changed)return false;const data=supplement(id===lastSnapshot&&feed?feed:Object.assign(valid(JSON.parse(await ESAccess.readPayload('dragonsDataSnapshots',id))),{_sourceLabel:'cloud snapshot'}));if(!reader())return false;lastSnapshot=id;if(data.generated&&data.generated===feed?.generated&&data._privateVersion===feed?._privateVersion)return false;const rostersChanged=data.plkRosters?.checked!==feed?.plkRosters?.checked||data.nordicRosters?.map(p=>p.checked).join('|')!==feed?.nordicRosters?.map(p=>p.checked).join('|')||data.leagueRosters?.map(p=>p.checked).join('|')!==feed?.leagueRosters?.map(p=>p.checked).join('|');const previousClubPairs=JSON.stringify([...verifiedClubPairs]);STATE.data=connectData(STATE.data,data);if(rostersChanged||previousClubPairs!==JSON.stringify([...verifiedClubPairs])){DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;PLAYER_BY_NAME=null;}STATE._idx=null;seasonPoolCache=null;rebuildLinks();applyOverrides();finish(STATE.data);return true;})();try{return await refreshJob;}finally{refreshJob=null;}
+ refreshJob=(async()=>{const head=await ESAccess.get('dragonsDataState/current');if(!head)return false;const id=ESAccess.field(head,'snapshot');if(!/^[a-f0-9]{32}$/.test(id||''))throw Error('Invalid statistics snapshot pointer.');const changed=await window.ESPrivateFixtures?.refresh();if(id===lastSnapshot&&!changed)return false;const data=supplement(id===lastSnapshot&&feed?feed:Object.assign(valid(await (ESAccess.readJSONPayload?ESAccess.readJSONPayload('dragonsDataSnapshots',id):ESAccess.readPayload('dragonsDataSnapshots',id).then(JSON.parse))),{_sourceLabel:'cloud snapshot'}));if(!reader())return false;lastSnapshot=id;if(data.generated&&data.generated===feed?.generated&&data._privateVersion===feed?._privateVersion)return false;const rostersChanged=data.plkRosters?.checked!==feed?.plkRosters?.checked||data.nordicRosters?.map(p=>p.checked).join('|')!==feed?.nordicRosters?.map(p=>p.checked).join('|')||data.leagueRosters?.map(p=>p.checked).join('|')!==feed?.leagueRosters?.map(p=>p.checked).join('|');const previousClubPairs=JSON.stringify([...verifiedClubPairs]);STATE.data=connectData(STATE.data,data);if(rostersChanged||previousClubPairs!==JSON.stringify([...verifiedClubPairs])){DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;PLAYER_BY_NAME=null;}STATE._idx=null;seasonPoolCache=null;rebuildLinks();applyOverrides();finish(STATE.data);return true;})();try{return await refreshJob;}finally{refreshJob=null;}
 }
 // Small, authenticated projections for the Hub's visible NCAA page. Use sport-
 // scoped ESPN IDs directly, never the generic name matcher or a private report.
@@ -353,5 +357,5 @@ function finish(raw){
  for(const league of raw.leagues||[])for(const player of league.players||[])if(player.statisticsCoverage?.partial)for(const key of ['astto','ts','efg','ftr','r3a','pps','pts40','reb40','ast40','stl40','blk40','tov40'])player[key]=null;
  renderBadge();
 }
-window.EuroScoutDragons={apply,refresh,ncaaStats,generated:()=>feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
+window.EuroScoutDragons={apply,preload,refresh,ncaaStats,generated:()=>feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
 })();

@@ -17,7 +17,7 @@
   await ready();
   if(prep)await prep;
   if(!preparedAt||force||Date.now()-preparedAt>60000){
-   const initial=!preparedAt;
+   const initial=!preparedAt&&sourceMode;
    prep=(async()=>{if(!initial||force){await Store.refreshPrivate?.();await window.EuroScoutDragons?.refresh?.();}await window.ESFixtures?.refresh?.(false);preparedAt=Date.now();})();
    try{await prep;}finally{prep=null;}
   }
@@ -45,7 +45,7 @@
   return out.sort((a,b)=>['EuroLeague','EuroCup','Top Level'].indexOf(a.projection)-['EuroLeague','EuroCup','Top Level'].indexOf(b.projection)||a.name.localeCompare(b.name));
  }
  window.addToBalkanList=function(id){const p=player(id||CURRENT);if(!p)return;const data=basic(p);if(window.parent!==window&&HUB_EMBED){parent.postMessage({type:'dragonshub:balkan-add',player:data,requestId:'balkan-'+crypto.randomUUID()},HUB);return;}const url=new URL(HUB);url.searchParams.set('balkanPlayer',p.id);url.hash='/scouting/balkan';window.open(url.href,'_blank','noopener');};
- window.addEventListener('message',async e=>{const m=e.data;if(e.origin!==HUB||e.source!==parent)return;if(m?.type==='dragonshub:balkan-add-result'){if(m.error)toast(m.error);return;}if(!sourceMode||m?.type!=='dragonshub:scouting-facts'||typeof m.requestId!=='string'||m.requestId.length>100||m.season!=='2026/27')return;
+ window.addEventListener('message',async e=>{const m=e.data;if(e.origin!==HUB||e.source!==parent)return;if(m?.type==='dragonshub:balkan-add-result'){if(m.error)toast(m.error);return;}if(m?.type!=='dragonshub:scouting-facts'||typeof m.requestId!=='string'||m.requestId.length>100||m.season!=='2026/27')return;
   const inventory=m.action==='availability',college=m.action==='ncaa-stats';
   if(college){if(!Array.isArray(m.ids)||m.ids.length>100||!m.ids.every(id=>typeof id==='string'&&/^\d{1,15}$/.test(id)))return;
    try{await prepare([],m.force===true);if(!ESAccess.internal)throw Error('The account changed.');const players=EuroScoutDragons.ncaaStats([...new Set(m.ids)],m.season);parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,result:{players,generated:EuroScoutDragons.generated(),checkedAt:new Date().toISOString()}},HUB);}catch(error){parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,error:error.message},HUB);}return;}
