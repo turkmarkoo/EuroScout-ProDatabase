@@ -18,15 +18,19 @@ async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtl
 async function payloadBytes(root,id){const meta=await get(root+'/'+id),count=Number(field(meta,'chunks'));if(!meta||!Number.isInteger(count)||count<1||count>300)throw Error('Private data setup is incomplete.');const chunks=new Array(count);for(let i=0;i<count;i+=18)await Promise.all(Array.from({length:Math.min(18,count-i)},async(_,j)=>{const doc=await get(root+'/'+id+'/chunks/'+(i+j));if(!doc)throw Error('Protected data chunk missing.');chunks[i+j]=Uint8Array.from(atob(field(doc,'content')),x=>x.charCodeAt(0));}));const bytes=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let pos=0;chunks.forEach(x=>{bytes.set(x,pos);pos+=x.length;});if(await digest(bytes)!==field(meta,'sha256'))throw Error('Protected data integrity check failed.');return bytes;}
 async function readPayload(root,id){const bytes=await payloadBytes(root,id);return new TextDecoder().decode(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
 async function readJSONPayload(root,id){
- if(new URLSearchParams(location.search).get('scouting')!=='1'||typeof Worker!=='function')return JSON.parse(await readPayload(root,id));
+ if(typeof Worker!=='function')return JSON.parse(await readPayload(root,id));
  const bytes=await payloadBytes(root,id);
+ return decodeJSON(bytes,true);
+}
+api.readResponseJSON=async response=>typeof Worker==='function'?decodeJSON(new Uint8Array(await response.arrayBuffer()),false):response.json();
+function decodeJSON(bytes,gzip){
  return new Promise((resolve,reject)=>{
-  const worker=new Worker('euroscout-payload-worker.js?v=20261202-balkan-fast');
+  const worker=new Worker('euroscout-payload-worker.js?v=20261202-profile-performance');
   const finish=(error,value)=>{clearTimeout(timer);worker.terminate();error?reject(error):resolve(value);};
-  const timer=setTimeout(()=>finish(Error('Protected data decoding timed out. Retry the list.')),30000);
+  const timer=setTimeout(()=>finish(Error('Protected data decoding timed out. Retry the database.')),30000);
   worker.onmessage=e=>e.data?.error?finish(Error(e.data.error)):finish(null,e.data.value);
-  worker.onerror=()=>finish(Error('Protected data could not be decoded. Retry the list.'));
-  worker.postMessage(bytes.buffer,[bytes.buffer]);
+  worker.onerror=()=>finish(Error('Protected data could not be decoded. Retry the database.'));
+  worker.postMessage({bytes:bytes.buffer,gzip},[bytes.buffer]);
  });
 }
 
@@ -34,8 +38,8 @@ async function writePayload(root,id,data){const bytes=new Uint8Array(await new R
 async function hydrate(snapshot,lazySeed=false){
  if(snapshot.schema!==1||!snapshot.records||!snapshot.appData)throw Error('Invalid private snapshot.');
  if(snapshot.seedSnapshot){
-  seedSnapshot=snapshot.seedSnapshot;
-  const load=async()=>{const seed=await readJSONPayload('euroscoutSnapshots',snapshot.seedSnapshot);if(seed.schema!==1||!seed.seeds||!seed.core)throw Error('Invalid private seed snapshot.');return seed;};
+  const previous=seedSnapshot;seedSnapshot=snapshot.seedSnapshot;
+  const load=async()=>{if(previous===snapshot.seedSnapshot&&api.state?.seedSnapshot===previous&&api.state.core&&api.state.seeds)return {schema:1,core:api.state.core,seeds:api.state.seeds};const seed=await readJSONPayload('euroscoutSnapshots',snapshot.seedSnapshot);if(seed.schema!==1||!seed.seeds||!seed.core)throw Error('Invalid private seed snapshot.');return seed;};
   if(lazySeed){
    const ref=snapshot.seedSnapshot;
    api.seedReady=load().then(seed=>{if(api.state&&api.state.seedSnapshot===ref)api.state={...api.state,seeds:seed.seeds,core:seed.core};window.dispatchEvent(new CustomEvent('es-seed-ready',{detail:seed}));return seed;});

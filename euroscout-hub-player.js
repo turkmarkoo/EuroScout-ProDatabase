@@ -2,7 +2,7 @@
 (function(){'use strict';
 const HUB='https://dragonshub.mtscouting.com';let pending=null;
 function matches(id){if(typeof CURRENT==='undefined'||!DRAWER_OPEN)return false;const p=player(CURRENT);return !!p&&[p.id,...(p._grp||[]).map(x=>x.id)].includes(id);}
-function acknowledge(){if(!pending||!matches(pending.id))return;if(pending.edit&&Store.canEdit())window.EuroScoutEditPlayerV2?.open(CURRENT);parent.postMessage({type:'euroscout:player-opened',id:pending.id,requestId:pending.requestId},HUB);pending=null;}
+function acknowledge(){if(!pending||!matches(pending.id))return;const target=pending;pending=null;if(target.edit&&Store.canEdit())window.EuroScoutEditPlayerV2?.open(CURRENT);parent.postMessage({type:'euroscout:player-opened',id:target.id,requestId:target.requestId},HUB);}
 function open(){
  if(!pending||!window.EuroScoutPlayerRoutesReady||!window.ESAccess?.internal)return;
  if(location.hash!=='#p='+encodeURIComponent(pending.id)){parent.postMessage({type:'euroscout:player-cancelled',id:pending.id,requestId:pending.requestId},HUB);pending=null;return;}

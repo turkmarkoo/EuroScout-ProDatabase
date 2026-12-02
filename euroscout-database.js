@@ -9,10 +9,10 @@
   let signalEvidenceJob=null,signalEvidenceState='idle',signalEvidenceError='';
   let rosterJob=null,rosterError='';
   function ensureRosterDatabase(){
-    if(!coreCatalogueSettled||STATE._extraDone||rosterJob||rosterError)return;
+    if(!coreCatalogueSettled||STATE._extraDone||rosterJob||rosterError||DRAWER_OPEN||/^#p=/.test(location.hash)||window.ESHubParked||document.querySelector('#modal.open'))return;
     // Paint the current catalogue before parsing and integrating the extra rosters.
     rosterJob=new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
-      .then(()=>STATE.view==='scout'&&loadExtraLeagues())
+      .then(()=>STATE.view==='scout'&&!DRAWER_OPEN&&!/^#p=/.test(location.hash)&&!window.ESHubParked&&!document.querySelector('#modal.open')&&loadExtraLeagues())
       .catch(e=>{rosterError=e.message||'US rosters could not load.';if(STATE.view==='scout')renderScout();})
       .finally(()=>{rosterJob=null;});
   }
