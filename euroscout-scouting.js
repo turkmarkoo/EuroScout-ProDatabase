@@ -1,0 +1,21 @@
+/* Read-only native profile facts for DragonsHub's Balkan list. No scouting notes are exported. */
+(function(){'use strict';
+ const HUB='https://dragonshub.mtscouting.com',sourceMode=new URLSearchParams(location.search).get('scouting')==='1';
+ const safe=v=>{if(typeof v!=='string'||!v.trim())return '';try{const u=new URL(v,location.href);return /^https?:$/.test(u.protocol)?u.href:'';}catch{return '';}};
+ function basic(p){const b=window.ESDossierSource?.basic(p);if(!b)throw Error('Profile data is still loading.');return {id:String(p.id),canonicalId:String(gid(p)),sourceIds:b.sourceIds,name:b.name,born:b.born,height:b.height,country:b.country,position:b.position,photo:/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(b.photo||'')?b.photo:safe(b.photo),club:b.club,competitions:b.leagues||[],url:location.origin+location.pathname+'#p='+encodeURIComponent(p.id)};}
+ function facts(id,season){
+  const p=player(id)||assignPool().find(x=>gid(x)===id);if(!p)return {id,status:'unavailable'};
+  const b=basic(p),rows=ESQuickStats.distinctLines(personLines(p).filter(x=>!isOtherLeague(leagueOf(x)?.meta)&&ESQuickStats.seasonOf(x)===season&&Number(x.g)>0));
+  const stats=rows.map(x=>({competition:ESQuickStats.competitionOf(x).name,club:ESQuickStats.clubNameOf(x),season,g:x.g,mpg:x.mpg,ppg:x.ppg,rpg:x.rpg,apg:x.apg,sourceUpdatedAt:x._dragonsData?EuroScoutDragons.generated():leagueOf(x)?.meta?.updatedAt||''}));
+  let nextGame=null;const key=effective26(p),club=key&&!isStatus(key)?clubByKey(key):null,today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Ljubljana'}).format(new Date());
+  if(club){const games=(window.ESFixtures?.forTeam(canonKey(key))||[]).filter(g=>g.date>=today&&!g.played&&!/cancel|postpon|final/i.test(g.status||'')).sort((a,b)=>(a.date+' '+(a.time||'23:59')).localeCompare(b.date+' '+(b.time||'23:59'))),g=games[0];if(g)nextGame={id:g.id,date:g.date,time:g.time,home:g.home?.name,away:g.away?.name,competition:g.compName||g.comp,url:safe(g.url||g.sourceUrl||g.source_url||g.live)};}
+  return {...b,id,status:'ok',stats,nextGame};
+ }
+ async function ready(){await window.ESAccess?.ready;if(!window.ESAccess?.internal)throw Error('Reconnect through DragonsHub.');const start=Date.now();while(!window.EuroScoutCatalogueReady){if(Date.now()-start>90000)throw Error('Pro Database is still loading. Retry shortly.');await new Promise(r=>setTimeout(r,150));}}
+ window.addToBalkanList=function(id){const p=player(id||CURRENT);if(!p)return;const data=basic(p);if(window.parent!==window&&HUB_EMBED){parent.postMessage({type:'dragonshub:balkan-add',player:data,requestId:'balkan-'+crypto.randomUUID()},HUB);return;}const url=new URL(HUB);url.searchParams.set('balkanPlayer',p.id);url.hash='/scouting/balkan';window.open(url.href,'_blank','noopener');};
+ window.addEventListener('message',async e=>{const m=e.data;if(e.origin!==HUB||e.source!==parent)return;if(m?.type==='dragonshub:balkan-add-result'){if(m.error)toast(m.error);return;}if(!sourceMode||m?.type!=='dragonshub:scouting-facts'||typeof m.requestId!=='string'||m.requestId.length>100||!Array.isArray(m.ids)||m.ids.length>100||!m.ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=180)||m.season!=='2026/27')return;
+  try{await ready();await Store.refreshPrivate?.();await window.loadExtraLeagues?.();rebuildLinks();applyOverrides();await window.EuroScoutDragons?.refresh?.();await window.ESFixtures?.refresh?.(false);if(!ESAccess.internal)throw Error('The account changed.');parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,result:{players:[...new Set(m.ids)].map(id=>facts(id,m.season)),generated:window.EuroScoutDragons?.generated?.()||'',checkedAt:new Date().toISOString()}},HUB);}catch(error){parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,error:error.message},HUB);}
+ });
+ if(sourceMode)document.documentElement.classList.add('scouting-source-mode');
+ window.ESScoutingSource={basic,facts};
+})();
