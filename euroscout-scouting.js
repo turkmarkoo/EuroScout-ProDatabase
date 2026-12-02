@@ -12,9 +12,23 @@
   return {...b,id,status:'ok',stats,nextGame};
  }
  async function ready(){await window.ESAccess?.ready;if(!window.ESAccess?.internal)throw Error('Reconnect through DragonsHub.');const start=Date.now();while(!window.EuroScoutCatalogueReady){if(Date.now()-start>90000)throw Error('Pro Database is still loading. Retry shortly.');await new Promise(r=>setTimeout(r,150));}}
+ let prep=null,preparedAt=0;
+ async function prepare(ids,force){
+  await ready();
+  if(prep)await prep;
+  if(!preparedAt||force||Date.now()-preparedAt>60000){
+   const initial=!preparedAt;
+   prep=(async()=>{if(!initial||force){await Store.refreshPrivate?.();await window.EuroScoutDragons?.refresh?.();}await window.ESFixtures?.refresh?.(false);preparedAt=Date.now();})();
+   try{await prep;}finally{prep=null;}
+  }
+  // Core European players need no NBA/G League or NCAA packs. Load only an explicitly requested missing source.
+  const missing=ids.filter(id=>!player(id)&&!assignPool().some(p=>String(gid(p))===id));
+  for(const scope of [...new Set(missing.flatMap(id=>/^ncaa/i.test(id)?['ncaa']:/^(nba|gleague)/i.test(id)?['pro']:[]))])await window.loadExtraLeagues?.(scope);
+  if(missing.length){rebuildLinks();applyOverrides();}
+ }
  window.addToBalkanList=function(id){const p=player(id||CURRENT);if(!p)return;const data=basic(p);if(window.parent!==window&&HUB_EMBED){parent.postMessage({type:'dragonshub:balkan-add',player:data,requestId:'balkan-'+crypto.randomUUID()},HUB);return;}const url=new URL(HUB);url.searchParams.set('balkanPlayer',p.id);url.hash='/scouting/balkan';window.open(url.href,'_blank','noopener');};
  window.addEventListener('message',async e=>{const m=e.data;if(e.origin!==HUB||e.source!==parent)return;if(m?.type==='dragonshub:balkan-add-result'){if(m.error)toast(m.error);return;}if(!sourceMode||m?.type!=='dragonshub:scouting-facts'||typeof m.requestId!=='string'||m.requestId.length>100||!Array.isArray(m.ids)||m.ids.length>100||!m.ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=180)||m.season!=='2026/27')return;
-  try{await ready();await Store.refreshPrivate?.();await window.loadExtraLeagues?.();rebuildLinks();applyOverrides();await window.EuroScoutDragons?.refresh?.();await window.ESFixtures?.refresh?.(false);if(!ESAccess.internal)throw Error('The account changed.');parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,result:{players:[...new Set(m.ids)].map(id=>facts(id,m.season)),generated:window.EuroScoutDragons?.generated?.()||'',checkedAt:new Date().toISOString()}},HUB);}catch(error){parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,error:error.message},HUB);}
+  try{await prepare(m.ids,m.force===true);if(!ESAccess.internal)throw Error('The account changed.');parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,result:{players:[...new Set(m.ids)].map(id=>facts(id,m.season)),generated:window.EuroScoutDragons?.generated?.()||'',checkedAt:new Date().toISOString()}},HUB);}catch(error){parent.postMessage({type:'euroscout:scouting-facts',requestId:m.requestId,error:error.message},HUB);}
  });
  if(sourceMode)document.documentElement.classList.add('scouting-source-mode');
  window.ESScoutingSource={basic,facts};
