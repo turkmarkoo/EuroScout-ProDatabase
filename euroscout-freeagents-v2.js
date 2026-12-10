@@ -12,6 +12,46 @@ function columns(value){const picked=Array.isArray(value)?value:DEFAULT_COLUMNS;
 const old=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch{return {};}})();
 const ui={initialized:!!old.initialized,dataset:DATASETS.some(x=>x[0]===old.dataset)?old.dataset:'all',view:'table',collapsed:!!old.collapsed,compact:true,more:!!old.more,railScroll:0,tableX:0,notice:old.notice!==false,sidebarTab:'filters',phoneOpen:false,positions:Array.isArray(old.positions)?old.positions:[],availabilityVersion:1,availability:old.availabilityVersion===1&&Array.isArray(old.availability)?old.availability:['available'],columns:columns(old.columns),columnsOpen:false,openFilter:'',multiQuery:{},visible:SIZE,scrollTop:0,selected:new Set()};
 let extraLoading=false,observer=null,tableResize=null,timer=null;
+let profileSequence=null;
+function openFromList(id,rows){
+ // Capture the complete filtered order, including rows not painted yet.
+ // Background stats refreshes must not reshuffle an active browsing session.
+ profileSequence={ids:rows.map(x=>x.p.id)};
+ openProfile(id);
+}
+function sequenceIndex(p){
+ if(!profileSequence||PROFILE_RETURN?.view!=='freeagents')return -1;
+ const ids=new Set([p.id,...(p._grp||[]).map(x=>x.id)]);
+ return profileSequence.ids.findIndex(id=>ids.has(id));
+}
+function sequenceNeighbor(index,step){
+ const ids=profileSequence.ids;
+ for(let i=index+step;i>=0&&i<ids.length;i+=step)if(player(ids[i]))return ids[i];
+ return null;
+}
+function mountProfileNavigation(p,host){
+ const index=sequenceIndex(p);if(index<0)return;
+ const nav=esEl('div','fa2-profile-navigation');nav.setAttribute('role','group');nav.setAttribute('aria-label','Browse filtered free agents');
+ const previous=sequenceNeighbor(index,-1),next=sequenceNeighbor(index,1);
+ const go=(id,step)=>{
+  if(!id)return;
+  const tab=ES.tab;
+  // Keep Back pointed at the list rather than adding every adjacent profile to history.
+  openProfile(id,true);
+  esSelectTab(tab);
+  try{history.replaceState({p:CURRENT},'',location.pathname+location.search+'#p='+encodeURIComponent(CURRENT));}catch(e){}
+  const preferred=document.getElementById(step<0?'fa2PreviousPlayer':'fa2NextPlayer');
+  (preferred&&!preferred.disabled?preferred:document.getElementById(step<0?'fa2NextPlayer':'fa2PreviousPlayer'))?.focus();
+ };
+ const button=(label,id,step,buttonId)=>{
+  const b=esButton(label,()=>go(id,step));b.id=buttonId;b.disabled=!id;
+  b.title=id?player(id).name:(step<0?'First player in this list':'Last player in this list');
+  b.setAttribute('aria-label',label+(id?': '+player(id).name:''));return b;
+ };
+ const count=esEl('span','fa2-profile-count','Free agents · '+(index+1)+' of '+profileSequence.ids.length);count.setAttribute('aria-live','polite');
+ nav.append(button('← Previous player',previous,-1,'fa2PreviousPlayer'),count,button('Next player →',next,1,'fa2NextPlayer'));
+ host.appendChild(nav);
+}
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const attr=h,fmt=n=>Number(n||0).toLocaleString(),num=(n,d=1)=>n==null||!Number.isFinite(Number(n))?'—':Number(n).toFixed(d);
 const f=()=>EuroScoutMarket.filters;
@@ -55,12 +95,12 @@ function renderResults(rows){const viewport=document.getElementById('fa2Viewport
 function render(){init();f().status='candidates';f().q='';for(const key of ['league','country','arch'])if(!Array.isArray(f()[key]))f()[key]=f()[key]?[f()[key]]:[];ui.view='table';ui.compact=true;ui.columns=columns(ui.columns);tableResize?.disconnect();STATE.view='freeagents';STATE.teamsMode='next';document.body.classList.add('fa2-active');if(!(STATE.data?.leagues||[]).some(x=>x.meta.id==='nba')&&!extraLoading){extraLoading=true;loadExtraLeagues('pro').then(()=>{extraLoading=false;if(STATE.view==='freeagents')render();}).catch(()=>{extraLoading=false;});}
  const all=allRows(),eligibleRows=eligible(all),shown=byDataset(eligibleRows,ui.dataset),groups=Object.fromEntries(DATASETS.map(([k])=>[k,byDataset(eligibleRows,k).length])),last=EuroScoutMarket.feed.date||'',app=document.getElementById('app');
  app.innerHTML='<div class="fa2-page'+(ui.collapsed?' collapsed':'')+(ui.compact?' compact':'')+(ui.phoneOpen?' phone-open':'')+'">'+filterSidebar(all)+'<main class="fa2-main"><div class="fa2-header"><div><h1>Free Agents <span>2026/27</span></h1><p>Shows reported or manually marked availability by default. Use Availability filters to review departures or unverified players.</p></div>'+statHead()+'</div><div class="fa2-datasets"><div class="fa2-dataset-tabs">'+DATASETS.map(([k,label])=>'<button data-dataset="'+k+'"'+(ui.dataset===k?' class="active"':'')+'><span class="fa2-tab-icon '+k+'" aria-hidden="true">'+DATASET_ICONS[k]+'</span>'+h(label)+' <small>'+fmt(groups[k])+'</small></button>').join('')+'</div><span class="fa2-dataset-note">Recruitment candidates · NCAA excluded</span><div class="fa2-dataset-actions"><button id="fa2Export">⇩ Export</button><button id="fa2SaveTop" class="fa2-primary">☆ Save search</button></div></div>'+(ui.notice?'<div class="fa2-reminder" role="status"><span>♧ &nbsp; Always confirm a player’s current status before contacting. Information may change quickly.</span><button id="fa2Dismiss" aria-label="Dismiss reminder">×</button></div>':'')+'<div class="fa2-toolbar"><button id="fa2PhoneFilters">☷ Filters</button><div class="fa2-sort-group"><strong>'+fmt(shown.length)+' players</strong><label>Sort by <select id="fa2Sort">'+[['grade','Stats grade'],['apg','Assists per game'],['ppg','Points per game'],['rpg','Rebounds per game'],['age','Age'],['height','Height'],['name','Player name'],['checked','Recently checked']].map(([v,l])=>'<option value="'+v+'"'+(f().sort===v?' selected':'')+'>'+l+'</option>').join('')+'</select></label><button id="fa2Direction" title="Reverse sort">↕</button></div><div class="fa2-view-group"><button type="button" id="fa2Columns">☷ Edit columns</button></div></div>'+(ui.view==='table'?'<div class="fa2-xscroll" id="fa2Xscroll" aria-label="Scroll table columns horizontally"><div id="fa2Xspan"></div></div>':'')+'<div id="fa2Viewport" class="fa2-viewport">'+(ui.view==='cards'?'<div class="fa2-card-grid" id="fa2Rows"></div>':'<div class="fa2-table-wrap"><table class="fa2-table"><thead><tr><th class="fa2-select"><input type="checkbox" id="fa2SelectAll" aria-label="Select visible players"></th>'+ui.columns.map(k=>'<th data-col="'+k+'">'+COLUMN_LABELS[k]+'</th>').join('')+'<th>Actions</th></tr></thead><tbody id="fa2Rows"></tbody></table></div>')+'<div id="fa2Sentinel" class="fa2-sentinel"></div></div></main>'+columnDialog()+'</div>';
- document.getElementById('fa2Total').textContent=fmt(shown.length);document.getElementById('fa2Researched').textContent=fmt(shown.filter(x=>x.e.checked||x.market.verified).length);document.getElementById('fa2Shortlisted').textContent=fmt(shown.filter(x=>isWatched(x.p)).length);renderResults(shown);bind(app);const rail=document.querySelector('.fa2-rail-body');if(rail)rail.scrollTop=ui.railScroll;const viewport=document.getElementById('fa2Viewport'),bar=document.getElementById('fa2Xscroll'),span=document.getElementById('fa2Xspan');if(bar&&span&&viewport){const size=()=>{span.style.width=viewport.scrollWidth+'px';};size();bar.scrollLeft=ui.tableX;viewport.scrollLeft=ui.tableX;bar.onscroll=()=>{viewport.scrollLeft=bar.scrollLeft;ui.tableX=bar.scrollLeft;};viewport.addEventListener('scroll',()=>{if(bar.scrollLeft!==viewport.scrollLeft)bar.scrollLeft=viewport.scrollLeft;ui.tableX=viewport.scrollLeft;},{passive:true});if(window.ResizeObserver){tableResize=new ResizeObserver(size);tableResize.observe(viewport);tableResize.observe(viewport.querySelector('.fa2-table'));}}
+ document.getElementById('fa2Total').textContent=fmt(shown.length);document.getElementById('fa2Researched').textContent=fmt(shown.filter(x=>x.e.checked||x.market.verified).length);document.getElementById('fa2Shortlisted').textContent=fmt(shown.filter(x=>isWatched(x.p)).length);renderResults(shown);bind(app,shown);const rail=document.querySelector('.fa2-rail-body');if(rail)rail.scrollTop=ui.railScroll;const viewport=document.getElementById('fa2Viewport'),bar=document.getElementById('fa2Xscroll'),span=document.getElementById('fa2Xspan');if(bar&&span&&viewport){const size=()=>{span.style.width=viewport.scrollWidth+'px';};size();bar.scrollLeft=ui.tableX;viewport.scrollLeft=ui.tableX;bar.onscroll=()=>{viewport.scrollLeft=bar.scrollLeft;ui.tableX=bar.scrollLeft;};viewport.addEventListener('scroll',()=>{if(bar.scrollLeft!==viewport.scrollLeft)bar.scrollLeft=viewport.scrollLeft;ui.tableX=viewport.scrollLeft;},{passive:true});if(window.ResizeObserver){tableResize=new ResizeObserver(size);tableResize.observe(viewport);tableResize.observe(viewport.querySelector('.fa2-table'));}}
 }
 function rerender(reset=false){const pageY=window.scrollY,rail=document.querySelector('.fa2-rail-body'),list=document.querySelector('.fa2-column-list');if(rail)ui.railScroll=rail.scrollTop;if(list)ui.columnScroll=list.scrollTop;if(reset){ui.scrollTop=0;ui.visible=SIZE;ui.tableX=0;}save();render();const nextList=document.querySelector('.fa2-column-list');if(nextList)nextList.scrollTop=ui.columnScroll||0;window.scrollTo(0,pageY);}
 function setRange(key,val){const [base,bound]=key.endsWith('Min')?[key.slice(0,-3),'Min']:[key.slice(0,-3),'Max'];const min=base==='age'?16:150,max=base==='age'?45:235;let next=Math.max(min,Math.min(max,Number(val)||min));const other=Number(f()[base+(bound==='Min'?'Max':'Min')]|| (bound==='Min'?max:min));if(bound==='Min')next=Math.min(next,other);else next=Math.max(next,other);f()[key]=String(next);}
-function bind(app){app.onclick=e=>{const summary=e.target.closest('.fa2-multi summary');if(summary&&app.contains(summary)){const panel=summary.closest('[data-multi-panel]');ui.openFilter=panel.open?'':panel.dataset.multiPanel;return;}const b=e.target.closest('button');if(!b||!app.contains(b))return;
-  if(b.dataset.open){e.preventDefault();e.stopPropagation();openProfile(b.dataset.open);return;}
+function bind(app,rows){app.onclick=e=>{const summary=e.target.closest('.fa2-multi summary');if(summary&&app.contains(summary)){const panel=summary.closest('[data-multi-panel]');ui.openFilter=panel.open?'':panel.dataset.multiPanel;return;}const b=e.target.closest('button');if(!b||!app.contains(b))return;
+  if(b.dataset.open){e.preventDefault();e.stopPropagation();openFromList(b.dataset.open,rows);return;}
   if(b.dataset.star){const id=b.dataset.star;toggleTag(id,WATCH_TAG).then(()=>rerender());return;}
   if(b.dataset.compare){toggleCompare(b.dataset.compare);rerender();return;}
   if(b.dataset.dataset){ui.dataset=b.dataset.dataset;rerender(true);return;}
@@ -74,5 +114,5 @@ function bind(app){app.onclick=e=>{const summary=e.target.closest('.fa2-multi su
  app.onchange=e=>{const t=e.target;if(t.dataset.position){ui.positions=t.checked?[...new Set([...ui.positions,t.dataset.position])]:ui.positions.filter(x=>x!==t.dataset.position);rerender(true);}else if(t.dataset.availability){ui.availability=t.checked?[...new Set([...ui.availability,t.dataset.availability])]:ui.availability.filter(x=>x!==t.dataset.availability);rerender(true);}else if(t.dataset.multi){const key=t.dataset.multi,active=Array.isArray(f()[key])?f()[key]:[];f()[key]=t.checked?[...new Set([...active,t.value])]:active.filter(x=>x!==t.value);ui.openFilter=key;rerender(true);}else if(t.dataset.level){f().level=t.checked?[...new Set([...(f().level||[]),t.dataset.level])]:f().level.filter(x=>x!==t.dataset.level);rerender(true);}else if(t.dataset.column){if(MANDATORY_COLUMNS.includes(t.dataset.column)){t.checked=true;return;}ui.columns=columns(t.checked?[...ui.columns,t.dataset.column]:ui.columns.filter(x=>x!==t.dataset.column));rerender();}else if(t.dataset.select){t.checked?ui.selected.add(t.dataset.select):ui.selected.delete(t.dataset.select);}else if(t.id==='fa2SelectAll'){app.querySelectorAll('[data-select]').forEach(x=>{x.checked=t.checked;t.checked?ui.selected.add(x.dataset.select):ui.selected.delete(x.dataset.select);});}else if(t.dataset.field){if(t.dataset.field==='gamesMin'||t.dataset.field==='minutesMin')f()[t.dataset.field]=t.value===''?'':String(Math.max(0,Number(t.value)||0));else setRange(t.dataset.field,t.value);rerender(true);}else if(t.id==='fa2Sort'){f().sort=t.value;rerender(true);}};
  app.onkeydown=e=>{if(e.key==='Escape'){if(ui.columnsOpen){ui.columnsOpen=false;rerender();}else if(ui.phoneOpen){ui.phoneOpen=false;rerender();}}};
 }
-init();renderFreeAgents=render;window.EuroScoutFreeAgentsV2={render};
+init();renderFreeAgents=render;window.EuroScoutFreeAgentsV2={render,mountProfileNavigation};
 })();

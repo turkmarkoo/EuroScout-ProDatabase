@@ -59,3 +59,9 @@ html[data-theme=dark] .fa2-page{--fa2-ink:#e5f0ed;--fa2-muted:#a2b5b5;--fa2-line
 
 /* Let recruitment results grow with the page; keep horizontal column scrolling. */
 body.fa2-active .fa2-page .fa2-viewport{height:auto;min-height:0;max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior:auto}
+.es-redesign #drawer .es-profile-top-actions{flex-wrap:wrap}
+.fa2-profile-navigation{display:flex;align-items:center;justify-content:center;gap:10px;margin-left:auto}
+.fa2-profile-count{color:var(--muted);font-size:12px;white-space:nowrap}
+.es-redesign #drawer .fa2-profile-navigation button:disabled{opacity:.45;cursor:default}
+@media(max-width:900px){.fa2-profile-navigation{width:100%;margin-left:0;justify-content:space-between}}
+@media(max-width:560px){.fa2-profile-navigation{gap:6px;flex-wrap:wrap}.fa2-profile-count{order:-1;width:100%;text-align:center}.es-redesign #drawer .fa2-profile-navigation button{flex:1;padding:8px!important;font-size:12px}}
