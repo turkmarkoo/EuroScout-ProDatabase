@@ -8,7 +8,7 @@ const league=(id,player)=>({meta:{id},players:player?[{id:player}]:[]});
 (async()=>{
  const handlers={},college=league('ncaam','ncaam-3106'),extra=league('nba','nba-1');
  let release;const fullReady=new Promise(resolve=>release=resolve),full={leagues:[league('euroleague','el-current'),league('aba','aba-4300')]};
- const c={console,Event:class{constructor(type){this.type=type}},CORE_UPGRADE_STARTED:false,CORE_FULL_PROMISE:null,STATE:{data:{leagues:[league('euroleague','el-old')]},league:{meta:{id:'euroleague'}}},CURRENT:'ncaam-3106',setCoreLoadStage(){},clearCoreLoadStage(){},loadCoreEnrichmentScripts:async()=>{},fetchCoreFile:()=>fullReady,prepareCoreData:async x=>x,ovrMerged:()=>({}),applyOverrides(){},rebuildLinks(){},mergeGroupRecords(){},wireLeagueSelector(){},render(){},renderProfile(){assert.ok(c.STATE.data.leagues.some(L=>L.players.some(p=>p.id===c.CURRENT)),'open college profile must remain present')},window:{dispatchEvent(e){handlers[e.type]?.()}}};
+ const c={console,Event:class{constructor(type){this.type=type}},CORE_UPGRADE_STARTED:false,CORE_FULL_PROMISE:null,STATE:{data:{leagues:[league('euroleague','el-old')]},league:{meta:{id:'euroleague'}}},CURRENT:'ncaam-3106',setCoreLoadStage(){},clearCoreLoadStage(){},loadCoreEnrichmentScripts:async()=>{},fetchCoreFile:()=>fullReady,prepareCoreData:async x=>x,ovrMerged:()=>({}),applyOverrides(){},applyOverridesInBackground:async()=>{},rebuildLinks(){},mergeGroupRecords(){},mergeGroupRecordsInBackground:async()=>{},wireLeagueSelector(){},render(){},renderProfile(){assert.ok(c.STATE.data.leagues.some(L=>L.players.some(p=>p.id===c.CURRENT)),'open college profile must remain present')},window:{dispatchEvent(e){handlers[e.type]?.()}}};
  vm.createContext(c);vm.runInContext(loader,c);
  const loading=c.loadRemainingCore();await Promise.resolve();
  // Both optional packs arrive while the slow core request is outstanding.
@@ -16,7 +16,7 @@ const league=(id,player)=>({meta:{id},players:player?[{id:player}]:[]});
  assert.equal(c.STATE.data.leagues.find(L=>L.meta.id==='ncaam'),college);
  assert.equal(c.STATE.data.leagues.find(L=>L.meta.id==='nba'),extra);
  assert.equal(c.STATE.data.leagues.find(L=>L.meta.id==='euroleague').players[0].id,'el-current');
- assert.equal(new Set(c.STATE.data.leagues.map(L=>L.meta.id)).size,4);
+ assert.equal(new Set(c.STATE.data.leagues.map(L=>L.meta.id)).size,4);assert.equal(c.window.EuroScoutCatalogueReady,true,'catalogue readiness must be announced only after integration completes');
  console.log('Delayed full catalogue retains college/pro players and refreshes core: passed');
  const players=new Map(),opened=[],scopes=[];
  const r={console,location:{hash:'#p=aba-4300'},CURRENT:null,DRAWER_OPEN:false,STATE:{},window:{addEventListener(type,fn){handlers[type]=fn}},player:id=>players.get(id),openProfile:(id,fromHist)=>opened.push({id,fromHist}),loadExtraLeagues:async scope=>{scopes.push(scope);players.set('ncaam-3106',{id:'ncaam-3106'})},toast:msg=>{throw Error(msg)}};

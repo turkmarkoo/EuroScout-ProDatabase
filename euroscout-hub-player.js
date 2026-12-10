@@ -19,7 +19,7 @@ window.addEventListener('message',e=>{
  history.replaceState(null,'',location.pathname+location.search+'#p='+encodeURIComponent(m.id));
  open();
 });
-window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==HUB||e.data?.type!=='hub:workspace-visibility'||typeof e.data.visible!=='boolean')return;window.ESHubParked=!e.data.visible;});
+window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==HUB||e.data?.type!=='hub:workspace-visibility'||typeof e.data.visible!=='boolean')return;window.ESHubParked=!e.data.visible;if(e.data.visible&&window.ESScoutingSourceMode&&window.ESAccess?.internal){window.ESScoutingSourceMode=false;document.documentElement.classList.remove('scouting-source-mode');}});
 window.addEventListener('message',e=>{if(e.source!==parent||e.origin!==HUB||e.data?.type!=='hub:database-open'||!window.ESAccess?.internal||typeof e.data.hash!=='string'||e.data.hash.length>2000||e.data.hash&&!/^#(?:matchup|view=|compare=)/.test(e.data.hash))return;pending=null;history.replaceState(null,'',location.pathname+location.search+e.data.hash);if(!e.data.hash){if(DRAWER_OPEN)closeDrawer();STATE.view='players';render();}else openFromHash(e.data.hash,true);});
 window.addEventListener('euroscout:profile-fields-updated',()=>{if(parent===window||!window.ESAccess?.internal||!CURRENT)return;try{parent.postMessage({type:'euroscout:scouting-profile-updated',player:ESScoutingSource.facts(CURRENT,'2026/27')},HUB);}catch{}});
 window.addEventListener('euroscout:routes-ready',open);

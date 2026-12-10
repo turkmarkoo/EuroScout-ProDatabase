@@ -2679,9 +2679,9 @@ function ovrSaveLocal(patch,options){
 /* Resolve each saved field across stable IDs of the same linked person.
    A partial canonical record must not hide another entry's saved hand or level.
    Explicit canonical blanks still win, so intentional clears stay cleared. */
-function personBio(p){
+function personBio(p,linkedRows){
  if(!p)return null;
- const canonical=gid(p),aliases=[...new Set([p.id,...(p._grp||[]).filter(x=>gid(x)===canonical).map(x=>x.id),...personLines(p).map(x=>x.id)].filter(Boolean))].sort();
+ const canonical=gid(p),aliases=[...new Set([p.id,...(p._grp||[]).filter(x=>gid(x)===canonical).map(x=>x.id),...(linkedRows||personLines(p)).map(x=>x.id)].filter(Boolean))].sort();
  const ids=[canonical,...aliases.filter(id=>id!==canonical)].filter(Boolean),merged={};let found=false;
  for(const id of ids){const row=OVR.bio[id];if(!row)continue;found=true;
   for(const key of Object.keys(row))if(!Object.hasOwn(merged,key)&&row[key]!=null)merged[key]=row[key];
@@ -2694,7 +2694,10 @@ function applyOverrides(onlyPlayers){
   if(!onlyPlayers){EuroScoutClubs.refresh();window.EuroScoutAgencyResearch?.prepare();}
   // bio/ext overrides are keyed per-person (shared across all their competitions), so look up
   // by ANY id in the merged group — editing one league's entry propagates to the others.
-  const bioFor=personBio;
+  const hasBio=Object.keys(OVR.bio||{}).length>0,bioCache=new Map();
+  const linkedRows=hasBio&&!onlyPlayers?new Map():null;
+  if(linkedRows)for(const row of allPlayersEvery()){const key=gid(row);if(!linkedRows.has(key))linkedRows.set(key,[]);linkedRows.get(key).push(row);}
+  const bioFor=p=>{if(!hasBio)return null;const key=gid(p);if(!bioCache.has(key))bioCache.set(key,personBio(p,linkedRows?.get(key)));return bioCache.get(key);};
   const extFor=p=>{const ids=[gid(p),...(p._grp&&p._grp.length?p._grp:[p]).map(x=>x.id)].filter(Boolean);
     for(const id of ids){if(OVR.ext[id])return OVR.ext[id];}return null;};
   (onlyPlayers?[{players:onlyPlayers}]:STATE.data.leagues).forEach(L=>L.players.forEach(p=>{
@@ -2719,6 +2722,18 @@ function applyOverrides(onlyPlayers){
     p._ext=extFor(p)||null;
   }));
   if(!onlyPlayers&&Store.canEdit()&&window.ESRecordMerge)mergeGroupRecords(true);
+}
+// Catalogue imports yield between batches so input and session callbacks can run.
+async function applyOverridesInBackground(){
+  EuroScoutClubs.refresh();window.EuroScoutAgencyResearch?.prepare();
+  const rows=allPlayersEvery();
+  for(let i=0;i<rows.length;i+=250){applyOverrides(rows.slice(i,i+250));await new Promise(resolve=>setTimeout(resolve,0));}
+  if(Store.canEdit()&&window.ESRecordMerge)await mergeGroupRecordsInBackground(true);
+}
+async function mergeGroupRecordsInBackground(verifiedOnly=false){
+  if(window.ESScoutingSourceMode)return;
+  const seen=new Set(),rows=(verifiedOnly?allPlayersFlat():allPlayersEvery().filter(p=>!isOtherLeague(leagueOf(p).meta)||isRosterDatabaseLeague(leagueOf(p).meta))).filter(p=>{const id=gid(p);if(seen.has(id))return false;seen.add(id);return true;});
+  for(let i=0;i<rows.length;i+=150){mergeGroupRecords(verifiedOnly,rows.slice(i,i+150));await new Promise(resolve=>setTimeout(resolve,0));}
 }
 function normName(x){return searchFold(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[\u0111\u0142]/g,"d").replace(/\u0142/g,"l").replace(/[\u015f\u0219]/g,"s").replace(/[\u0131]/g,"i").replace(/[\u0127]/g,"h").replace(/[\u00f0]/g,"d").replace(/[\u00f8]/g,"o").replace(/[\u00e6]/g,"ae").replace(/[^a-z ]/g,"").trim();}
 function allPlayersEvery(){const a=[];STATE.data.leagues.forEach(L=>{if(L.meta.teamsOnly)return;L.players.forEach(p=>a.push(p));});return a;}
@@ -2829,10 +2844,10 @@ async function saveRec(p,patch,options){
  else if(old.report&&!report._notesUpdated&&old.updated_at){patch={...patch,report:JSON.stringify({...report,_notesUpdated:old.updated_at})};}
  return Store.save(gid(p),patch,options);
 }
-function mergeGroupRecords(verifiedOnly=false){
+function mergeGroupRecords(verifiedOnly=false,onlyPlayers){
  if(window.ESScoutingSourceMode)return; // A hidden read source must never migrate scouting notes.
  const seen=new Set();
- const recordPlayers=verifiedOnly?allPlayersFlat():allPlayersEvery().filter(p=>!isOtherLeague(leagueOf(p).meta)||isRosterDatabaseLeague(leagueOf(p).meta));
+ const recordPlayers=onlyPlayers||(verifiedOnly?allPlayersFlat():allPlayersEvery().filter(p=>!isOtherLeague(leagueOf(p).meta)||isRosterDatabaseLeague(leagueOf(p).meta)));
  recordPlayers.filter(p=>!verifiedOnly||window.EuroScoutIdentityBio?.personKey(p)?.startsWith('marcus-foster-')).forEach(p=>{
   const g=gid(p);if(!g||seen.has(g))return;seen.add(g);
   const ids=recordIds(p),manual=!!window.EuroScoutMergeCenter?.canonicalPlayer(ids),base={...Store.get(g)};
@@ -3217,7 +3232,7 @@ async function loadRemainingCore(){
     // index after swapping in the full catalogue or active FIBA sessions keep
     // the stale one-league club map and cannot resolve their rosters.
     DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;PLAYER_BY_NAME=null;
-    STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();applyOverrides();rebuildLinks();applyOverrides();window.EuroScoutEditPlayerV2?.prune(full);mergeGroupRecords();wireLeagueSelector();render();if(CURRENT)renderProfile();
+    STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();await applyOverridesInBackground();rebuildLinks();await applyOverridesInBackground();window.EuroScoutEditPlayerV2?.prune(full);await mergeGroupRecordsInBackground();wireLeagueSelector();render();if(CURRENT)renderProfile();
     // Live fixtures must not hold the complete catalogue behind a slow request.
     window.ESFixtures?.refresh(true).catch(e=>console.warn("Fixtures are delayed",e));
     window.EuroScoutCatalogueReady=true;window.dispatchEvent(new Event("euroscout:catalogue-ready"));
@@ -3234,7 +3249,7 @@ async function loadCurrentStatsThenFullCore(raw){
     // Only repaint it if the complete catalogue has not replaced it meanwhile.
     if(STATE.data===raw){
       STATE.data=current;STATE.league=current.leagues.find(l=>l.meta.id===leagueId)||current.leagues[0];
-      STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();applyOverrides();rebuildLinks();applyOverrides();mergeGroupRecords();render();if(CURRENT)renderProfile();
+      STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();await applyOverridesInBackground();rebuildLinks();await applyOverridesInBackground();await mergeGroupRecordsInBackground();render();if(CURRENT)renderProfile();
     }
   }catch(e){console.warn("Current statistics are delayed",e);}
   loadRemainingCore();
@@ -6299,7 +6314,7 @@ async function loadExtraPack(label){
 async function installExtraLeagues(ready){
   const incoming=ready.flatMap(({pack})=>pack.leagues);
   // Queue possible matches before installing; the preview only compares identity fields.
-  await window.EuroScoutMergeCenter?.previewImport(incoming.flatMap(L=>L.players||[]));
+  window.EuroScoutMergeCenter?.previewImport(incoming.flatMap(L=>L.players||[])).catch(error=>console.warn("Import review is delayed",error));
   while(window.ESMatchupBusy?.())await new Promise(resolve=>setTimeout(resolve,200));
   const have=new Set(STATE.data.leagues.map(L=>L.meta.id));
   if(window.EuroScoutABA)EuroScoutABA.merge(STATE.data,incoming);
@@ -6313,8 +6328,8 @@ async function installExtraLeagues(ready){
   }
   DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;
   PLAYER_BY_NAME=null;STATE._idx=null;seasonPoolCache=null;
-  applyOverrides();rebuildLinks();
-  try{mergeGroupRecords();}catch(e){}
+  await applyOverridesInBackground();rebuildLinks();
+  try{await mergeGroupRecordsInBackground();}catch(e){}
   // Let the browser handle input before painting the larger list.
   await new Promise(resolve=>setTimeout(resolve,0));
   STATE._extraLoaded=[...(STATE._extraLoaded||[]),...ready.map(({label})=>label)];
@@ -7788,8 +7803,8 @@ Object.assign(window,{STATE,render,hideModal,openProfile,closeDrawer,drawerJump,
 <script src="euroscout-team-workspace.js?v=20260922-1"></script>
 <link rel="stylesheet" href="euroscout-teams-2627.css?v=20260921-entry-dialog">
 <script src="euroscout-teams-2627.js?v=20260921-roster-fix"></script>
-<link rel="stylesheet" href="euroscout-merge-center.css?v=20260921-1"><script src="data/fiba-roster-updates-2026.js?v=20261126-player-audit"></script><script src="euroscout-identity-bio.js?v=20261126-fiba-identities"></script><script src="euroscout-merge-center.js?v=20261106-players-performance"></script>
+<link rel="stylesheet" href="euroscout-merge-center.css?v=20260921-1"><script src="data/fiba-roster-updates-2026.js?v=20261126-player-audit"></script><script src="euroscout-identity-bio.js?v=20261126-fiba-identities"></script><script src="euroscout-merge-center.js?v=20261210-idle-work"></script>
 <link rel="stylesheet" href="euroscout-agencies-v2.css?v=20261001-agent-edit"><script src="euroscout-agencies-v2.js?v=20261001-agent-edit"></script><script src="global-command-palette.js?v=20260922-performance"></script><link rel="stylesheet" href="euroscout-manual-players.css?v=20261019-create-player-club-v1"><script src="euroscout-manual-players.js?v=20261019-create-player-club-v1"></script><script src="euroscout-command-palette.js?v=20261106-apostrophe-search"></script><script src="data/acb-verified-identities-20261008.js?v=20261008-full-player-identity-v11"></script><script src="euroscout-plk-rosters.js?v=20261106-plk-rosters"></script><script src="estlat-rosters-2026.js?v=20261124-official-directory"></script><script src="euroscout-league-rosters.js?v=20261124-estlat-rosters"></script><script src="euroscout-dragons.js?v=20261202-daily"></script><link rel="stylesheet" href="euroscout-stats.css?v=20261108-hosted"><script src="euroscout-stats.js?v=20261108-hosted"></script><script src="euroscout-stats-integration.js?v=20261108-hosted"></script><script>esSetup();boot().catch(function(error){console.error('EuroScout initialization failed',error);document.getElementById('app').textContent='EuroScout could not finish loading. Please reload.';}).finally(function(){var root=document.documentElement;root.classList.remove('es-preload');root.classList.add('es-ready');setTimeout(function(){document.getElementById('esSplash')?.remove();},300);});</script>
 <script src="data/011-clients.js?v=20260907-13"></script><script src="euroscout-011.js?v=20260908-1"></script><script src="euroscout-option-search.js?v=20261108-all-leagues"></script><script src="euroscout-export.js?v=20261009-tags-stats-v14"></script><script src="euroscout-agent-identities.js?v=20261015-bbl-save-v1"></script><script src="euroscout-club-search.js?v=36"></script><script src="hub-notebook-observations.js?v=39"></script><link rel="stylesheet" href="euroscout-sessions.css?v=20261107-coverage-2"><script src="mt-shortcuts.js?v=20260920-1"></script><script src="euroscout-workspace.js?v=20260920-1"></script><script src="data/fixtures-2627.js?v=20261009-matchup-safe-v12"></script><script src="data/bbl-cup-fixtures-2026.js?v=20261105-cup-search-v1"></script><script src="euroscout-private-fixtures.js?v=20261202-daily"></script><script src="euroscout-fixtures.js?v=20261202-daily"></script><script src="euroscout-scouting-history.js?v=20260921-1"></script><script src="euroscout-competition-coverage.js?v=20261108-all-leagues"></script><script src="euroscout-sessions.js?v=20261108-all-leagues"></script><link rel="stylesheet" href="euroscout-live-notes.css?v=20261106-matchup-stats"><link rel="stylesheet" href="team-selection-workspace.css?v=20260930-1"><link rel="stylesheet" href="euroscout-quickstats.css?v=20261009-tags-stats-v14"><script src="data/signal-origins.js?v=20261009-participation-v2"></script><script src="euroscout-signals.js?v=20261009-auto-rookie-bio-v17"></script><script src="euroscout-quickstats.js?v=20261125-competition-scope"></script><script src="data/competition-assets.js?v=20261007-picker-leagues"></script><script src="team-selection-workspace-20261007d.js?v=20261106-priority"></script><script src="euroscout-live-notes.js?v=20261126-fiba-rosters"></script><script src="euroscout-shortcuts.js?v=20260920-1"></script><script src="euroscout-matchup-link.js?v=20260919-2"></script><script src="euroscout-player-scouting.js?v=20261106-players-performance"></script><link rel="stylesheet" href="euroscout-profile-controls.css?v=20261010-position-roles-v3"><script src="euroscout-scouting.js?v=20261202-daily"></script><style>.scouting-source-mode body{visibility:hidden}</style><script src="euroscout-dossier.js?v=20261011-notebook-live-v2"></script>
-<script src="euroscout-hub-player.js?v=20261210-profile-return"></script>
+<script src="euroscout-hub-player.js?v=20261210-single-workspace"></script>
 </body></html>
