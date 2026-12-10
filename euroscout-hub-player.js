@@ -12,6 +12,8 @@ function open(){
 window.addEventListener('message',e=>{
  const m=e.data;
  if(parent===window||e.source!==parent||e.origin!==HUB||m?.type!=='hub:player-open'||typeof m.id!=='string'||!/^[a-zA-Z0-9_.:-]{1,160}$/.test(m.id)||typeof m.requestId!=='string'||m.requestId.length>80)return;
+ // A new Hub request starts at its source list, not a previously parked local profile.
+ if(typeof PROFILE_RETURN!=='undefined')PROFILE_RETURN=null;if(typeof PROF_HIST!=='undefined')PROF_HIST=[];
  pending={id:m.id,edit:m.edit===true,requestId:m.requestId};
  // Do not navigate/reload the document or add intermediate browser history.
  history.replaceState(null,'',location.pathname+location.search+'#p='+encodeURIComponent(m.id));

@@ -148,7 +148,7 @@ side.insertBefore(notesCard,side.firstChild);const shooting=esPanel('Shot chart'
 /* Spec 11.15: Season, Club, Competition, Games, Role — every record on file for this player, not a
    fabricated multi-year history. The data set is one season deep for most players, so that is what shows. */
 const careerPanel=esPanel('Career');const gidP=gid(p);
-const careerRows=allPlayersEvery().filter(r=>gid(r)===gidP&&!r._rosterOnly).map(r=>({season:scoutSeason(r)||'—',club:r.teamName||'—',comp:leagueOf(r)?.meta?.name||'—',g:r.g!=null?r.g:'—',role:posLabel(r)})).sort((a,b)=>b.season.localeCompare(a.season));
+const careerRows=personLines(p).filter(r=>!r._rosterOnly).map(r=>({season:scoutSeason(r)||'—',club:r.teamName||'—',comp:leagueOf(r)?.meta?.name||'—',g:r.g!=null?r.g:'—',role:posLabel(r)})).sort((a,b)=>b.season.localeCompare(a.season));
 if(careerRows.length){const table=esEl('div','es-career-table');
   const head=esEl('div','es-career-row es-career-head');[['Season'],['Club'],['Competition'],['Games'],['Role']].forEach(([l])=>head.appendChild(esEl('span',null,l)));table.appendChild(head);
   careerRows.forEach(r=>{const row=esEl('div','es-career-row');[r.season,r.club,r.comp,String(r.g),r.role].forEach(v=>row.appendChild(esEl('span',null,v)));table.appendChild(row);});
@@ -244,7 +244,7 @@ function esDossierLayout(p){const root=$('#drawer .dr-scroll');if(!root)return;i
  originalSections.forEach(n=>{const h=n.querySelector('h3')?.textContent||'';if(n.classList.contains('ph-detail')){n.remove();return;}if(n.id==='reportPanel'){panes.Notes.appendChild(n);return;}if(n.id==='scoutPanel'||/Playing style|Similar players|Skill radar/i.test(h)){panes.Scouting.appendChild(n);return;}if(/Game log/i.test(h)){panes.Games.appendChild(n);return;}if(/Season trajectory|Career/i.test(h)){panes.Timeline.appendChild(n);return;}if(/Report/i.test(h)){panes.Reports.appendChild(n);return;}panes.Stats.appendChild(n);});
  panes.Stats.prepend(esDossierStats(p));if(statSummary)panes.Stats.insertBefore(statSummary.cloneNode(true),panes.Stats.children[1]||null);const reports=esPanel('Reports & links');reports.append(esButton('Print / save player report',()=>exportPlayerReport(p.id)),esButton('Copy player link',e=>copyPlayerLink(p.id,e.currentTarget)));panes.Reports.prepend(reports);esSelectTab(ES.tab);window.ESPlayerScouting?.mountProfile(p);if(!Store.canEdit()){$$('#drawer .phstar,#drawer #rating button').forEach(b=>b.disabled=true);$('#drawer #saveBtn')?.setAttribute('hidden','');}
 }
-const esProfileBase=renderProfile;renderProfile=function(){if(STATE.data?.leagues)applyOverrides();esProfileBase();const p=player(CURRENT);if(p)esDossierLayout(p);};
+const esProfileBase=renderProfile;renderProfile=function(){const active=player(CURRENT);if(active)applyOverrides(personLines(active));esProfileBase();const p=player(CURRENT);if(p)esDossierLayout(p);};
 const esJumpBase=drawerJump;drawerJump=function(id){const n=document.getElementById(id),pane=n?.closest('.es-tabpanel');if(pane)esSelectTab(pane.dataset.tab);esJumpBase(id);};
 ['filterByAttr','openTeamFromProfile','openLeaguePlayers','openAgentRoster','openAgencyRoster'].forEach(name=>{const fn=window[name];if(typeof fn==='function')window[name]=function(...args){if(DRAWER_OPEN)ES.returnPlayer=CURRENT;return fn.apply(this,args);};});
 const esCloseBase=closeDrawer;closeDrawer=function(silent){esCloseBase(silent);if(STATE.view==='dashboard')render();};

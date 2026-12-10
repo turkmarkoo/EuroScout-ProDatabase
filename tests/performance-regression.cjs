@@ -14,7 +14,7 @@ async function checkLoader({protocol='http:',response,fail=false,scriptFails=fal
 async function checkExtraPacks(){
  const source=html.slice(html.indexOf('const EXTRA_JOBS=new Map();'),html.indexOf('function injectExhibitions'));
  const fetched=[],installed=[];let failCollege=false;
- const c={STATE:{},window:{},fetchPack:async label=>{
+ const c={STATE:{},window:{},setTimeout,fetchPack:async label=>{
   fetched.push(label);
   if(label==='ncaa'&&failCollege)throw Error('College data unavailable');
   return {leagues:[label]};

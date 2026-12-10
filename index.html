@@ -4206,6 +4206,7 @@ let CURRENT_PROFILE_IDS=[];
 let CURRENT=null;
 let DRAWER_OPEN=false;
 let PROF_HIST=[];      // ids of profiles we can step back through
+let PROFILE_RETURN=null; // keep the filtered list mounted underneath a locally opened profile
 function currentSeasonProfile(p){
   const group=(p&&p._grp&&p._grp.length?p._grp:[p]).filter(Boolean);
   const current=group.filter(x=>scoutSeason(x)==='2026/27');
@@ -4215,6 +4216,7 @@ function currentSeasonProfile(p){
 function openProfile(id,fromHist,exact){let _p=player(id);if(!_p)return;
   if(!exact){const preferred=currentSeasonProfile(_p);if(preferred){_p=preferred;id=preferred.id;}}
   const prev=CURRENT, wasOpen=DRAWER_OPEN;
+  if(!wasOpen&&!fromHist&&!/^#p=/.test(location.hash))PROFILE_RETURN={view:STATE.view,league:STATE.league,scrollX:window.scrollX||0,scrollY:window.scrollY||0,hash:location.hash,scrolls:[...document.querySelectorAll("#app .estwrap,#app .scoutmain,#app .board")].map(node=>({node,top:node.scrollTop,left:node.scrollLeft}))};
   if(!fromHist&&wasOpen&&prev&&prev!==id)PROF_HIST.push(prev);
   CURRENT_PROFILE_IDS=[...new Set([id,...(_p._grp||[]).map(p=>p.id)])];CURRENT=id;const _L=leagueOf(_p);if(_L)STATE.league=_L;
   recentPush(id);
@@ -4224,7 +4226,7 @@ function openProfile(id,fromHist,exact){let _p=player(id);if(!_p)return;
   // shareable deep link + real history entry, so browser/mouse Back steps back instead of leaving the site
   if(!fromHist){try{const h="#p="+encodeURIComponent(id); if(location.hash!==h)history.pushState({p:id},"",h);}catch(e){}}
 }
-function profileBack(){ if(HUB_EMBED&&window.parent!==window){window.parent.postMessage({type:'dragonshub:return'},'https://dragonshub.mtscouting.com');return;} if(__RETURN_TO){try{if(__RETURN_VIEW==='scoutboards'&&window.parent&&window.parent!==window){window.parent.postMessage({type:'dragonshub:return',view:'scoutboards',boardId:__RETURN_BOARD,playerKey:__RETURN_PLAYER},new URL(__RETURN_TO).origin);return;}if(window.top&&window.top!==window)window.top.location.href=__RETURN_TO;else location.href=__RETURN_TO;}catch(e){location.href=__RETURN_TO;}} else if(PROF_HIST.length){history.back();} else {closeDrawer();} }
+function profileBack(){ if(PROF_HIST.length){history.back();return;} if(PROFILE_RETURN){closeDrawer();return;} if(HUB_EMBED&&window.parent!==window){window.parent.postMessage({type:'dragonshub:return'},'https://dragonshub.mtscouting.com');return;} if(__RETURN_TO){try{if(__RETURN_VIEW==='scoutboards'&&window.parent&&window.parent!==window){window.parent.postMessage({type:'dragonshub:return',view:'scoutboards',boardId:__RETURN_BOARD,playerKey:__RETURN_PLAYER},new URL(__RETURN_TO).origin);return;}if(window.top&&window.top!==window)window.top.location.href=__RETURN_TO;else location.href=__RETURN_TO;}catch(e){location.href=__RETURN_TO;}} else if(PROF_HIST.length){history.back();} else {closeDrawer();} }
 function drawerJump(id){
   const dr=$("#drawer"), el=document.getElementById(id), scr=dr&&dr.querySelector(".dr-scroll");
   if(!el)return;
@@ -4313,6 +4315,7 @@ function openDrawerUI(){
 function syncDrNav(){const dr=$("#drawer");if(!dr)return;const nav=dr.querySelector(".profnav");
   if(nav){const h=Math.round(nav.getBoundingClientRect().height)||52;dr.style.setProperty("--drnav",Math.max(44,h)+"px");}}
 function closeDrawer(silent){
+  const back=PROFILE_RETURN;PROFILE_RETURN=null;
   PENDING_PLAYER_HASH='';CURRENT_PROFILE_IDS=[];
   const dr=$("#drawer"),sc=$("#scrim");if(dr){dr.classList.remove("on","fullpage");dr.setAttribute("aria-hidden","true");}
   if(sc)sc.classList.remove("on");
@@ -4320,7 +4323,8 @@ function closeDrawer(silent){
   DRAWER_OPEN=false;CURRENT=null;
   // drop the deep-link hash when the profile is closed
   PROF_HIST=[];
-  if(!silent){try{if(/^#p=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
+  if(!silent){try{if(/^#p=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+(back?.hash||""));}catch(e){}}
+  if(back){STATE.view=back.view;STATE.league=back.league;for(const row of back.scrolls||[])if(row.node.isConnected){row.node.scrollTop=row.top;row.node.scrollLeft=row.left;}window.scrollTo(back.scrollX,back.scrollY);}
 }
 function switchComp(leagueId,id){const L=STATE.data.leagues.find(x=>x.meta.id===leagueId);
   if(L){STATE.league=L;const sel=$("#leagueSel");if(sel)sel.value=leagueId;}openProfile(id,false,true);}
@@ -5539,7 +5543,7 @@ function renderProfile(){
   const grid=(STATE.statMode==="adv"?CARD_ADV:CARD_PG);
   $("#drawer").innerHTML=`<div class="dr-scroll">
     <div class="profnav">
-      ${(PROF_HIST.length||__RETURN_TO)?`<button class="backlink bk" onclick="profileBack()" title="Back to ${escAttr(__RETURN_TO?__RETURN_LABEL:((player(PROF_HIST[PROF_HIST.length-1])||{}).name||'previous'))}">\u2190 Back to ${esc(__RETURN_TO?__RETURN_LABEL:'previous')}</button>`:""}
+      ${(PROF_HIST.length||PROFILE_RETURN||HUB_EMBED||__RETURN_TO)?`<button class="backlink bk" onclick="profileBack()" title="Back to ${escAttr(__RETURN_TO?__RETURN_LABEL:((player(PROF_HIST[PROF_HIST.length-1])||{}).name||'previous'))}">\u2190 Back to ${esc(__RETURN_TO?__RETURN_LABEL:'previous')}</button>`:""}
       <button class="backlink" onclick="closeDrawer()">\u2715 Close</button>
       ${HUB_EMBED?`<button class="backlink" onclick="sendToHub()" title="Add this player to the Dragons Hub shortlist">\u2795 Shortlist</button>`:``}
       <button class="backlink btt" title="Back to top" onclick="(function(){var s=document.querySelector('#drawer .dr-scroll');if(s)s.scrollTo({top:0,behavior:'smooth'});})()">\u2191 Top</button>
@@ -7763,7 +7767,7 @@ Object.assign(window,{STATE,render,hideModal,openProfile,closeDrawer,drawerJump,
 </script>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
-<script src="euroscout-ui.js?v=20261111-availability"></script>
+<script src="euroscout-ui.js?v=20261210-profile-return"></script>
 <script src="euroscout-diagnostics.js?v=20260920-diagnostics-1"></script>
 <script src="euroscout-workflow.js?v=20261015-smooth-notes-v3"></script>
 <script src="euroscout-database.js?v=20261202-profile-performance"></script>
@@ -7787,5 +7791,5 @@ Object.assign(window,{STATE,render,hideModal,openProfile,closeDrawer,drawerJump,
 <link rel="stylesheet" href="euroscout-merge-center.css?v=20260921-1"><script src="data/fiba-roster-updates-2026.js?v=20261126-player-audit"></script><script src="euroscout-identity-bio.js?v=20261126-fiba-identities"></script><script src="euroscout-merge-center.js?v=20261106-players-performance"></script>
 <link rel="stylesheet" href="euroscout-agencies-v2.css?v=20261001-agent-edit"><script src="euroscout-agencies-v2.js?v=20261001-agent-edit"></script><script src="global-command-palette.js?v=20260922-performance"></script><link rel="stylesheet" href="euroscout-manual-players.css?v=20261019-create-player-club-v1"><script src="euroscout-manual-players.js?v=20261019-create-player-club-v1"></script><script src="euroscout-command-palette.js?v=20261106-apostrophe-search"></script><script src="data/acb-verified-identities-20261008.js?v=20261008-full-player-identity-v11"></script><script src="euroscout-plk-rosters.js?v=20261106-plk-rosters"></script><script src="estlat-rosters-2026.js?v=20261124-official-directory"></script><script src="euroscout-league-rosters.js?v=20261124-estlat-rosters"></script><script src="euroscout-dragons.js?v=20261202-daily"></script><link rel="stylesheet" href="euroscout-stats.css?v=20261108-hosted"><script src="euroscout-stats.js?v=20261108-hosted"></script><script src="euroscout-stats-integration.js?v=20261108-hosted"></script><script>esSetup();boot().catch(function(error){console.error('EuroScout initialization failed',error);document.getElementById('app').textContent='EuroScout could not finish loading. Please reload.';}).finally(function(){var root=document.documentElement;root.classList.remove('es-preload');root.classList.add('es-ready');setTimeout(function(){document.getElementById('esSplash')?.remove();},300);});</script>
 <script src="data/011-clients.js?v=20260907-13"></script><script src="euroscout-011.js?v=20260908-1"></script><script src="euroscout-option-search.js?v=20261108-all-leagues"></script><script src="euroscout-export.js?v=20261009-tags-stats-v14"></script><script src="euroscout-agent-identities.js?v=20261015-bbl-save-v1"></script><script src="euroscout-club-search.js?v=36"></script><script src="hub-notebook-observations.js?v=39"></script><link rel="stylesheet" href="euroscout-sessions.css?v=20261107-coverage-2"><script src="mt-shortcuts.js?v=20260920-1"></script><script src="euroscout-workspace.js?v=20260920-1"></script><script src="data/fixtures-2627.js?v=20261009-matchup-safe-v12"></script><script src="data/bbl-cup-fixtures-2026.js?v=20261105-cup-search-v1"></script><script src="euroscout-private-fixtures.js?v=20261202-daily"></script><script src="euroscout-fixtures.js?v=20261202-daily"></script><script src="euroscout-scouting-history.js?v=20260921-1"></script><script src="euroscout-competition-coverage.js?v=20261108-all-leagues"></script><script src="euroscout-sessions.js?v=20261108-all-leagues"></script><link rel="stylesheet" href="euroscout-live-notes.css?v=20261106-matchup-stats"><link rel="stylesheet" href="team-selection-workspace.css?v=20260930-1"><link rel="stylesheet" href="euroscout-quickstats.css?v=20261009-tags-stats-v14"><script src="data/signal-origins.js?v=20261009-participation-v2"></script><script src="euroscout-signals.js?v=20261009-auto-rookie-bio-v17"></script><script src="euroscout-quickstats.js?v=20261125-competition-scope"></script><script src="data/competition-assets.js?v=20261007-picker-leagues"></script><script src="team-selection-workspace-20261007d.js?v=20261106-priority"></script><script src="euroscout-live-notes.js?v=20261126-fiba-rosters"></script><script src="euroscout-shortcuts.js?v=20260920-1"></script><script src="euroscout-matchup-link.js?v=20260919-2"></script><script src="euroscout-player-scouting.js?v=20261106-players-performance"></script><link rel="stylesheet" href="euroscout-profile-controls.css?v=20261010-position-roles-v3"><script src="euroscout-scouting.js?v=20261202-daily"></script><style>.scouting-source-mode body{visibility:hidden}</style><script src="euroscout-dossier.js?v=20261011-notebook-live-v2"></script>
-<script src="euroscout-hub-player.js?v=20261202-profile-performance"></script>
+<script src="euroscout-hub-player.js?v=20261210-profile-return"></script>
 </body></html>
