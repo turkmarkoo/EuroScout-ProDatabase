@@ -1759,7 +1759,7 @@ body.drawer-lock{overflow:hidden}
 </style>
 <link rel="stylesheet" href="euroscout-ui.css?v=20260921-database-v3">
 <link rel="stylesheet" href="euroscout-database.css?v=20261106-roster-groups">
-<link rel="stylesheet" href="euroscout-market.css?v=16"><link rel="stylesheet" href="euroscout-freeagents-v2.css?v=20260921-filters-columns"><link rel="stylesheet" href="euroscout-edit-player-v2.css?v=20261010-editor-dropdowns-v1"><link rel="stylesheet" href="euroscout-country-picker.css?v=20260922-1"><script src="euroscout-storage.js?v=20261009-preserve-v2"></script><script src="search-fold.js?v=36"></script>
+<link rel="stylesheet" href="euroscout-market.css?v=16"><link rel="stylesheet" href="euroscout-freeagents-v2.css?v=20261210-page-scroll"><link rel="stylesheet" href="euroscout-edit-player-v2.css?v=20261010-editor-dropdowns-v1"><link rel="stylesheet" href="euroscout-country-picker.css?v=20260922-1"><script src="euroscout-storage.js?v=20261009-preserve-v2"></script><script src="search-fold.js?v=36"></script>
 <link rel="stylesheet" href="euroscout-ncaa.css?v=20260913"><script src="euroscout-ncaa.js?v=20261105"></script><script src="euroscout-us-rosters.js?v=20261111-french-rosters"></script><link rel="stylesheet" href="euroscout-other-leagues.css?v=20261105"><script src="euroscout-other-leagues.js?v=20261105"></script>
 <style>.membership-review{margin:12px 0 18px;padding:12px 16px;background:var(--card,#fff);border:1px solid var(--border,#d9e3df);border-radius:12px;color:var(--text,#193442);font-size:13px}.membership-review details{margin-top:8px}.membership-review summary{cursor:pointer}.membership-review-row{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 0;align-items:baseline}.membership-review-row>span{flex:1 1 250px}.membership-review-row>a{white-space:nowrap}.membership-review details[open]{max-height:340px;overflow:auto}.rbFilters>select{min-width:min(320px,100%);max-width:100%;height:auto;min-height:44px;padding:10px 36px 10px 12px}</style>
 <link rel="stylesheet" href="euroscout-team-cards.css?v=20260914">
@@ -1837,7 +1837,7 @@ body.drawer-lock{overflow:hidden}
 <script src="config.js?v=20261108-private-stats"></script><script src="euroscout-record-merge.js?v=20261008-history-recovery"></script>
 <link rel="stylesheet" href="euroscout-cloud-sync.css?v=20261104-conflict-recovery-v1">
 <script src="euroscout-cloud-sync.js?v=20261104-conflict-recovery-v1"></script>
-<script>window.ES_QUERY_MODE=!!(window.EUROSCOUT_CONFIG?.statsEndpoint&&new URLSearchParams(location.search).get("stats")==="1");</script><script src="euroscout-access.js?v=20261202-profile-performance"></script>
+<script>window.ES_QUERY_MODE=!!(window.EUROSCOUT_CONFIG?.statsEndpoint&&new URLSearchParams(location.search).get("stats")==="1");</script><script src="euroscout-access.js?v=20261210-fast-start"></script>
 <!-- Manual overrides are loaded from the authorized snapshot. -->
 <script src="data/exhibitions.js"></script>
 <!-- Scouting seeds are loaded from the authorized snapshot. -->
@@ -2724,11 +2724,11 @@ function applyOverrides(onlyPlayers){
   if(!onlyPlayers&&Store.canEdit()&&window.ESRecordMerge)mergeGroupRecords(true);
 }
 // Catalogue imports yield between batches so input and session callbacks can run.
-async function applyOverridesInBackground(){
+async function applyOverridesInBackground(reconcile=true){
   EuroScoutClubs.refresh();window.EuroScoutAgencyResearch?.prepare();
   const rows=allPlayersEvery();
   for(let i=0;i<rows.length;i+=250){applyOverrides(rows.slice(i,i+250));await new Promise(resolve=>setTimeout(resolve,0));}
-  if(Store.canEdit()&&window.ESRecordMerge)await mergeGroupRecordsInBackground(true);
+  if(reconcile&&Store.canEdit()&&window.ESRecordMerge)await mergeGroupRecordsInBackground(true);
 }
 async function mergeGroupRecordsInBackground(verifiedOnly=false){
   if(window.ESScoutingSourceMode)return;
@@ -3101,7 +3101,7 @@ const Sync = (()=>{
 })();
 
 let coreCatalogueSettled=false;
-let CORE_FULL_PROMISE=null,CORE_UPGRADE_STARTED=false,CORE_ENRICHMENT_PROMISE=null,MATCHUP_ROSTER_PROMISE=null;
+let CORE_BROWSE_PROMISE=null,CORE_FULL_PROMISE=null,CORE_UPGRADE_STARTED=false,CORE_ENRICHMENT_PROMISE=null,MATCHUP_ROSTER_PROMISE=null;
 const CORE_SCRIPT_PROMISES=new Map();
 function loadCoreScript(src){
   const key=String(src).split("?")[0];
@@ -3166,7 +3166,7 @@ function revealFirstCorePaint(){
 }
 async function fetchCoreFile(path,timeout){
   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
-  try{const response=await fetch(path,{cache:"no-cache",signal:ctl.signal});if(!response.ok)throw new Error("Core data HTTP "+response.status);const raw=await response.json();if(!Array.isArray(raw.leagues))throw new Error("Invalid core data");return raw;}
+  try{const response=await fetch(path,{cache:"no-cache",signal:ctl.signal,priority:path.includes('data-browse')?'high':path.endsWith('data.json')?'low':'auto'});if(!response.ok)throw new Error("Core data HTTP "+response.status);const raw=window.ESAccess?.readResponseJSON&&/data(?:-browse)?\.json$/.test(path)?await ESAccess.readResponseJSON(response):await response.json();if(!Array.isArray(raw.leagues))throw new Error("Invalid core data");return raw;}
   finally{clearTimeout(timer);}
 }
 async function loadCoreData(){
@@ -3208,21 +3208,50 @@ async function prepareCoreData(raw,includePrivate,includeLiveStats=true,includeR
   raw.leagues.forEach(L=>L.players.forEach(p=>{const g=p.gameLog||[];if(!g.length){p.astto=(p.topg>0)?Math.round(p.apg/p.topg*100)/100:(p.apg>0?p.apg:0);return;}const t={min:0,pts:0,fgm:0,fga:0,f3m:0,f3a:0,ftm:0,fta:0,reb:0,ast:0,stl:0,blk:0,tov:0,pir:0};for(const r of g){t.min+=r[6]||0;t.pts+=r[7]||0;t.fgm+=r[8]||0;t.fga+=r[9]||0;t.f3m+=r[10]||0;t.f3a+=r[11]||0;t.ftm+=r[12]||0;t.fta+=r[13]||0;t.reb+=r[14]||0;t.ast+=r[15]||0;t.stl+=r[16]||0;t.blk+=r[17]||0;t.tov+=r[18]||0;t.pir+=r[19]||0;}p.t_min=Math.round(t.min);p.t_pts=t.pts;p.t_reb=t.reb;p.t_ast=t.ast;p.t_stl=t.stl;p.t_blk=t.blk;p.t_tov=t.tov;p.t_fgm=t.fgm;p.t_fga=t.fga;p.t_f3m=t.f3m;p.t_f3a=t.f3a;p.t_ftm=t.ftm;p.t_fta=t.fta;p.t_pir=Math.round(t.pir);p.astto=(p.topg>0)?Math.round(p.apg/p.topg*100)/100:(p.apg>0?p.apg:0);}));
   if(includeLiveStats)window.EuroScoutDragons?.finish(raw);return raw;
 }
+async function waitForCatalogueEdit(){
+  while(document.querySelector('.ep2-overlay.open,#drawer input:focus,#drawer textarea:focus,#drawer [contenteditable=true]:focus'))await new Promise(resolve=>setTimeout(resolve,200));
+}
+function refreshCatalogueScreen(){
+  const selectors='#app .estwrap,#app .scoutmain,#app .board,#app .fa2-viewport,#app .fa2-table-wrap',old=[...document.querySelectorAll(selectors)].map(n=>({top:n.scrollTop,left:n.scrollLeft}));
+  const pageY=window.scrollY||0;const active=document.activeElement,focus=active?.id&&active.closest('#app')?{id:active.id,start:active.selectionStart,end:active.selectionEnd}:null;
+  const scroller=document.querySelector('#drawer .dr-scroll'),profileTop=scroller?.scrollTop||0,tab=typeof ES==='object'?ES.tab:null;
+  render();const next=[...document.querySelectorAll(selectors)];
+  old.forEach((v,i)=>{if(next[i]){next[i].scrollTop=v.top;next[i].scrollLeft=v.left;}});
+  if(PROFILE_RETURN){PROFILE_RETURN.scrolls=PROFILE_RETURN.scrolls.map((v,i)=>({...v,node:next[i]||v.node}));const id=PROFILE_RETURN.league?.meta?.id;if(id)PROFILE_RETURN.league=STATE.data.leagues.find(L=>L.meta.id===id)||PROFILE_RETURN.league;}
+  if(!DRAWER_OPEN)window.scrollTo(0,pageY);
+  if(focus){const input=document.getElementById(focus.id);input?.focus({preventScroll:true});if(input&&Number.isInteger(focus.start))try{input.setSelectionRange(focus.start,focus.end);}catch{}}
+  if(CURRENT){renderProfile();if(tab&&typeof esSelectTab==='function')esSelectTab(tab);const after=document.querySelector('#drawer .dr-scroll');if(after)after.scrollTop=profileTop;}
+}
+async function loadBrowseCatalogue(){
+  const browse=await CORE_BROWSE_PROMISE;
+  if(!browse?.browseOnly||window.EuroScoutCatalogueReady)return false;
+  await waitForCatalogueEdit();const leagueId=STATE.league?.meta?.id,have=new Set(browse.leagues.map(L=>L.meta.id));
+  // Retain packs the user explicitly opened while the browse request was in flight.
+  for(const L of STATE.data?.leagues||[])if(!have.has(L.meta.id)){browse.leagues.push(L);have.add(L.meta.id);}
+  STATE.data=await prepareCoreData(browse,false,false,false);STATE.league=STATE.data.leagues.find(L=>L.meta.id===leagueId)||STATE.data.leagues[0];
+  DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;PLAYER_BY_NAME=null;STATE._idx=null;seasonPoolCache=null;
+  OVR=ovrMerged();await applyOverridesInBackground(false);rebuildLinks();await applyOverridesInBackground(false);wireLeagueSelector();
+  window.EuroScoutBrowseReady=true;refreshCatalogueScreen();
+  setCoreLoadStage('Saved players ready · more players and current data are loading…');
+  window.dispatchEvent(new Event('euroscout:browse-ready'));return true;
+}
 async function loadRemainingCore(){
   if(CORE_UPGRADE_STARTED)return;CORE_UPGRADE_STARTED=true;
   setCoreLoadStage("Loading remaining competitions in the background…");
   try{
     const enrichmentReady=loadCoreEnrichmentScripts();
+    const browsing=loadBrowseCatalogue().catch(error=>{console.warn("Fast catalogue is delayed",error);return false;});
+    window.EuroScoutDragons?.preload?.();
     if(window.ESScoutingSourceMode)window.EuroScoutDragons?.preload?.();
-    if(window.ESScoutingSourceMode)CORE_FULL_PROMISE=CORE_FULL_PROMISE||fetchCoreFile('data/data.json',30000).catch(e=>{console.warn('Scouting catalogue delayed',e);return null;});
+    if(window.ESScoutingSourceMode)CORE_FULL_PROMISE=CORE_FULL_PROMISE||browsing.then(()=>fetchCoreFile('data/data.json',30000)).catch(e=>{console.warn('Scouting catalogue delayed',e);return null;});
     let full=null,seedCore=null;
     if(window.ESAccess?.internal){const seed=await ESAccess.seedReady.catch(e=>{console.warn("Private player detail is delayed",e);return null;});if(seed){for(const [k,v] of Object.entries(seed.seeds||{}))if(/^EUROSCOUT_[A-Z_]+$/.test(k))applyEuroScoutSeed(k,v);seedCore=seed.core;full=seedCore;}}
-    if(!full||!Array.isArray(full.leagues)||!full.leagues.length){CORE_FULL_PROMISE=CORE_FULL_PROMISE||fetchCoreFile("data/data.json",30000).catch(e=>{console.warn("Complete core data is delayed",e);return null;});full=await CORE_FULL_PROMISE;}
+    if(!full||!Array.isArray(full.leagues)||!full.leagues.length){await browsing;CORE_FULL_PROMISE=CORE_FULL_PROMISE||fetchCoreFile("data/data.json",30000).catch(e=>{console.warn("Complete core data is delayed",e);return null;});full=await CORE_FULL_PROMISE;}
     if(!full||!Array.isArray(full.leagues)||!full.leagues.length)return;
     // Metadata-only private seeds enrich the catalogue; they cannot replace it.
     if(seedCore&&seedCore!==full)full={...full,...seedCore,leagues:full.leagues};
-    await enrichmentReady;
-    const leagueId=STATE.league?.meta?.id;full=await prepareCoreData(full,false,true);
+    await browsing;await enrichmentReady;
+    full=await prepareCoreData(full,false,true);await waitForCatalogueEdit();const leagueId=STATE.league?.meta?.id;
     // Optional college/pro packs may finish before the slow full-core request.
     // Retain their competitions while replacing core competitions with fresh data.
     const haveLeagues=new Set(full.leagues.map(L=>L.meta.id));
@@ -3232,12 +3261,12 @@ async function loadRemainingCore(){
     // index after swapping in the full catalogue or active FIBA sessions keep
     // the stale one-league club map and cannot resolve their rosters.
     DBTEAM_LIST=null;DBTEAM_BYKEY=null;CLUBS=null;CLUB_BY_TEAMKEY=null;DOM27=null;NEXTCOMP=null;PLAYER_BY_NAME=null;
-    STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();await applyOverridesInBackground();rebuildLinks();await applyOverridesInBackground();window.EuroScoutEditPlayerV2?.prune(full);await mergeGroupRecordsInBackground();wireLeagueSelector();render();if(CURRENT)renderProfile();
+    STATE._idx=null;seasonPoolCache=null;OVR=ovrMerged();await applyOverridesInBackground();rebuildLinks();await applyOverridesInBackground();window.EuroScoutEditPlayerV2?.prune(full);await mergeGroupRecordsInBackground();wireLeagueSelector();refreshCatalogueScreen();
     // Live fixtures must not hold the complete catalogue behind a slow request.
     window.ESFixtures?.refresh(true).catch(e=>console.warn("Fixtures are delayed",e));
     window.EuroScoutCatalogueReady=true;window.dispatchEvent(new Event("euroscout:catalogue-ready"));
   }catch(e){console.warn("Complete player database remains unavailable",e);}
-  finally{clearCoreLoadStage();coreCatalogueSettled=true;window.dispatchEvent(new Event('euroscout:core-settled'));}
+  finally{if(window.EuroScoutCatalogueReady)clearCoreLoadStage();else if(window.EuroScoutBrowseReady){window.EuroScoutCatalogueError=true;setCoreLoadStage('Saved catalogue shown · current updates could not finish. Reload to retry.');document.querySelector('#coreLoadStatus .es-splash-spinner')?.remove();}else clearCoreLoadStage();coreCatalogueSettled=true;window.dispatchEvent(new Event('euroscout:core-settled'));}
 }
 async function loadCurrentStatsThenFullCore(raw){
   setCoreLoadStage("Updating current "+(raw?.leagues?.[0]?.meta?.name||"competition")+" results…");
@@ -3272,6 +3301,7 @@ async function boot(){
   // Private state is still applied only after ESAccess has verified the session.
   setCoreLoadStage("Opening the first competition…");
   const rawPromise=loadCoreData();
+  CORE_BROWSE_PROMISE=fetchCoreFile("data/data-browse.json",12000).catch(error=>{console.warn("Fast catalogue unavailable; using the full catalogue",error);return null;});
   let storeError='';const storePromise=Store.initSB().catch(e=>{storeError=e.message;console.warn("Access initialization delayed",e);});
   // Never let a large private snapshot win the first-paint race. It is merged
   // after the first competition is interactive.
@@ -3328,8 +3358,7 @@ async function boot(){
   // Current-season results are a small, independent update. Load them first,
   // then expand the compact catalogue so a large private snapshot cannot hold
   // the statistics or the first useful screen hostage.
-  if(window.ESScoutingSourceMode)setTimeout(()=>loadRemainingCore(),0);
-  else setTimeout(()=>loadCurrentStatsThenFullCore(raw),80);
+  setTimeout(()=>loadRemainingCore(),0);
   // keep other open tabs in step: roster/transfer edits made elsewhere refresh this view
   window.addEventListener("storage",e=>{
     if(!e.key)return;
@@ -3503,10 +3532,12 @@ function parsePlayerHash(h){
   try{return decodeURIComponent(m[1]);}catch(e){return m[1];}
 }
 let PENDING_PLAYER_HASH='';
-window.addEventListener('euroscout:catalogue-ready',()=>{
+function retryPendingPlayer(){
   const h=PENDING_PLAYER_HASH;
   if(h&&location.hash===h&&player(parsePlayerHash(h)))openFromHash(h);
-});
+}
+window.addEventListener('euroscout:browse-ready',retryPendingPlayer);
+window.addEventListener('euroscout:catalogue-ready',retryPendingPlayer);
 function openFromHash(h,fromHist=false){
   const compare=/^#compare=(.+)$/.exec(h||"");
   if(compare){
@@ -4231,7 +4262,7 @@ function currentSeasonProfile(p){
 function openProfile(id,fromHist,exact){let _p=player(id);if(!_p)return;
   if(!exact){const preferred=currentSeasonProfile(_p);if(preferred){_p=preferred;id=preferred.id;}}
   const prev=CURRENT, wasOpen=DRAWER_OPEN;
-  if(!wasOpen&&!fromHist&&!/^#p=/.test(location.hash))PROFILE_RETURN={view:STATE.view,league:STATE.league,scrollX:window.scrollX||0,scrollY:window.scrollY||0,hash:location.hash,scrolls:[...document.querySelectorAll("#app .estwrap,#app .scoutmain,#app .board")].map(node=>({node,top:node.scrollTop,left:node.scrollLeft}))};
+  if(!wasOpen&&!fromHist&&!/^#p=/.test(location.hash))PROFILE_RETURN={view:STATE.view,league:STATE.league,scrollX:window.scrollX||0,scrollY:window.scrollY||0,hash:location.hash,scrolls:[...document.querySelectorAll("#app .estwrap,#app .scoutmain,#app .board,#app .fa2-viewport,#app .fa2-table-wrap")].map(node=>({node,top:node.scrollTop,left:node.scrollLeft}))};
   if(!fromHist&&wasOpen&&prev&&prev!==id)PROF_HIST.push(prev);
   CURRENT_PROFILE_IDS=[...new Set([id,...(_p._grp||[]).map(p=>p.id)])];CURRENT=id;const _L=leagueOf(_p);if(_L)STATE.league=_L;
   recentPush(id);
@@ -7782,14 +7813,14 @@ Object.assign(window,{STATE,render,hideModal,openProfile,closeDrawer,drawerJump,
 </script>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
-<script src="euroscout-ui.js?v=20261210-profile-return"></script>
+<script src="euroscout-ui.js?v=20261210-fast-start"></script>
 <script src="euroscout-diagnostics.js?v=20260920-diagnostics-1"></script>
 <script src="euroscout-workflow.js?v=20261015-smooth-notes-v3"></script>
 <script src="euroscout-database.js?v=20261202-profile-performance"></script>
 
 <script src="euroscout-market-records.js?v=20261015-bbl-save-v1"></script>
 <script src="euroscout-market.js?v=20261113-manual-availability"></script>
-<script src="euroscout-freeagents-v2.js?v=20261111-availability"></script>
+<script src="euroscout-freeagents-v2.js?v=20261210-page-scroll"></script>
 <script src="euroscout-country-picker.js?v=20261010-editor-dropdowns-v1"></script><script src="euroscout-edit-player-v2.js?v=20261113-manual-availability"></script>
 <script src="euroscout-transfers.js?v=20260908-1"></script>
 <script src="euroscout-transfer-confirmations.js?v=20261111-availability"></script>
@@ -7803,8 +7834,8 @@ Object.assign(window,{STATE,render,hideModal,openProfile,closeDrawer,drawerJump,
 <script src="euroscout-team-workspace.js?v=20260922-1"></script>
 <link rel="stylesheet" href="euroscout-teams-2627.css?v=20260921-entry-dialog">
 <script src="euroscout-teams-2627.js?v=20260921-roster-fix"></script>
-<link rel="stylesheet" href="euroscout-merge-center.css?v=20260921-1"><script src="data/fiba-roster-updates-2026.js?v=20261126-player-audit"></script><script src="euroscout-identity-bio.js?v=20261126-fiba-identities"></script><script src="euroscout-merge-center.js?v=20261210-idle-work"></script>
+<link rel="stylesheet" href="euroscout-merge-center.css?v=20260921-1"><script src="data/fiba-roster-updates-2026.js?v=20261126-player-audit"></script><script src="euroscout-identity-bio.js?v=20261126-fiba-identities"></script><script src="euroscout-merge-center.js?v=20261210-fast-start"></script>
 <link rel="stylesheet" href="euroscout-agencies-v2.css?v=20261001-agent-edit"><script src="euroscout-agencies-v2.js?v=20261001-agent-edit"></script><script src="global-command-palette.js?v=20260922-performance"></script><link rel="stylesheet" href="euroscout-manual-players.css?v=20261019-create-player-club-v1"><script src="euroscout-manual-players.js?v=20261019-create-player-club-v1"></script><script src="euroscout-command-palette.js?v=20261106-apostrophe-search"></script><script src="data/acb-verified-identities-20261008.js?v=20261008-full-player-identity-v11"></script><script src="euroscout-plk-rosters.js?v=20261106-plk-rosters"></script><script src="estlat-rosters-2026.js?v=20261124-official-directory"></script><script src="euroscout-league-rosters.js?v=20261124-estlat-rosters"></script><script src="euroscout-dragons.js?v=20261202-daily"></script><link rel="stylesheet" href="euroscout-stats.css?v=20261108-hosted"><script src="euroscout-stats.js?v=20261108-hosted"></script><script src="euroscout-stats-integration.js?v=20261108-hosted"></script><script>esSetup();boot().catch(function(error){console.error('EuroScout initialization failed',error);document.getElementById('app').textContent='EuroScout could not finish loading. Please reload.';}).finally(function(){var root=document.documentElement;root.classList.remove('es-preload');root.classList.add('es-ready');setTimeout(function(){document.getElementById('esSplash')?.remove();},300);});</script>
 <script src="data/011-clients.js?v=20260907-13"></script><script src="euroscout-011.js?v=20260908-1"></script><script src="euroscout-option-search.js?v=20261108-all-leagues"></script><script src="euroscout-export.js?v=20261009-tags-stats-v14"></script><script src="euroscout-agent-identities.js?v=20261015-bbl-save-v1"></script><script src="euroscout-club-search.js?v=36"></script><script src="hub-notebook-observations.js?v=39"></script><link rel="stylesheet" href="euroscout-sessions.css?v=20261107-coverage-2"><script src="mt-shortcuts.js?v=20260920-1"></script><script src="euroscout-workspace.js?v=20260920-1"></script><script src="data/fixtures-2627.js?v=20261009-matchup-safe-v12"></script><script src="data/bbl-cup-fixtures-2026.js?v=20261105-cup-search-v1"></script><script src="euroscout-private-fixtures.js?v=20261202-daily"></script><script src="euroscout-fixtures.js?v=20261202-daily"></script><script src="euroscout-scouting-history.js?v=20260921-1"></script><script src="euroscout-competition-coverage.js?v=20261108-all-leagues"></script><script src="euroscout-sessions.js?v=20261108-all-leagues"></script><link rel="stylesheet" href="euroscout-live-notes.css?v=20261106-matchup-stats"><link rel="stylesheet" href="team-selection-workspace.css?v=20260930-1"><link rel="stylesheet" href="euroscout-quickstats.css?v=20261009-tags-stats-v14"><script src="data/signal-origins.js?v=20261009-participation-v2"></script><script src="euroscout-signals.js?v=20261009-auto-rookie-bio-v17"></script><script src="euroscout-quickstats.js?v=20261125-competition-scope"></script><script src="data/competition-assets.js?v=20261007-picker-leagues"></script><script src="team-selection-workspace-20261007d.js?v=20261106-priority"></script><script src="euroscout-live-notes.js?v=20261126-fiba-rosters"></script><script src="euroscout-shortcuts.js?v=20260920-1"></script><script src="euroscout-matchup-link.js?v=20260919-2"></script><script src="euroscout-player-scouting.js?v=20261106-players-performance"></script><link rel="stylesheet" href="euroscout-profile-controls.css?v=20261010-position-roles-v3"><script src="euroscout-scouting.js?v=20261202-daily"></script><style>.scouting-source-mode body{visibility:hidden}</style><script src="euroscout-dossier.js?v=20261011-notebook-live-v2"></script>
-<script src="euroscout-hub-player.js?v=20261210-single-workspace"></script>
+<script src="euroscout-hub-player.js?v=20261210-fast-start"></script>
 </body></html>
