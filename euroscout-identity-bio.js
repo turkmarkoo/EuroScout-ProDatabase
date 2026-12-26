@@ -10,13 +10,35 @@ const distinctPeople=[
  {key:'stefan-filipovic-1998',ids:['hun-A69342','hun-official-A69342','dragons-hun-9-player-174'],birthDate:'1998-02-05',source:'https://www.fiba.basketball/en/players/236098-stefan-filipovic'}
 ,...(root.EUROSCOUT_FIBA_ROSTER_UPDATES?.reviewedIdentities||[])];
 const distinctIds=new Map(distinctPeople.flatMap(p=>p.ids.map(id=>[id,p])));
+// Nitra Blue Wings: reviewed Basketliga person IDs use SURNAME, Given name.
+// Keep those IDs as aliases of the complete FIBA profiles, including historical
+// stats and saved notes. This is an exact provider crosswalk, never a name rule.
+const rosterAliases=[
+ {"name":"Tristan Ikpe","fibaId":"350152","ids":["fiba-fec-350152","dragons-fec-127-player-3744","slovakia-official-svk:1035827","dragons-svk-883-player-3007"]},
+ {"name":"Tamario Adley","fibaId":"424007","ids":["fiba-fec-424007","dragons-fec-127-player-3741","slovakia-official-svk:1035829","dragons-svk-883-player-3008"]},
+ {"name":"Peter Kovacik","fibaId":"300932","ids":["fiba-fec-300932","dragons-fec-127-player-3739","slovakia-official-svk:1035826","dragons-svk-883-player-3009"]},
+ {"name":"Morgan Safford","fibaId":"426038","ids":["fiba-fec-426038","dragons-fec-127-player-3738","slovakia-official-svk:1036960","dragons-svk-883-player-3010"]},
+ {"name":"Tariq Ingraham","fibaId":"424000","ids":["fiba-fec-424000","dragons-fec-127-player-3735","slovakia-official-svk:1035828","dragons-svk-883-player-3011"]},
+ {"name":"Alex Halenar","fibaId":"423225","ids":["fiba-fec-423225","dragons-fec-127-player-3743","slovakia-official-svk:1035825","dragons-svk-883-player-3012"]},
+ {"name":"Dale Bonner","fibaId":"374260","ids":["fiba-fec-374260","dragons-fec-127-player-3742","slovakia-official-svk:1036759","dragons-svk-883-player-3013"]},
+ {"name":"Michael Fusek","fibaId":"186128","ids":["fiba-fec-186128","dragons-fec-127-player-3737","slovakia-official-svk:1035824","dragons-svk-883-player-3015"]},
+ {"name":"Lubomir Urban","fibaId":"301765","ids":["fiba-fec-301765","dragons-fec-127-player-3736","slovakia-official-svk:1035821","dragons-svk-883-player-3016"]},
+ {"name":"Grant Asman","fibaId":"424005","ids":["fiba-fec-424005","dragons-fec-127-player-4121","slovakia-official-svk:1035830","dragons-svk-883-player-3017"]},
+ {"name":"Lukas Bolek","fibaId":"224830","ids":["fiba-fec-224830","dragons-fec-127-player-3734","slovakia-official-svk:1035822","dragons-svk-883-player-3018"]},
+ {"name":"Adam Galko","fibaId":"290312","ids":["fiba-fec-290312","dragons-fec-127-player-3740","slovakia-official-svk:1035820","dragons-svk-883-player-3014"]},
+ {"name":"Maros Simko","fibaId":"299060","ids":["fiba-fec-299060","dragons-fec-127-player-4122","slovakia-official-svk:1035823","dragons-svk-883-player-3160"]},
+ {"name":"Javaunte Hawkins","fibaId":"378160","ids":["fiba-fec-378160","dragons-fec-127-player-4669","slovakia-official-svk:1039472","dragons-svk-883-player-4711"]},
+ {"name":"Judah Brown","fibaId":"397709","ids":["fiba-fec-397709","dragons-fec-127-player-789","slovakia-official-svk:1039831","dragons-svk-883-player-5432"]}
+];
+const rosterAliasIds=new Map(rosterAliases.flatMap(person=>person.ids.map(id=>[id,person])));
 const fibaId=value=>String(typeof value==='string'?value.match(/^(?:fiba-(?:stat-)?(?:bcl|fec)|bclq(?:-stat)?)-(\d+)$/)?.[1]||'':value?.fibaId||value?.fibaPlayerId||value?._officialFIBA?.personId||fibaId(value?.id||''));
 const distinctFiba=new Map(distinctPeople.flatMap(p=>p.ids.map(fibaId).filter(Boolean).map(id=>[id,p])));
-function personKey(value){const fid=fibaId(value);return distinctIds.get(typeof value==='string'?value:value?.id)?.key||distinctFiba.get(fid)?.key||value?._identityPersonKey||(fid?'fiba-person-'+fid:'');}
+function personKey(value){const fid=fibaId(value);const alias=rosterAliasIds.get(typeof value==='string'?value:value?.id);return distinctIds.get(typeof value==='string'?value:value?.id)?.key||distinctFiba.get(fid)?.key||value?._identityPersonKey||(alias?'fiba-person-'+alias.fibaId:fid?'fiba-person-'+fid:'');}
 function separated(a,b){const A=personKey(a),B=personKey(b);return !!(A&&B&&A!==B);}
 // Reviewed provider IDs join the domestic/full-name and BCL/nickname records.
 // Never infer an alias from a matching surname. Keep every record ID for notes.
 function link(uni,raw){
+ for(const person of rosterAliases)for(const id of person.ids.slice(1))uni(person.ids[0],id);
  for(const person of distinctPeople.filter(p=>p.linkAliases))for(const id of person.ids.slice(1))uni(person.ids[0],id);
  const rows=(raw?.leagues||[]).flatMap(l=>l.players||[]),byFiba=new Map(),byBio=new Map();
  const name=s=>String(s||'').replace(/[\u0110\u0111]/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+(jr|sr|ii|iii|iv)$/,'');
@@ -45,7 +67,7 @@ const people=[
  {nbaId:'1631210',name:'Jacob Toppin',birthDate:'2000-05-08',source:'https://www.nba.com/player/1631210/bio'}
 ];
 const byId=new Map(people.map(p=>[p.nbaId,p])),fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-function apply(raw){correctDistinct(raw);for(const L of raw?.leagues||[])for(const p of L.players||[]){const id=String(p._nbaId||(['nba','gleague'].includes(p.league)?p.code:'')||''),known=byId.get(id);if(!known||fold(p.name)!==fold(known.name))continue;const year=Number(known.birthDate.slice(0,4)),old=String(p.born||'').match(/^(?:19|20)\d{2}$/);if(old&&Number(old[0])!==year||p.birthDate&&p.birthDate!==known.birthDate)continue;if(!old)p.born=year;if(!p.birthDate)p.birthDate=known.birthDate;p._identityBioSource=known.source;p._identityBioChecked='2026-10-08';}return raw;}
+function apply(raw){correctDistinct(raw);for(const L of raw?.leagues||[])for(const p of L.players||[]){const alias=rosterAliasIds.get(p.id);if(alias&&/^(?:slovakia-official-|dragons-svk-)/.test(p.id)){p.name=alias.name;if(p._orig)p._orig.name=alias.name;}}for(const L of raw?.leagues||[])for(const p of L.players||[]){const id=String(p._nbaId||(['nba','gleague'].includes(p.league)?p.code:'')||''),known=byId.get(id);if(!known||fold(p.name)!==fold(known.name))continue;const year=Number(known.birthDate.slice(0,4)),old=String(p.born||'').match(/^(?:19|20)\d{2}$/);if(old&&Number(old[0])!==year||p.birthDate&&p.birthDate!==known.birthDate)continue;if(!old)p.born=year;if(!p.birthDate)p.birthDate=known.birthDate;p._identityBioSource=known.source;p._identityBioChecked='2026-10-08';}return raw;}
 // Read-only identity evidence for matching. Do not backfill imported rows here:
 // identity changes must pass through the reversible merge batch and its notes backup.
 const verified=[
@@ -109,5 +131,5 @@ function reviewReport(player, report){
  }
  return reviewed;
 }
-root.EuroScoutIdentityBio={apply,people,resolve,verified,personKey,separated,correctDistinct,displayName,reviewReport,link};
+root.EuroScoutIdentityBio={apply,people,resolve,verified,personKey,separated,correctDistinct,displayName,reviewReport,link,rosterAliases};
 })(window);
