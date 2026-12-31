@@ -52,7 +52,7 @@ function setup(email='markoturk.scouting@gmail.com',internal=true){let calls=0;c
  const polishStats=context.window.EuroScoutDragons.connectData(polishBase,polishFeed).leagues.at(-1).players;
  assert.equal(polishStats[0].linkedEuroScoutId,'sweden-alex');
  assert.equal(polishStats[1].linkedEuroScoutId,null,'Unverified PLK IDs must never be linked by name alone');
- assert.match(html,/euroscout-dragons\.js\?v=20261202-daily/);
+ assert.match(html,/euroscout-dragons\.js\?v=20261231-israel-clubs-v2/);
  assert.doesNotMatch(code,/Promise\.race\(\[localPromise/);
  assert.doesNotMatch(code,/data-dd-check|Check latest/);
  assert.match(code,/Update stats ↗/);
@@ -60,7 +60,7 @@ function setup(email='markoturk.scouting@gmail.com',internal=true){let calls=0;c
  assert.match(html,/raw=await window\.EuroScoutDragons\?\.apply\(raw\)\|\|raw/);
  assert.match(html,/prepareCoreData\(raw,false,false,false\)/);
  assert.match(html,/Never let a large private snapshot win the first-paint race/);
- assert.match(html,/setTimeout\(\(\)=>loadCurrentStatsThenFullCore\(raw\),80\)/);
+ assert.match(html,/setTimeout\(\(\)=>loadRemainingCore\(\),0\)/);
  assert.match(html,/window\.EuroScoutDragons\?\.link\(uni\)/);
 
  const manyBase=Array.from({length:15000},(_,i)=>({id:'base-'+i,name:'Player '+i,league:'test'}));manyBase.push({id:'lnb-9352',name:'Bastien Grasshoff',league:'lnb'});

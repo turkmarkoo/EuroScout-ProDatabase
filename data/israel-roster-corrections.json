@@ -3,10 +3,24 @@
     "name": "Lucas Goldenberg",
     "dob": "1993-08-03",
     "currentSourcePlayerId": "28231",
-    "supersededSourcePlayerIds": ["26082"],
+    "supersededSourcePlayerIds": [
+      "26082"
+    ],
     "currentTeamId": "2120",
     "source": "https://basket.co.il/news.asp?id=87710",
     "announced": "2026-10-09",
     "reason": "Official league announcement confirms release from Haemek and signing with Bnei Herzliya. The former club still lists an old 2026/27 registration; preserve it as source history, not a second active roster."
+  },
+  {
+    "name": "Roy Paretsky",
+    "dob": "2002-07-24",
+    "currentSourcePlayerId": "28237",
+    "supersededSourcePlayerIds": [
+      "26116"
+    ],
+    "currentTeamId": "2123",
+    "source": "https://basket.co.il/news.asp?id=87836",
+    "announced": "2026-11-10",
+    "reason": "Official league announcement confirms transfer from Maccabi Ramat Gan to Maccabi Ashdod. Preserve the old registration and statistics as source history, with both profile IDs linked to the same person."
   }
 ]

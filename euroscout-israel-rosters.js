@@ -27,13 +27,21 @@ function record(row){const t=teams.get(row.teamId),s=row.stats;
 }
 function current(p){return p&&(byId.get(p.id)||(p._grp||[]).map(x=>byId.get(x.id)).find(Boolean))||null;}
 function key(p){const r=current(p);return r?canonKey(teams.get(r.teamId).key):null;}
-function link(uni){for(const r of data.roster)for(const id of r.ids.slice(1))uni(r.id,id);}
+function link(uni){for(const r of [...data.roster,...(data.previousRegistrations||[])])for(const id of r.ids.slice(1))uni(r.id,id);}
 function apply(raw){if(!raw?.leagues)return;
  let L=raw.leagues.find(l=>l.meta.id==='il');if(!L){L={meta:{id:'il',name:'Israeli Super League',season:'2025-26'},teams:[],players:[]};raw.leagues.push(L);}
  // Do not relabel the historical league or overwrite any historical statistics.
  Object.assign(L.meta,{currentRosterSeason:data.season,currentRosterSource:data.source,currentRosterChecked:data.checked,gameLogCols:cols});
  const existingTeams=new Map(L.teams.map(t=>[t.code,t]));for(const t of data.teams){const fresh={code:t.code,name:t.name,country:'Israel',logo:t.logo,rosterSeason:data.season,source:t.source,searchAliases:t.aliases};const old=existingTeams.get(t.code);if(old)Object.assign(old,fresh);else L.teams.push(fresh);}
- const existing=new Map(L.players.map(p=>[p.id,p]));for(const r of data.roster){const fresh=record(r),old=existing.get(r.id);if(old)Object.assign(old,fresh);else{L.players.push(fresh);existing.set(r.id,fresh);}}
+ const existing=new Map(L.players.map(p=>[p.id,p]));
+ for(const r of data.previousRegistrations||[]){
+  if(data.roster.some(current=>current.id===r.id))continue;
+  const historical=existing.get(r.id)||record(r);delete historical._israelCurrent;delete historical._israelRoster;
+  for(const field of ['currentRosterSeason','currentClub','currentRosterSource','currentRosterProfile'])delete historical[field];
+  historical._israelPreviousPublication={checked:r.lastObservedAt,source:r.profile,note:r.currentPublication};
+  if(!existing.has(r.id)){L.players.push(historical);existing.set(r.id,historical);}
+ }
+ for(const r of data.roster){const fresh=record(r),old=existing.get(r.id);if(old)Object.assign(old,fresh);else{L.players.push(fresh);existing.set(r.id,fresh);}}
  for(const league of raw.leagues)for(const p of league.players){const r=byId.get(p.id);if(!r)continue;const t=teams.get(r.teamId);
   Object.assign(p,{currentRosterSeason:data.season,currentClub:t.name,currentRosterSource:r.source,currentRosterProfile:r.profile,_israelRoster:{season:data.season,teamKey:t.key,teamId:t.id,teamName:t.name,source:r.source,profile:r.profile,checked:data.checked}});
   // Verified public bio fields; saved player overrides are applied by the app afterwards.

@@ -1,6 +1,6 @@
 {
   "season": "2026/27",
-  "checked": "2026-10-15T17:33:48.399Z",
+  "checked": "2026-12-31T13:46:59.400Z",
   "source": "https://www.easycredit-bbl.de/saison/teams/2026",
   "teams": [
     {
@@ -12,18 +12,18 @@
         "ALBA BERLIN"
       ],
       "key": "bbl|BER",
-      "publishedRosterCount": 16
+      "publishedRosterCount": 17
     },
     {
       "id": "486",
-      "name": "FC Bayern München Basketball",
+      "name": "FC Bayern Basketball",
       "url": "https://www.easycredit-bbl.de/teams/486/2026",
       "code": "FCB",
       "aliases": [
         "FC Bayern München Basketball"
       ],
       "key": "bbl|FCB",
-      "publishedRosterCount": 21
+      "publishedRosterCount": 22
     },
     {
       "id": "420",
@@ -35,7 +35,7 @@
         "BMA365 Bamberg Baskets"
       ],
       "key": "bbl|BAM",
-      "publishedRosterCount": 14
+      "publishedRosterCount": 15
     },
     {
       "id": "415",
@@ -68,7 +68,7 @@
         "ratiopharm ulm"
       ],
       "key": "bbl|ULM",
-      "publishedRosterCount": 20
+      "publishedRosterCount": 21
     },
     {
       "id": "541",
@@ -79,7 +79,7 @@
         "RASTA Vechta"
       ],
       "key": "bbl|VEC",
-      "publishedRosterCount": 18
+      "publishedRosterCount": 19
     },
     {
       "id": "414",
@@ -134,7 +134,7 @@
         "NINERS Chemnitz"
       ],
       "key": "bbl|CHE",
-      "publishedRosterCount": 15
+      "publishedRosterCount": 16
     },
     {
       "id": "428",
@@ -145,7 +145,7 @@
         "SYNTAINICS MBC"
       ],
       "key": "bbl|MBC",
-      "publishedRosterCount": 14
+      "publishedRosterCount": 15
     },
     {
       "id": "554",
@@ -156,7 +156,7 @@
         "Veolia Towers Hamburg"
       ],
       "key": "bbl|HAM",
-      "publishedRosterCount": 19
+      "publishedRosterCount": 22
     },
     {
       "id": "426",
@@ -178,7 +178,7 @@
         "Science City Jena"
       ],
       "key": "bbl|JEN",
-      "publishedRosterCount": 15
+      "publishedRosterCount": 16
     },
     {
       "id": "473",
@@ -200,7 +200,7 @@
         "Basketball Löwen Braunschweig"
       ],
       "key": "bbl|BRA",
-      "publishedRosterCount": 20
+      "publishedRosterCount": 21
     }
   ],
   "roster": [
@@ -226,7 +226,9 @@
         "bcl-0299",
         "bsl-0020",
         "fiba-stat-bcl-293801",
-        "fiba-bcl-293801"
+        "fiba-bcl-293801",
+        "dragons-bbl-329-player-1039",
+        "dragons-bcl-123-player-14335"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -252,7 +254,9 @@
         "bbl-2001680",
         "bcl-0248",
         "fiba-stat-bcl-268211",
-        "fiba-bcl-268211"
+        "fiba-bcl-268211",
+        "dragons-bbl-329-player-1034",
+        "dragons-bcl-123-player-14334"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -278,7 +282,9 @@
         "bbl-56377",
         "bcl-0247",
         "fiba-stat-bcl-266877",
-        "fiba-bcl-266877"
+        "fiba-bcl-266877",
+        "dragons-bbl-329-player-1030",
+        "dragons-bcl-123-player-14333"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -306,7 +312,9 @@
         "bcl-0329",
         "fiba-stat-bcl-314821",
         "fiba-bcl-314821",
-        "sl-119"
+        "sl-119",
+        "dragons-bbl-329-player-1032",
+        "dragons-bcl-123-player-14358"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -331,7 +339,8 @@
       "ids": [
         "bbl-2004526",
         "fiba-stat-bcl-418511",
-        "fiba-bcl-418511"
+        "fiba-bcl-418511",
+        "dragons-bcl-123-player-4063"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -357,7 +366,9 @@
         "bbl-56414",
         "bcl-0183",
         "fiba-stat-bcl-227397",
-        "fiba-bcl-227397"
+        "fiba-bcl-227397",
+        "dragons-bbl-329-player-1029",
+        "dragons-bcl-123-player-14332"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -383,7 +394,9 @@
         "bbl-2004102",
         "bbl-2001900",
         "fiba-stat-bcl-340478",
-        "fiba-bcl-340478"
+        "fiba-bcl-340478",
+        "dragons-bbl-329-player-1038",
+        "dragons-bcl-123-player-14331"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -408,7 +421,9 @@
       "ids": [
         "bbl-1000868",
         "bcl-0056",
-        "fiba-bcl-188627"
+        "fiba-bcl-188627",
+        "dragons-bbl-329-player-1141",
+        "dragons-bcl-123-player-14330"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -434,7 +449,8 @@
         "bbl-2001679",
         "bcl-0316",
         "fiba-bcl-303548",
-        "sl-248"
+        "sl-248",
+        "dragons-bbl-329-player-1140"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -460,7 +476,9 @@
         "bbl-2001272",
         "bcl-0334",
         "fiba-stat-bcl-315951",
-        "fiba-bcl-315951"
+        "fiba-bcl-315951",
+        "dragons-bcl-123-player-14362",
+        "dragons-bbl-329-player-1033"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -487,7 +505,9 @@
         "il-21875",
         "fiba-stat-bcl-397827",
         "fiba-bcl-397827",
-        "sl-246"
+        "sl-246",
+        "dragons-bbl-329-player-1040",
+        "dragons-bcl-123-player-14329"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -513,7 +533,9 @@
         "bbl-2002150",
         "bcl-0377",
         "fiba-stat-bcl-340587",
-        "fiba-bcl-340587"
+        "fiba-bcl-340587",
+        "dragons-bbl-329-player-1036",
+        "dragons-bcl-123-player-14328"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -539,7 +561,9 @@
         "bbl-2002151",
         "bcl-0379",
         "fiba-stat-bcl-341600",
-        "fiba-bcl-341600"
+        "fiba-bcl-341600",
+        "dragons-bbl-329-player-1037",
+        "dragons-bcl-123-player-14327"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -565,7 +589,9 @@
         "bbl-57252",
         "bcl-0375",
         "fiba-stat-bcl-340425",
-        "fiba-bcl-340425"
+        "fiba-bcl-340425",
+        "dragons-bbl-329-player-1035",
+        "dragons-bcl-123-player-14326"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -591,11 +617,41 @@
         "bbl-2004104",
         "proa-2001543-477",
         "fiba-stat-bcl-251113",
-        "fiba-bcl-251113"
+        "fiba-bcl-251113",
+        "dragons-bbl-329-player-1031",
+        "dragons-bcl-123-player-14325"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005402",
+      "name": "Yankuba Sima Fatty",
+      "number": "77",
+      "dob": "28.07.1996",
+      "birthDate": "1996-07-28",
+      "born": 1996,
+      "height": 211,
+      "weight": 102,
+      "position": "C",
+      "nationality": "ES",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005402",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005402",
+      "teamId": "413",
+      "teamName": "ALBA BERLIN",
+      "source": "https://www.easycredit-bbl.de/teams/413/2026",
+      "ids": [
+        "bbl-2005402",
+        "acb-20213230",
+        "euroleague-005596",
+        "dragons-bbl-329-player-4585",
+        "fiba-bcl-210287",
+        "dragons-bcl-123-player-4656"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2002152",
@@ -635,12 +691,14 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004296",
       "profile": "https://www.easycredit-bbl.de/spieler/2004296",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004296",
         "euroleague-014134",
-        "acb-30004050"
+        "acb-30004050",
+        "dragons-el-69-player-511",
+        "dragons-bbl-329-player-511"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -660,15 +718,45 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001197",
       "profile": "https://www.easycredit-bbl.de/spieler/2001197",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2001197",
-        "euroleague-011244"
+        "euroleague-011244",
+        "dragons-el-69-player-505",
+        "dragons-bbl-329-player-505"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005557",
+      "name": "Eugene German",
+      "number": "2",
+      "dob": "02.12.1997",
+      "birthDate": "1997-12-02",
+      "born": 1997,
+      "height": 183,
+      "weight": 84,
+      "position": "PG",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005557",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005557",
+      "teamId": "486",
+      "teamName": "FC Bayern Basketball",
+      "source": "https://www.easycredit-bbl.de/teams/486/2026",
+      "ids": [
+        "bbl-2005557",
+        "cba-16",
+        "euroleague-015152",
+        "dragons-el-69-player-495",
+        "il26-26032",
+        "dragons-isr-7-player-14484"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2004631",
@@ -684,13 +772,15 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004631",
       "profile": "https://www.easycredit-bbl.de/spieler/2004631",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004631",
         "gl-339",
         "nba-382",
-        "euroleague-014732"
+        "euroleague-014732",
+        "dragons-el-69-player-504",
+        "dragons-bbl-329-player-504"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -710,12 +800,14 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004295",
       "profile": "https://www.easycredit-bbl.de/spieler/2004295",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004295",
         "euroleague-013370",
-        "aba-4806"
+        "aba-4806",
+        "dragons-el-69-player-2499",
+        "dragons-bbl-329-player-1026"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -735,11 +827,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/56634",
       "profile": "https://www.easycredit-bbl.de/spieler/56634",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-56634",
-        "euroleague-001557"
+        "euroleague-001557",
+        "dragons-bbl-329-player-1027",
+        "dragons-el-69-player-1027"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -759,11 +853,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001198",
       "profile": "https://www.easycredit-bbl.de/spieler/2001198",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2001198",
-        "euroleague-007201"
+        "euroleague-007201",
+        "dragons-el-69-player-514",
+        "dragons-bbl-329-player-514"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -783,13 +879,15 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004292",
       "profile": "https://www.easycredit-bbl.de/spieler/2004292",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004292",
         "eurocup-010726",
         "bbl-56521",
-        "euroleague-010726"
+        "euroleague-010726",
+        "dragons-bbl-329-player-507",
+        "dragons-el-69-player-507"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -809,11 +907,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001668",
       "profile": "https://www.easycredit-bbl.de/spieler/2001668",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2001668",
-        "euroleague-013290"
+        "euroleague-013290",
+        "dragons-el-69-player-508",
+        "dragons-bbl-329-player-508"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -833,11 +933,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/56400",
       "profile": "https://www.easycredit-bbl.de/spieler/56400",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-56400",
-        "euroleague-001288"
+        "euroleague-001288",
+        "dragons-el-69-player-510",
+        "dragons-bbl-329-player-510"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -857,11 +959,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/56384",
       "profile": "https://www.easycredit-bbl.de/spieler/56384",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-56384",
-        "euroleague-004508"
+        "euroleague-004508",
+        "dragons-el-69-player-512",
+        "dragons-bbl-329-player-512"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -881,10 +985,11 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002114",
       "profile": "https://www.easycredit-bbl.de/spieler/2002114",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
-        "bbl-2002114"
+        "bbl-2002114",
+        "euroleague-013579"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -904,11 +1009,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001452",
       "profile": "https://www.easycredit-bbl.de/spieler/2001452",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2001452",
-        "euroleague-009513"
+        "euroleague-009513",
+        "dragons-el-69-player-506",
+        "dragons-bbl-329-player-506"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -928,7 +1035,7 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002074",
       "profile": "https://www.easycredit-bbl.de/spieler/2002074",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2002074"
@@ -951,11 +1058,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002017",
       "profile": "https://www.easycredit-bbl.de/spieler/2002017",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2002017",
-        "euroleague-007519"
+        "euroleague-007519",
+        "dragons-el-69-player-509",
+        "dragons-bbl-329-player-509"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -975,12 +1084,14 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004293",
       "profile": "https://www.easycredit-bbl.de/spieler/2004293",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004293",
         "jbl-94",
-        "euroleague-003958"
+        "euroleague-003958",
+        "dragons-el-69-player-513",
+        "dragons-bbl-329-player-513"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1000,10 +1111,11 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002124",
       "profile": "https://www.easycredit-bbl.de/spieler/2002124",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
-        "bbl-2002124"
+        "bbl-2002124",
+        "euroleague-013541"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1023,11 +1135,12 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003123",
       "profile": "https://www.easycredit-bbl.de/spieler/2003123",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2003123",
-        "euroleague-012158"
+        "euroleague-012158",
+        "dragons-bbl-329-player-4734"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1047,35 +1160,11 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003135",
       "profile": "https://www.easycredit-bbl.de/spieler/2003135",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2003135",
         "euroleague-012838"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2001866",
-      "name": "Kamar Baldwin",
-      "number": "44",
-      "dob": "15.09.1997",
-      "birthDate": "1997-09-15",
-      "born": 1997,
-      "height": 185,
-      "weight": 86,
-      "position": "PG",
-      "nationality": "US/GE",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001866",
-      "profile": "https://www.easycredit-bbl.de/spieler/2001866",
-      "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
-      "source": "https://www.easycredit-bbl.de/teams/486/2026",
-      "ids": [
-        "bbl-2001866",
-        "euroleague-012597"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1095,13 +1184,13 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005038",
       "profile": "https://www.easycredit-bbl.de/spieler/2005038",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2005038"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -1118,13 +1207,43 @@
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004294",
       "profile": "https://www.easycredit-bbl.de/spieler/2004294",
       "teamId": "486",
-      "teamName": "FC Bayern München Basketball",
+      "teamName": "FC Bayern Basketball",
       "source": "https://www.easycredit-bbl.de/teams/486/2026",
       "ids": [
         "bbl-2004294",
         "eurocup-013278",
         "il-21814",
-        "euroleague-013278"
+        "euroleague-013278",
+        "dragons-el-69-player-515",
+        "dragons-bbl-329-player-515"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2001866",
+      "name": "Kamar Baldwin",
+      "number": "44",
+      "dob": "15.09.1997",
+      "birthDate": "1997-09-15",
+      "born": 1997,
+      "height": 185,
+      "weight": 86,
+      "position": "PG",
+      "nationality": "US/GE",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001866",
+      "profile": "https://www.easycredit-bbl.de/spieler/2001866",
+      "teamId": "486",
+      "teamName": "FC Bayern Basketball",
+      "source": "https://www.easycredit-bbl.de/teams/486/2026",
+      "ids": [
+        "bbl-2001866",
+        "euroleague-012597",
+        "dragons-bbl-329-player-1028",
+        "dragons-el-69-player-1028-team-171",
+        "dragons-el-69-player-1028",
+        "dragons-isr-7-player-18130"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1148,7 +1267,11 @@
       "source": "https://www.easycredit-bbl.de/teams/420/2026",
       "ids": [
         "bbl-2003192",
-        "bbl-2000774"
+        "bbl-2000774",
+        "dragons-bbl-329-player-988",
+        "fiba-stat-bcl-348424",
+        "fiba-bcl-348424",
+        "dragons-bcl-123-player-3323"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1175,7 +1298,11 @@
         "il-25944",
         "fec-3",
         "fiba-stat-bcl-373437",
-        "fiba-bcl-373437"
+        "fiba-bcl-373437",
+        "dragons-ncaa-6063-player-7162",
+        "ncaam-espn-5455111",
+        "dragons-bcl-123-player-14357",
+        "dragons-bbl-329-player-996"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1201,7 +1328,10 @@
         "bbl-2003904",
         "slovakia-rg170065-rgteam-2686",
         "fiba-stat-bcl-400832",
-        "fiba-bcl-400832"
+        "fiba-bcl-400832",
+        "dragons-bbl-329-player-998",
+        "dragons-bcl-123-player-14353",
+        "dragons-ncaa-6063-player-19420"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1233,6 +1363,31 @@
       "photoStatus": "verified"
     },
     {
+      "id": "2005520",
+      "name": "Demarcus Demonia",
+      "number": "8",
+      "dob": "12.08.1999",
+      "birthDate": "1999-08-12",
+      "born": 1999,
+      "height": 201,
+      "weight": 89,
+      "position": "PF",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005520",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005520",
+      "teamId": "420",
+      "teamName": "BMA365 Bamberg Baskets",
+      "source": "https://www.easycredit-bbl.de/teams/420/2026",
+      "ids": [
+        "bbl-2005520",
+        "bbl-2001514",
+        "dragons-bcl-123-player-18252"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
+    },
+    {
       "id": "2003196",
       "name": "Mylik Wilson",
       "number": "10",
@@ -1252,7 +1407,10 @@
         "bbl-2003196",
         "hun-A443176",
         "fiba-stat-bcl-397876",
-        "fiba-bcl-397876"
+        "fiba-bcl-397876",
+        "dragons-bbl-329-player-995",
+        "dragons-bcl-123-player-14352",
+        "sl-271"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1267,7 +1425,7 @@
       "born": 2002,
       "height": 195,
       "weight": 82,
-      "position": "PG",
+      "position": "SG",
       "nationality": "CZ",
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001513",
       "profile": "https://www.easycredit-bbl.de/spieler/2001513",
@@ -1277,7 +1435,9 @@
       "ids": [
         "bbl-2001513",
         "fiba-stat-bcl-254117",
-        "fiba-bcl-254117"
+        "fiba-bcl-254117",
+        "dragons-bbl-329-player-992",
+        "dragons-bcl-123-player-14351"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1300,10 +1460,13 @@
       "teamName": "BMA365 Bamberg Baskets",
       "source": "https://www.easycredit-bbl.de/teams/420/2026",
       "ids": [
-        "bbl-2005242"
+        "bbl-2005242",
+        "dragons-bbl-329-player-5422",
+        "fiba-bcl-362768",
+        "dragons-bcl-123-player-4633"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -1327,7 +1490,9 @@
         "gl-479",
         "nba-538",
         "fiba-stat-bcl-288681",
-        "fiba-bcl-288681"
+        "fiba-bcl-288681",
+        "dragons-bbl-329-player-997",
+        "dragons-bcl-123-player-14350"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1353,33 +1518,9 @@
         "bbl-2003195",
         "ncaam-1965",
         "fiba-stat-bcl-421324",
-        "fiba-bcl-421324"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2004061",
-      "name": "Hason Ward",
-      "number": "20",
-      "dob": "24.09.2000",
-      "birthDate": "2000-09-24",
-      "born": 2000,
-      "height": 206,
-      "weight": 102,
-      "position": "C",
-      "nationality": "BB/RW",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004061",
-      "profile": "https://www.easycredit-bbl.de/spieler/2004061",
-      "teamId": "420",
-      "teamName": "BMA365 Bamberg Baskets",
-      "source": "https://www.easycredit-bbl.de/teams/420/2026",
-      "ids": [
-        "bbl-2004061",
-        "lba-9315",
-        "gl-171",
-        "fiba-bcl-225007"
+        "fiba-bcl-421324",
+        "dragons-bbl-329-player-994",
+        "dragons-bcl-123-player-14349"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1404,7 +1545,9 @@
       "ids": [
         "bbl-2003806",
         "bbl-2001148",
-        "fiba-bcl-395403"
+        "fiba-bcl-395403",
+        "dragons-bbl-329-player-991",
+        "dragons-bcl-123-player-14347"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1429,7 +1572,9 @@
       "ids": [
         "bbl-2001511",
         "fiba-stat-bcl-204548",
-        "fiba-bcl-204548"
+        "fiba-bcl-204548",
+        "dragons-bbl-329-player-989",
+        "dragons-bcl-123-player-14346"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1455,7 +1600,9 @@
         "bbl-2003194",
         "il-21851",
         "fiba-stat-bcl-368981",
-        "fiba-bcl-368981"
+        "fiba-bcl-368981",
+        "dragons-bbl-329-player-993",
+        "dragons-bcl-123-player-14345"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1482,7 +1629,39 @@
         "bbl-2001516",
         "fec-277",
         "fiba-stat-bcl-251071",
-        "fiba-bcl-251071"
+        "fiba-bcl-251071",
+        "dragons-bbl-329-player-990",
+        "dragons-bcl-123-player-14344"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2004061",
+      "name": "Hason Ward",
+      "number": "20",
+      "dob": "24.09.2000",
+      "birthDate": "2000-09-24",
+      "born": 2000,
+      "height": 206,
+      "weight": 102,
+      "position": "C",
+      "nationality": "BB/RW",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004061",
+      "profile": "https://www.easycredit-bbl.de/spieler/2004061",
+      "teamId": "420",
+      "teamName": "BMA365 Bamberg Baskets",
+      "source": "https://www.easycredit-bbl.de/teams/420/2026",
+      "ids": [
+        "bbl-2004061",
+        "lba-9315",
+        "gl-171",
+        "fiba-bcl-225007",
+        "dragons-bbl-329-player-999",
+        "dragons-bcl-123-player-14348",
+        "dragons-fec-127-player-14348",
+        "dragons-gre-335-player-17993"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1509,13 +1688,13 @@
         "bbl-2001733",
         "enbl-97",
         "fiba-stat-bcl-400006",
-        "fiba-bcl-400006"
+        "fiba-bcl-400006",
+        "dragons-bbl-329-player-1116",
+        "dragons-bcl-123-player-14307"
       ],
-      "match": "Distinct Marcus Foster identity verified by official birth date",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
-      "photoStatus": "official-roster-image",
-      "identityChecked": "2026-11-04",
-      "identitySource": "https://www.telekom-baskets-bonn.de/presse/newsarchiv/mehr-als-ein-ersatz-marcus-foster-bleibt-in-bonn"
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2004062",
@@ -1538,7 +1717,9 @@
         "hrv-0176",
         "enbl-374",
         "fiba-stat-bcl-374680",
-        "fiba-bcl-374680"
+        "fiba-bcl-374680",
+        "dragons-bbl-329-player-1117",
+        "dragons-bcl-123-player-14306"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1563,7 +1744,9 @@
       "ids": [
         "bbl-2001785",
         "fiba-stat-bcl-373144",
-        "fiba-bcl-373144"
+        "fiba-bcl-373144",
+        "dragons-bbl-329-player-1115",
+        "dragons-bcl-123-player-14305"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1610,7 +1793,9 @@
       "source": "https://www.easycredit-bbl.de/teams/415/2026",
       "ids": [
         "bbl-2001685",
-        "fiba-bcl-274320"
+        "fiba-bcl-274320",
+        "dragons-bbl-329-player-1113",
+        "dragons-bcl-123-player-4570"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1658,7 +1843,9 @@
       "ids": [
         "bbl-2001683",
         "fiba-stat-bcl-170251",
-        "fiba-bcl-170251"
+        "fiba-bcl-170251",
+        "dragons-bbl-329-player-1110",
+        "dragons-bcl-123-player-14304"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1683,7 +1870,9 @@
       "ids": [
         "bbl-2001787",
         "fiba-stat-bcl-322719",
-        "fiba-bcl-322719"
+        "fiba-bcl-322719",
+        "dragons-bbl-329-player-1114",
+        "dragons-bcl-123-player-14303"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1707,7 +1896,8 @@
       "source": "https://www.easycredit-bbl.de/teams/415/2026",
       "ids": [
         "bbl-2001788",
-        "fiba-bcl-340608"
+        "fiba-bcl-340608",
+        "dragons-bbl-329-player-1157"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1731,7 +1921,8 @@
       "source": "https://www.easycredit-bbl.de/teams/415/2026",
       "ids": [
         "bbl-2004072",
-        "fiba-bcl-348529"
+        "fiba-bcl-348529",
+        "dragons-bcl-123-player-4569"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1781,7 +1972,9 @@
         "bbl-2004120",
         "proa-2001753-569",
         "fiba-stat-bcl-240657",
-        "fiba-bcl-240657"
+        "fiba-bcl-240657",
+        "dragons-bbl-329-player-1112",
+        "dragons-bcl-123-player-14301"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1806,7 +1999,9 @@
       "ids": [
         "bbl-2001686",
         "fiba-stat-bcl-296476",
-        "fiba-bcl-296476"
+        "fiba-bcl-296476",
+        "dragons-bbl-329-player-1111",
+        "dragons-bcl-123-player-14300"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1901,7 +2096,9 @@
       "ids": [
         "bbl-2001682",
         "fiba-stat-bcl-303594",
-        "fiba-bcl-303594"
+        "fiba-bcl-303594",
+        "dragons-bbl-329-player-1109",
+        "dragons-bcl-123-player-14299"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1928,7 +2125,9 @@
         "euroleague-004512",
         "bbl-2001669",
         "fiba-stat-bcl-196273",
-        "fiba-bcl-196273"
+        "fiba-bcl-196273",
+        "dragons-bbl-329-player-1108",
+        "dragons-bcl-123-player-14298"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -1953,34 +2152,13 @@
       "ids": [
         "bbl-2003807",
         "proa-2001839-556",
-        "fiba-bcl-293527"
+        "fiba-bcl-293527",
+        "dragons-bbl-329-player-1557",
+        "dragons-bcl-123-player-14361"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
-    },
-    {
-      "id": "2002013",
-      "name": "Malik Idbihi",
-      "number": "32",
-      "dob": "07.06.2009",
-      "birthDate": "2009-06-07",
-      "born": 2009,
-      "height": 194,
-      "weight": 86,
-      "position": "PG",
-      "nationality": "DE/CA",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002013",
-      "profile": "https://www.easycredit-bbl.de/spieler/2002013",
-      "teamId": "415",
-      "teamName": "Telekom Baskets Bonn",
-      "source": "https://www.easycredit-bbl.de/teams/415/2026",
-      "ids": [
-        "bbl-2002013"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "official-roster-image"
     },
     {
       "id": "2002971",
@@ -2002,7 +2180,9 @@
         "bbl-2002971",
         "bbl-2002226",
         "fiba-stat-bcl-168297",
-        "fiba-bcl-168297"
+        "fiba-bcl-168297",
+        "dragons-bbl-329-player-1107",
+        "dragons-bcl-123-player-14297"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2073,8 +2253,31 @@
       "ids": [
         "bbl-2004765"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "official-roster-image"
+    },
+    {
+      "id": "2002013",
+      "name": "Malik Idbihi",
+      "number": "32",
+      "dob": "07.06.2009",
+      "birthDate": "2009-06-07",
+      "born": 2009,
+      "height": 194,
+      "weight": 86,
+      "position": "PG",
+      "nationality": "DE/CA",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2002013",
+      "profile": "https://www.easycredit-bbl.de/spieler/2002013",
+      "teamId": "415",
+      "teamName": "Telekom Baskets Bonn",
+      "source": "https://www.easycredit-bbl.de/teams/415/2026",
+      "ids": [
+        "bbl-2002013"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -2098,7 +2301,10 @@
         "bnxt-5401",
         "bclq-374317",
         "fiba-fec-374317",
-        "bclq-stat-374317"
+        "bclq-stat-374317",
+        "dragons-bbl-329-player-917",
+        "dragons-bclq-125-player-917",
+        "dragons-fec-127-player-917"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2125,7 +2331,10 @@
         "bcl-0206",
         "bclq-238107",
         "fiba-fec-238107",
-        "bclq-stat-238107"
+        "bclq-stat-238107",
+        "dragons-bbl-329-player-916",
+        "dragons-bclq-125-player-916",
+        "dragons-fec-127-player-916"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2153,7 +2362,10 @@
         "britain-rg170118-rgteam-2788",
         "bclq-415240",
         "fiba-fec-415240",
-        "bclq-stat-415240"
+        "bclq-stat-415240",
+        "dragons-bbl-329-player-915",
+        "dragons-bclq-125-player-915",
+        "dragons-fec-127-player-915"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2180,7 +2392,10 @@
         "bcl-0479",
         "bclq-398997",
         "fiba-fec-398997",
-        "bclq-stat-398997"
+        "bclq-stat-398997",
+        "dragons-bbl-329-player-914",
+        "dragons-bclq-125-player-914",
+        "dragons-fec-127-player-914"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2207,7 +2422,10 @@
         "bsl-0178",
         "bclq-373653",
         "fiba-fec-373653",
-        "bclq-stat-373653"
+        "bclq-stat-373653",
+        "dragons-bbl-329-player-913",
+        "dragons-bclq-125-player-913",
+        "dragons-fec-127-player-913"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2234,7 +2452,10 @@
         "rou-0015",
         "bclq-348798",
         "fiba-fec-348798",
-        "bclq-stat-348798"
+        "bclq-stat-348798",
+        "dragons-bbl-329-player-912",
+        "dragons-bclq-125-player-912",
+        "dragons-fec-127-player-912"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2261,7 +2482,10 @@
         "bbl-2001220",
         "bclq-337049",
         "fiba-fec-337049",
-        "bclq-stat-337049"
+        "bclq-stat-337049",
+        "dragons-bbl-329-player-911",
+        "dragons-bclq-125-player-911",
+        "dragons-fec-127-player-911"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2288,7 +2512,10 @@
         "proa-2001757-569",
         "bclq-349160",
         "fiba-fec-349160",
-        "bclq-stat-349160"
+        "bclq-stat-349160",
+        "dragons-bbl-329-player-910",
+        "dragons-bclq-125-player-910",
+        "dragons-fec-127-player-910"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2340,7 +2567,9 @@
         "bcl-0378",
         "bclq-340589",
         "fiba-fec-340589",
-        "bclq-stat-340589"
+        "bclq-stat-340589",
+        "dragons-bbl-329-player-909",
+        "dragons-fec-127-player-909"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2363,10 +2592,12 @@
       "teamName": "Fitness First Würzburg Baskets",
       "source": "https://www.easycredit-bbl.de/teams/540/2026",
       "ids": [
-        "bbl-2004579"
+        "bbl-2004579",
+        "dragons-bbl-329-player-5717",
+        "fiba-fec-391393"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -2388,7 +2619,8 @@
       "ids": [
         "bbl-2004580",
         "bnxt-4082",
-        "fiba-fec-302578"
+        "fiba-fec-302578",
+        "dragons-fec-127-player-4737"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2437,7 +2669,9 @@
       "ids": [
         "bbl-2004064",
         "proa-2002182-446",
-        "fiba-fec-190595"
+        "fiba-fec-190595",
+        "dragons-fec-127-player-4120",
+        "dragons-bbl-329-player-4643"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2464,7 +2698,10 @@
         "bcl-0448",
         "bclq-375256",
         "fiba-fec-375256",
-        "bclq-stat-375256"
+        "bclq-stat-375256",
+        "dragons-bbl-329-player-907",
+        "dragons-bclq-125-player-907",
+        "dragons-fec-127-player-907"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2491,7 +2728,10 @@
         "bcl-0317",
         "bclq-303550",
         "fiba-fec-303550",
-        "bclq-stat-303550"
+        "bclq-stat-303550",
+        "dragons-bbl-329-player-906",
+        "dragons-bclq-125-player-906",
+        "dragons-fec-127-player-906"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2517,7 +2757,9 @@
         "bbl-2003190",
         "euroleague-012268",
         "lnb-9321",
-        "eurocup-012268"
+        "eurocup-012268",
+        "dragons-ec-97-player-1137",
+        "dragons-bbl-329-player-1137"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2567,7 +2809,9 @@
       "ids": [
         "bbl-2003187",
         "bbl-2000735",
-        "eurocup-014915"
+        "eurocup-014915",
+        "dragons-ec-97-player-1131",
+        "dragons-bbl-329-player-1131"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2591,7 +2835,9 @@
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
         "bbl-2003772",
-        "eurocup-009193"
+        "eurocup-009193",
+        "dragons-bbl-329-player-1139",
+        "dragons-ec-97-player-1139"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2616,7 +2862,8 @@
       "ids": [
         "bbl-2001987",
         "eurocup-013624",
-        "proa-2001363"
+        "proa-2001363",
+        "dragons-ec-97-player-18282"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2640,7 +2887,9 @@
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
         "bbl-2001608",
-        "eurocup-011545"
+        "eurocup-011545",
+        "dragons-ncaa-6063-player-6475",
+        "ncaam-espn-5460720"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2665,7 +2914,9 @@
       "ids": [
         "bbl-2003188",
         "proa-2001636-473",
-        "eurocup-014916"
+        "eurocup-014916",
+        "dragons-bbl-329-player-1135",
+        "dragons-ec-97-player-1135"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2690,7 +2941,9 @@
       "ids": [
         "bbl-2001985",
         "eurocup-013064",
-        "proa-2001951"
+        "proa-2001951",
+        "dragons-ec-97-player-1133",
+        "dragons-bbl-329-player-1133"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2715,7 +2968,10 @@
       "ids": [
         "bbl-2003842",
         "bbl-2003136",
-        "eurocup-010072"
+        "eurocup-010072",
+        "dragons-ec-97-player-1130",
+        "ncaam-2434",
+        "dragons-bbl-329-player-1130"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2763,7 +3019,9 @@
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
         "bbl-2003197",
-        "proa-6164-527"
+        "proa-6164-527",
+        "eurocup-015234",
+        "dragons-bbl-329-player-1154"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2786,7 +3044,8 @@
       "teamName": "ratiopharm ulm",
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
-        "bbl-2004705"
+        "bbl-2004705",
+        "eurocup-015219"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2811,7 +3070,9 @@
       "ids": [
         "bbl-2003189",
         "gl-238",
-        "eurocup-014917"
+        "eurocup-014917",
+        "dragons-ec-97-player-1136",
+        "dragons-bbl-329-player-1136"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2836,7 +3097,9 @@
       "ids": [
         "bbl-2004706",
         "lnb-8699",
-        "eurocup-014918"
+        "eurocup-014918",
+        "dragons-ec-97-player-4577",
+        "dragons-bbl-329-player-14378"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2860,7 +3123,8 @@
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
         "bbl-2004601",
-        "proa-2001259"
+        "proa-2001259",
+        "dragons-bbl-329-player-4696"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2886,7 +3150,10 @@
         "bbl-2004145",
         "aba-5289",
         "bbl-2003061",
-        "slo-0166"
+        "slo-0166",
+        "dragons-ec-97-player-2912",
+        "eurocup-014919",
+        "dragons-bbl-329-player-1134"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2910,9 +3177,11 @@
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
         "bbl-2005104",
-        "eurocup-015230"
+        "eurocup-015230",
+        "dragons-ec-97-player-1129",
+        "dragons-bbl-329-player-1129"
       ],
-      "match": "Full name and birth year",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image"
     },
@@ -2935,7 +3204,9 @@
       "ids": [
         "bbl-2003852",
         "proa-6723-425",
-        "eurocup-010079"
+        "eurocup-010079",
+        "dragons-bbl-329-player-1132",
+        "dragons-ec-97-player-1132"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -2958,10 +3229,39 @@
       "teamName": "ratiopharm ulm",
       "source": "https://www.easycredit-bbl.de/teams/418/2026",
       "ids": [
-        "bbl-2005111"
+        "bbl-2005111",
+        "eurocup-014105",
+        "euroleague-014105"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "official-roster-image"
+    },
+    {
+      "id": "2005481",
+      "name": "Filip Stanic",
+      "number": "65",
+      "dob": "14.01.1998",
+      "birthDate": "1998-01-14",
+      "born": 1998,
+      "height": 206,
+      "weight": 120,
+      "position": "C",
+      "nationality": "DE",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005481",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005481",
+      "teamId": "418",
+      "teamName": "ratiopharm ulm",
+      "source": "https://www.easycredit-bbl.de/teams/418/2026",
+      "ids": [
+        "bbl-2005481",
+        "bbl-2001808",
+        "dragons-ec-97-player-15851",
+        "lnb-official-11187",
+        "dragons-bbl-329-player-15635"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -2984,33 +3284,9 @@
         "bbl-2003191",
         "euroleague-010319",
         "lnb-8344",
-        "eurocup-010319"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2004044",
-      "name": "DMitrik Trice",
-      "number": "0",
-      "dob": "02.05.1996",
-      "birthDate": "1996-05-02",
-      "born": 1996,
-      "height": 182,
-      "weight": 88,
-      "position": "SG",
-      "nationality": "US",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004044",
-      "profile": "https://www.easycredit-bbl.de/spieler/2004044",
-      "teamId": "541",
-      "teamName": "RASTA Vechta",
-      "source": "https://www.easycredit-bbl.de/teams/541/2026",
-      "ids": [
-        "bbl-2004044",
-        "aba2-0171",
-        "fiba-stat-bcl-304343",
-        "fiba-bcl-304343"
+        "eurocup-010319",
+        "dragons-ec-97-player-1138",
+        "dragons-bbl-329-player-1138"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3038,7 +3314,8 @@
         "proa-2001880-435",
         "bclq-315845",
         "fiba-bcl-315845",
-        "bclq-stat-315845"
+        "bclq-stat-315845",
+        "dragons-bcl-123-player-4095"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3067,7 +3344,10 @@
         "bclq-224226",
         "fiba-stat-bcl-224226",
         "fiba-bcl-224226",
-        "bclq-stat-224226"
+        "bclq-stat-224226",
+        "dragons-bbl-329-player-647",
+        "dragons-bcl-123-player-647",
+        "dragons-bclq-125-player-647"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3094,7 +3374,10 @@
         "bnxt-5483",
         "bclq-372896",
         "fiba-bcl-372896",
-        "bclq-stat-372896"
+        "bclq-stat-372896",
+        "dragons-bbl-329-player-14376",
+        "dragons-bcl-123-player-740",
+        "dragons-bclq-125-player-740"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3122,7 +3405,10 @@
         "bclq-374520",
         "fiba-stat-bcl-374520",
         "fiba-bcl-374520",
-        "bclq-stat-374520"
+        "bclq-stat-374520",
+        "dragons-bbl-329-player-648",
+        "dragons-bcl-123-player-648",
+        "dragons-bclq-125-player-648"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3151,7 +3437,10 @@
         "ncaam-3168",
         "fiba-stat-bcl-267079",
         "fiba-bcl-267079",
-        "bclq-stat-267079"
+        "bclq-stat-267079",
+        "dragons-bbl-329-player-649",
+        "dragons-bcl-123-player-649",
+        "dragons-bclq-125-player-649"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3178,7 +3467,9 @@
         "proa-2001879-435",
         "bclq-322278",
         "fiba-bcl-322278",
-        "bclq-stat-322278"
+        "bclq-stat-322278",
+        "dragons-bbl-329-player-1025",
+        "dragons-bcl-123-player-14356"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3231,7 +3522,14 @@
         "bbl-2001889",
         "il-25949",
         "gbl-4CA651BC",
-        "enbl-84"
+        "enbl-84",
+        "fiba-stat-bcl-321348",
+        "dragons-bbl-329-player-650",
+        "bclq-321348",
+        "fiba-bcl-321348",
+        "bclq-stat-321348",
+        "dragons-bcl-123-player-650",
+        "dragons-bclq-125-player-650"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3260,7 +3558,10 @@
         "bclq-348117",
         "fiba-stat-bcl-348117",
         "fiba-bcl-348117",
-        "bclq-stat-348117"
+        "bclq-stat-348117",
+        "dragons-bbl-329-player-651",
+        "dragons-bcl-123-player-651",
+        "dragons-bclq-125-player-651"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3287,7 +3588,10 @@
         "fec-343",
         "bclq-338971",
         "fiba-bcl-338971",
-        "bclq-stat-338971"
+        "bclq-stat-338971",
+        "dragons-bcl-123-player-739",
+        "dragons-bbl-329-player-14375",
+        "dragons-bclq-125-player-739"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3340,7 +3644,10 @@
         "fec-344",
         "bclq-211506",
         "fiba-bcl-211506",
-        "bclq-stat-211506"
+        "bclq-stat-211506",
+        "dragons-bbl-329-player-652",
+        "dragons-bcl-123-player-652",
+        "dragons-bclq-125-player-652"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3369,7 +3676,10 @@
         "bclq-344704",
         "fiba-stat-bcl-344704",
         "fiba-bcl-344704",
-        "bclq-stat-344704"
+        "bclq-stat-344704",
+        "dragons-bbl-329-player-653",
+        "dragons-bcl-123-player-653",
+        "dragons-bclq-125-player-653"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3396,11 +3706,42 @@
         "bclq-157637",
         "fiba-stat-bcl-157637",
         "fiba-bcl-157637",
-        "bclq-stat-157637"
+        "bclq-stat-157637",
+        "dragons-bbl-329-player-1024",
+        "dragons-bcl-123-player-654",
+        "dragons-bclq-125-player-654"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005412",
+      "name": "Justice Sueing",
+      "number": "22",
+      "dob": "15.03.1999",
+      "birthDate": "1999-03-15",
+      "born": 1999,
+      "height": 198,
+      "weight": 95,
+      "position": "SF",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005412",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005412",
+      "teamId": "541",
+      "teamName": "RASTA Vechta",
+      "source": "https://www.easycredit-bbl.de/teams/541/2026",
+      "ids": [
+        "bbl-2005412",
+        "bcl-0401",
+        "dragons-bbl-329-player-4588",
+        "por-24",
+        "fiba-bcl-347217",
+        "dragons-bcl-123-player-4657"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2001640",
@@ -3424,7 +3765,10 @@
         "bclq-251013",
         "fiba-stat-bcl-251013",
         "fiba-bcl-251013",
-        "bclq-stat-251013"
+        "bclq-stat-251013",
+        "dragons-bbl-329-player-655",
+        "dragons-bcl-123-player-655",
+        "dragons-bclq-125-player-655"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3452,7 +3796,41 @@
         "bclq-228442",
         "fiba-stat-bcl-228442",
         "fiba-bcl-228442",
-        "bclq-stat-228442"
+        "bclq-stat-228442",
+        "dragons-bbl-329-player-657",
+        "dragons-bcl-123-player-657",
+        "dragons-bclq-125-player-657"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2004044",
+      "name": "D'Mitrik Trice",
+      "number": "0",
+      "dob": "02.05.1996",
+      "birthDate": "1996-05-02",
+      "born": 1996,
+      "height": 182,
+      "weight": 88,
+      "position": "SG",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2004044",
+      "profile": "https://www.easycredit-bbl.de/spieler/2004044",
+      "teamId": "541",
+      "teamName": "RASTA Vechta",
+      "source": "https://www.easycredit-bbl.de/teams/541/2026",
+      "ids": [
+        "bbl-2004044",
+        "aba2-0171",
+        "fiba-stat-bcl-304343",
+        "fiba-bcl-304343",
+        "dragons-bcl-123-player-3552",
+        "bosnia-rg107601-rgteam-249",
+        "fiba-fec-304343",
+        "dragons-bbl-329-player-3211",
+        "dragons-fec-127-player-3552"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3481,7 +3859,13 @@
         "bclq-218204",
         "fiba-stat-bcl-218204",
         "fiba-bcl-218204",
-        "bclq-stat-218204"
+        "bclq-stat-218204",
+        "dragons-aus-1579-player-4157",
+        "nbl-official-aus:4ac42900-c6b9-11f1-b4ce-e5a03ab1f922",
+        "dragons-bcl-123-player-656",
+        "dragons-bbl-329-player-656",
+        "dragons-acb-17-player-18134",
+        "dragons-bclq-125-player-656"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3506,7 +3890,9 @@
       "ids": [
         "bbl-2003962",
         "bbl-2001561",
-        "fiba-fec-374318"
+        "fiba-fec-374318",
+        "dragons-bbl-329-player-1106",
+        "dragons-fec-127-player-14436"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3531,9 +3917,12 @@
       "ids": [
         "bbl-2005312",
         "bbl-2003134",
-        "fec-383"
+        "fec-383",
+        "dragons-fec-127-player-4128",
+        "fiba-fec-227761",
+        "dragons-bbl-329-player-4589"
       ],
-      "match": "Full name and birth year",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image"
     },
@@ -3557,7 +3946,8 @@
         "bbl-2003963",
         "bbl-2002228",
         "bcl-0124",
-        "fiba-fec-211507"
+        "fiba-fec-211507",
+        "dragons-fec-127-player-19469"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3580,7 +3970,9 @@
       "teamName": "VET-CONCEPT Gladiators Trier",
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
-        "bbl-6749"
+        "bbl-6749",
+        "dragons-bbl-329-player-1104",
+        "fiba-fec-286529"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3606,7 +3998,9 @@
         "bbl-2003964",
         "eurocup-011232",
         "bbl-2002982",
-        "fiba-fec-210272"
+        "fiba-fec-210272",
+        "dragons-fec-127-player-14435",
+        "dragons-bbl-329-player-1100"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3631,8 +4025,8 @@
       "ids": [
         "bbl-2005118"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -3652,7 +4046,10 @@
       "teamName": "VET-CONCEPT Gladiators Trier",
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
-        "bbl-6735"
+        "bbl-6735",
+        "dragons-fec-127-player-3823",
+        "fiba-fec-197007",
+        "dragons-bbl-329-player-1558"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3676,7 +4073,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-6158",
-        "fiba-fec-227392"
+        "fiba-fec-227392",
+        "dragons-fec-127-player-14434",
+        "dragons-bbl-329-player-1103"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3700,7 +4099,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-2003967",
-        "fiba-fec-423959"
+        "fiba-fec-423959",
+        "dragons-fec-127-player-14440",
+        "dragons-bbl-329-player-1559"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3726,7 +4127,7 @@
         "bbl-2005114",
         "proa-2004234"
       ],
-      "match": "Full name and birth year",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image"
     },
@@ -3748,7 +4149,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-6732",
-        "fiba-fec-423957"
+        "fiba-fec-423957",
+        "dragons-fec-127-player-3822",
+        "dragons-bbl-329-player-1097"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3764,7 +4167,7 @@
       "height": 185,
       "weight": 78,
       "position": "PG",
-      "nationality": "US",
+      "nationality": "DE/US",
       "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001330",
       "profile": "https://www.easycredit-bbl.de/spieler/2001330",
       "teamId": "414",
@@ -3772,7 +4175,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-2001330",
-        "fiba-fec-292771"
+        "fiba-fec-292771",
+        "dragons-bbl-329-player-1101",
+        "dragons-fec-127-player-14433"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3796,7 +4201,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-6736",
-        "fiba-fec-251115"
+        "fiba-fec-251115",
+        "dragons-fec-127-player-14432",
+        "dragons-bbl-329-player-1099"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3820,7 +4227,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-2004225",
-        "bnxt-1261"
+        "bnxt-1261",
+        "dragons-fec-127-player-18272",
+        "fiba-fec-323895"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3845,7 +4254,9 @@
       "ids": [
         "bbl-2003965",
         "bbl-2000729",
-        "fiba-fec-254146"
+        "fiba-fec-254146",
+        "dragons-bbl-329-player-1098",
+        "dragons-fec-127-player-14431"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3869,7 +4280,9 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-57650",
-        "fiba-fec-167294"
+        "fiba-fec-167294",
+        "dragons-bbl-329-player-1096",
+        "dragons-fec-127-player-14430"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3893,7 +4306,10 @@
       "source": "https://www.easycredit-bbl.de/teams/414/2026",
       "ids": [
         "bbl-2003966",
-        "bbl-2001667"
+        "bbl-2001667",
+        "dragons-bbl-329-player-1102",
+        "fiba-fec-317930",
+        "dragons-fec-127-player-3821"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3920,7 +4336,10 @@
         "eurocup-014208",
         "acb-30005189",
         "bbl-2001681",
-        "fiba-fec-315614"
+        "fiba-fec-315614",
+        "dragons-fec-127-player-14429",
+        "dragons-bbl-329-player-1105",
+        "dragons-ncaa-6063-player-15302"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3945,7 +4364,9 @@
       "ids": [
         "bbl-2001520",
         "fec-53",
-        "eurocup-014892"
+        "eurocup-014892",
+        "dragons-ec-97-player-1148",
+        "dragons-bbl-329-player-1148"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3970,7 +4391,9 @@
       "ids": [
         "bbl-2003789",
         "seriea2-A440136-lnp-9675",
-        "eurocup-014893"
+        "eurocup-014893",
+        "dragons-ec-97-player-1150",
+        "dragons-bbl-329-player-1150"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -3995,7 +4418,9 @@
       "ids": [
         "bbl-1000838",
         "fec-582",
-        "eurocup-004811"
+        "eurocup-004811",
+        "dragons-bbl-329-player-1142",
+        "dragons-ec-97-player-1142"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4020,7 +4445,9 @@
       "ids": [
         "bbl-1000839",
         "fec-54",
-        "eurocup-008256"
+        "eurocup-008256",
+        "dragons-bbl-329-player-1147",
+        "dragons-ec-97-player-1147"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4070,7 +4497,9 @@
         "bbl-2003803",
         "bbl-2001651",
         "fec-279",
-        "eurocup-014895"
+        "eurocup-014895",
+        "dragons-bbl-329-player-1144",
+        "dragons-ec-97-player-1144"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4118,7 +4547,9 @@
       "ids": [
         "bbl-2001505",
         "fec-57",
-        "eurocup-009758"
+        "eurocup-009758",
+        "dragons-ec-97-player-1146",
+        "dragons-bbl-329-player-1146"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4142,7 +4573,9 @@
       "source": "https://www.easycredit-bbl.de/teams/551/2026",
       "ids": [
         "bbl-56405",
-        "eurocup-008977"
+        "eurocup-008977",
+        "dragons-ec-97-player-1143",
+        "dragons-bbl-329-player-1143"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4167,7 +4600,9 @@
       "ids": [
         "bbl-2001519",
         "fec-103",
-        "eurocup-014896"
+        "eurocup-014896",
+        "dragons-ec-97-player-14367",
+        "dragons-bbl-329-player-4590"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4193,7 +4628,9 @@
         "bbl-2003802",
         "bbl-2001592",
         "bcl-0323",
-        "eurocup-013503"
+        "eurocup-013503",
+        "dragons-ec-97-player-1149",
+        "dragons-bbl-329-player-1149"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4241,7 +4678,9 @@
       "ids": [
         "bbl-2001506",
         "fec-60",
-        "eurocup-007478"
+        "eurocup-007478",
+        "dragons-ec-97-player-1145",
+        "dragons-bbl-329-player-1145"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4265,7 +4704,9 @@
       "source": "https://www.easycredit-bbl.de/teams/551/2026",
       "ids": [
         "bbl-2002126",
-        "eurocup-014897"
+        "eurocup-014897",
+        "dragons-ec-97-player-1170",
+        "dragons-bbl-329-player-1170"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4291,7 +4732,9 @@
         "bbl-2004004",
         "il-24829",
         "bcl-0265",
-        "eurocup-014898"
+        "eurocup-014898",
+        "dragons-ec-97-player-1153",
+        "dragons-bbl-329-player-1153"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4317,7 +4760,9 @@
         "bbl-2003804",
         "bcl-0236",
         "bsl-0065",
-        "eurocup-014899"
+        "eurocup-014899",
+        "dragons-ec-97-player-1151",
+        "dragons-bbl-329-player-1151"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4480,8 +4925,8 @@
       "ids": [
         "bbl-2004999"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -4526,7 +4971,9 @@
       "ids": [
         "bbl-2001821",
         "fec-61",
-        "eurocup-009197"
+        "eurocup-009197",
+        "dragons-ec-97-player-1152",
+        "dragons-bbl-329-player-1152"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4550,7 +4997,8 @@
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
         "bbl-2003996",
-        "bbl-57292"
+        "bbl-57292",
+        "dragons-bbl-329-player-3911"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4573,7 +5021,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2003998"
+        "bbl-2003998",
+        "dragons-bbl-329-player-1009"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4598,7 +5047,8 @@
       "ids": [
         "bbl-2004259",
         "lnb-10570",
-        "cebl-48"
+        "cebl-48",
+        "dragons-bbl-329-player-1010"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4645,7 +5095,8 @@
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
         "bbl-2003997",
-        "rou-0010"
+        "rou-0010",
+        "dragons-bbl-329-player-1008"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4668,7 +5119,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2001624"
+        "bbl-2001624",
+        "dragons-bbl-329-player-1006"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4714,7 +5166,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2002197"
+        "bbl-2002197",
+        "dragons-bbl-329-player-1005"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4738,7 +5191,8 @@
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
         "bbl-2003999",
-        "seriea2-A404347-lnp-1501075"
+        "seriea2-A404347-lnp-1501075",
+        "dragons-bbl-329-player-1003"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4762,7 +5216,8 @@
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
         "bbl-2003986",
-        "plk-0028"
+        "plk-0028",
+        "dragons-bbl-329-player-1007"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4785,7 +5240,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-56433"
+        "bbl-56433",
+        "dragons-bbl-329-player-1001"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4831,7 +5287,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2001225"
+        "bbl-2001225",
+        "dragons-bbl-329-player-1004"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4854,7 +5311,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2001223"
+        "bbl-2001223",
+        "dragons-bbl-329-player-1000"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4900,7 +5358,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2002082"
+        "bbl-2002082",
+        "dragons-bbl-329-player-1002"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4930,29 +5389,6 @@
       "photoStatus": "verified"
     },
     {
-      "id": "2001602",
-      "name": "Keeshawn Kellman",
-      "number": "32",
-      "dob": "19.08.2000",
-      "birthDate": "2000-08-19",
-      "born": 2000,
-      "height": 203,
-      "weight": 111,
-      "position": "C",
-      "nationality": "US/GY",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001602",
-      "profile": "https://www.easycredit-bbl.de/spieler/2001602",
-      "teamId": "433",
-      "teamName": "MHP RIESEN Ludwigsburg",
-      "source": "https://www.easycredit-bbl.de/teams/433/2026",
-      "ids": [
-        "bbl-2001602"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
       "id": "2002081",
       "name": "Lukas Modic",
       "number": "38",
@@ -4969,7 +5405,8 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2002081"
+        "bbl-2002081",
+        "dragons-bbl-329-player-1155"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -4992,7 +5429,31 @@
       "teamName": "MHP RIESEN Ludwigsburg",
       "source": "https://www.easycredit-bbl.de/teams/433/2026",
       "ids": [
-        "bbl-2004474"
+        "bbl-2004474",
+        "dragons-bbl-329-player-1011"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2001602",
+      "name": "Keeshawn Kellman",
+      "number": "32",
+      "dob": "19.08.2000",
+      "birthDate": "2000-08-19",
+      "born": 2000,
+      "height": 203,
+      "weight": 111,
+      "position": "C",
+      "nationality": "US/GY",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2001602",
+      "profile": "https://www.easycredit-bbl.de/spieler/2001602",
+      "teamId": "433",
+      "teamName": "MHP RIESEN Ludwigsburg",
+      "source": "https://www.easycredit-bbl.de/teams/433/2026",
+      "ids": [
+        "bbl-2001602"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5017,7 +5478,8 @@
       "ids": [
         "bbl-2003838",
         "hun-A775420",
-        "bcl-0435"
+        "bcl-0435",
+        "dragons-bbl-329-player-4697"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5043,7 +5505,8 @@
         "bbl-2003833",
         "aba-5475",
         "bcl-0298",
-        "hrv-0200"
+        "hrv-0200",
+        "dragons-bbl-329-player-1090"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5067,7 +5530,8 @@
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
         "bbl-2003831",
-        "bbl-2001512"
+        "bbl-2001512",
+        "dragons-bbl-329-player-1089"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5091,7 +5555,8 @@
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
         "bbl-2003836",
-        "plk-0040"
+        "plk-0040",
+        "dragons-bbl-329-player-1093"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5117,9 +5582,10 @@
         "bbl-2005088",
         "aba-2667",
         "bcl-0172",
-        "kls-sl-78"
+        "kls-sl-78",
+        "dragons-bbl-329-player-3191"
       ],
-      "match": "Full name and birth year",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image"
     },
@@ -5141,7 +5607,8 @@
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
         "bbl-2003834",
-        "proa-2001729-527"
+        "proa-2001729-527",
+        "dragons-bbl-329-player-1091"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5166,7 +5633,11 @@
       "ids": [
         "bbl-2003841",
         "lba-9020",
-        "sl-154"
+        "sl-154",
+        "dragons-glg-5945-player-5552",
+        "bosnia-rg165903",
+        "dragons-bbl-329-player-1095",
+        "dragons-ncaa-6063-player-10269"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5189,7 +5660,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2001773"
+        "bbl-2001773",
+        "dragons-bbl-329-player-1087"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5212,7 +5684,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2003839"
+        "bbl-2003839",
+        "dragons-bbl-329-player-1094"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5237,7 +5710,8 @@
       "ids": [
         "bbl-2003830",
         "bbl-56755",
-        "bcl-0106"
+        "bcl-0106",
+        "dragons-bbl-329-player-1086"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5260,7 +5734,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-56621"
+        "bbl-56621",
+        "dragons-bbl-329-player-5718"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5283,7 +5758,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2001043"
+        "bbl-2001043",
+        "dragons-bbl-329-player-1088"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5306,10 +5782,11 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2005090"
+        "bbl-2005090",
+        "dragons-bbl-329-player-4591"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -5352,7 +5829,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2002164"
+        "bbl-2002164",
+        "dragons-bbl-329-player-1092"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5377,8 +5855,8 @@
       "ids": [
         "bbl-2005089"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -5398,7 +5876,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2002163"
+        "bbl-2002163",
+        "dragons-bbl-329-player-1562"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5423,8 +5902,8 @@
       "ids": [
         "bbl-2005110"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -5444,7 +5923,8 @@
       "teamName": "EWE Baskets Oldenburg",
       "source": "https://www.easycredit-bbl.de/teams/430/2026",
       "ids": [
-        "bbl-2001488"
+        "bbl-2001488",
+        "dragons-bbl-329-player-1156"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5469,7 +5949,9 @@
       "ids": [
         "bbl-2003889",
         "lnb-9567",
-        "eurocup-014928"
+        "eurocup-014928",
+        "dragons-ec-97-player-1055",
+        "dragons-bbl-329-player-1055"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5494,7 +5976,9 @@
       "ids": [
         "bbl-2003890",
         "bbl-2001625",
-        "eurocup-014929"
+        "eurocup-014929",
+        "dragons-ec-97-player-1058",
+        "dragons-bbl-329-player-1058"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5520,32 +6004,8 @@
         "bbl-2003891",
         "lnb-1496",
         "bcl-0173",
-        "eurocup-007481"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2003892",
-      "name": "Alexander Richardson",
-      "number": "9",
-      "dob": "09.09.2003",
-      "birthDate": "2003-09-09",
-      "born": 2003,
-      "height": 206,
-      "weight": 108,
-      "position": "C",
-      "nationality": "DE/GB",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003892",
-      "profile": "https://www.easycredit-bbl.de/spieler/2003892",
-      "teamId": "485",
-      "teamName": "NINERS Chemnitz",
-      "source": "https://www.easycredit-bbl.de/teams/485/2026",
-      "ids": [
-        "bbl-2003892",
-        "ncaam-5329",
-        "eurocup-010074"
+        "eurocup-007481",
+        "dragons-ec-97-player-18244"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5569,7 +6029,10 @@
       "source": "https://www.easycredit-bbl.de/teams/485/2026",
       "ids": [
         "bbl-2003893",
-        "ncaam-1803"
+        "ncaam-1803",
+        "eurocup-008216",
+        "dragons-bbl-329-player-1056",
+        "dragons-ec-97-player-2468"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5593,32 +6056,9 @@
       "source": "https://www.easycredit-bbl.de/teams/485/2026",
       "ids": [
         "bbl-58181",
-        "eurocup-013893"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2003894",
-      "name": "Darion Atkins",
-      "number": "17",
-      "dob": "17.09.1992",
-      "birthDate": "1992-09-17",
-      "born": 1992,
-      "height": 203,
-      "weight": 103,
-      "position": "C",
-      "nationality": "US",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003894",
-      "profile": "https://www.easycredit-bbl.de/spieler/2003894",
-      "teamId": "485",
-      "teamName": "NINERS Chemnitz",
-      "source": "https://www.easycredit-bbl.de/teams/485/2026",
-      "ids": [
-        "bbl-2003894",
-        "il-24812",
-        "eurocup-011811"
+        "eurocup-013893",
+        "dragons-bbl-329-player-1172",
+        "dragons-ec-97-player-14578"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5642,7 +6082,8 @@
       "source": "https://www.easycredit-bbl.de/teams/485/2026",
       "ids": [
         "bbl-2002107",
-        "eurocup-014109"
+        "eurocup-014109",
+        "dragons-bbl-329-player-1564"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5667,7 +6108,9 @@
       "ids": [
         "bbl-2003895",
         "bbl-2001848",
-        "eurocup-014930"
+        "eurocup-014930",
+        "dragons-ec-97-player-1060",
+        "dragons-bbl-329-player-1060"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5693,7 +6136,9 @@
         "bbl-2003896",
         "bbl-1000852",
         "bcl-0153",
-        "eurocup-006872"
+        "eurocup-006872",
+        "dragons-ec-97-player-1053",
+        "dragons-bbl-329-player-1053"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5720,7 +6165,9 @@
         "eurocup-014185",
         "aba-5094",
         "bcl-0412",
-        "rou-0086"
+        "rou-0086",
+        "dragons-ec-97-player-1062",
+        "dragons-bbl-329-player-1062"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5745,7 +6192,9 @@
       "ids": [
         "bbl-2003886",
         "bbl-2001560",
-        "eurocup-014931"
+        "eurocup-014931",
+        "dragons-ec-97-player-1059",
+        "dragons-bbl-329-player-1059"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5770,7 +6219,9 @@
       "ids": [
         "bbl-2003885",
         "proa-2001847-435",
-        "eurocup-014932"
+        "eurocup-014932",
+        "dragons-ec-97-player-1061",
+        "dragons-bbl-329-player-1061"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5801,6 +6252,35 @@
       "photoStatus": "verified"
     },
     {
+      "id": "2005387",
+      "name": "Ryan Mikesell",
+      "number": "33",
+      "dob": "29.12.1996",
+      "birthDate": "1996-12-29",
+      "born": 1996,
+      "height": 201,
+      "weight": 96,
+      "position": "SF",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005387",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005387",
+      "teamId": "485",
+      "teamName": "NINERS Chemnitz",
+      "source": "https://www.easycredit-bbl.de/teams/485/2026",
+      "ids": [
+        "bbl-2005387",
+        "bbl-2003030",
+        "eurocup-014100",
+        "dragons-ec-97-player-4576",
+        "bcl-0296",
+        "britain-rg85388-rgteam-959",
+        "dragons-bbl-329-player-14377"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
+    },
+    {
       "id": "2003897",
       "name": "Jannis von Seckendorff",
       "number": "90",
@@ -5819,7 +6299,63 @@
       "ids": [
         "bbl-2003897",
         "proa-2002026-439",
-        "eurocup-014933"
+        "eurocup-014933",
+        "dragons-ec-97-player-1057",
+        "dragons-bbl-329-player-1057"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2003892",
+      "name": "Alexander Richardson",
+      "number": "9",
+      "dob": "09.09.2003",
+      "birthDate": "2003-09-09",
+      "born": 2003,
+      "height": 206,
+      "weight": 108,
+      "position": "C",
+      "nationality": "DE/GB",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003892",
+      "profile": "https://www.easycredit-bbl.de/spieler/2003892",
+      "teamId": "485",
+      "teamName": "NINERS Chemnitz",
+      "source": "https://www.easycredit-bbl.de/teams/485/2026",
+      "ids": [
+        "bbl-2003892",
+        "ncaam-5329",
+        "eurocup-010074",
+        "dragons-bbl-329-player-1054",
+        "dragons-ec-97-player-1054"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
+    },
+    {
+      "id": "2003894",
+      "name": "Darion Atkins",
+      "number": "17",
+      "dob": "17.09.1992",
+      "birthDate": "1992-09-17",
+      "born": 1992,
+      "height": 203,
+      "weight": 103,
+      "position": "C",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003894",
+      "profile": "https://www.easycredit-bbl.de/spieler/2003894",
+      "teamId": "485",
+      "teamName": "NINERS Chemnitz",
+      "source": "https://www.easycredit-bbl.de/teams/485/2026",
+      "ids": [
+        "bbl-2003894",
+        "il-24812",
+        "eurocup-011811",
+        "dragons-ec-97-player-1563",
+        "dragons-bbl-329-player-1563"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5843,7 +6379,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2003814",
-        "proa-2000341-446"
+        "proa-2000341-446",
+        "dragons-bbl-329-player-1066",
+        "enbl-official-2810408",
+        "dragons-enbl-901-player-14506"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5867,7 +6406,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2004181",
-        "hrv-0179"
+        "hrv-0179",
+        "dragons-bbl-329-player-1073",
+        "enbl-official-2810409",
+        "dragons-enbl-901-player-14499"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5892,7 +6434,10 @@
       "ids": [
         "bbl-2003777",
         "aba-5092",
-        "kls-regular-283"
+        "kls-regular-283",
+        "dragons-bbl-329-player-1065",
+        "enbl-official-2810411",
+        "dragons-enbl-901-player-14505"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5915,7 +6460,10 @@
       "teamName": "SYNTAINICS MBC",
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
-        "bbl-2001734"
+        "bbl-2001734",
+        "dragons-bbl-329-player-1071",
+        "enbl-official-2506885",
+        "dragons-enbl-901-player-14989"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5939,7 +6487,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2001735",
-        "enbl-251"
+        "enbl-251",
+        "dragons-bbl-329-player-1064",
+        "enbl-official-2506886",
+        "dragons-enbl-901-player-14502"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5964,7 +6515,10 @@
       "ids": [
         "bbl-2004769",
         "eurocup-006634",
-        "bbl-2001763"
+        "bbl-2001763",
+        "dragons-bbl-329-player-1063",
+        "enbl-official-2810413",
+        "dragons-enbl-901-player-14501"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -5988,30 +6542,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2003776",
-        "proa-2000343-446"
-      ],
-      "match": "Preserved official provider ID and reviewed aliases",
-      "existing": true,
-      "photoStatus": "verified"
-    },
-    {
-      "id": "2003775",
-      "name": "Kris Clyburn",
-      "number": "21",
-      "dob": "20.04.1996",
-      "birthDate": "1996-04-20",
-      "born": 1996,
-      "height": 198,
-      "weight": 82,
-      "position": "SG",
-      "nationality": "US",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003775",
-      "profile": "https://www.easycredit-bbl.de/spieler/2003775",
-      "teamId": "428",
-      "teamName": "SYNTAINICS MBC",
-      "source": "https://www.easycredit-bbl.de/teams/428/2026",
-      "ids": [
-        "bbl-2003775"
+        "proa-2000343-446",
+        "dragons-bbl-329-player-1070",
+        "enbl-official-2810414",
+        "dragons-enbl-901-player-14496"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6036,11 +6570,41 @@
       "ids": [
         "bbl-2004523",
         "aba-2495",
-        "bcl-0083"
+        "bcl-0083",
+        "dragons-bbl-329-player-1074",
+        "enbl-official-2810417",
+        "dragons-enbl-901-player-14497"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005536",
+      "name": "Petar Popovic",
+      "number": "30",
+      "dob": "13.09.1996",
+      "birthDate": "1996-09-13",
+      "born": 1996,
+      "height": 194,
+      "weight": 92,
+      "position": "PG",
+      "nationality": "ME",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005536",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005536",
+      "teamId": "428",
+      "teamName": "SYNTAINICS MBC",
+      "source": "https://www.easycredit-bbl.de/teams/428/2026",
+      "ids": [
+        "bbl-2005536",
+        "aba-2594",
+        "bcl-0079",
+        "slo-0174",
+        "enbl-official-2889658"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2001161",
@@ -6060,7 +6624,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2001161",
-        "enbl-288"
+        "enbl-288",
+        "dragons-bbl-329-player-3141",
+        "enbl-official-2506877",
+        "dragons-enbl-901-player-14504"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6084,7 +6651,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2001737",
-        "enbl-372"
+        "enbl-372",
+        "dragons-bbl-329-player-1067",
+        "enbl-official-2810419",
+        "dragons-enbl-901-player-14498"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6107,7 +6677,10 @@
       "teamName": "SYNTAINICS MBC",
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
-        "bbl-2001169"
+        "bbl-2001169",
+        "dragons-enbl-901-player-14503",
+        "enbl-official-2506884",
+        "dragons-bbl-329-player-3142"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6131,7 +6704,10 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2001738",
-        "enbl-276"
+        "enbl-276",
+        "dragons-bbl-329-player-1072",
+        "enbl-official-2810410",
+        "dragons-enbl-901-player-14500"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6155,11 +6731,39 @@
       "source": "https://www.easycredit-bbl.de/teams/428/2026",
       "ids": [
         "bbl-2005003",
-        "bnxt-1692"
+        "bnxt-1692",
+        "dragons-bbl-329-player-1069",
+        "enbl-official-2810412"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image"
+    },
+    {
+      "id": "2003775",
+      "name": "Kris Clyburn",
+      "number": "21",
+      "dob": "20.04.1996",
+      "birthDate": "1996-04-20",
+      "born": 1996,
+      "height": 198,
+      "weight": 82,
+      "position": "SG",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2003775",
+      "profile": "https://www.easycredit-bbl.de/spieler/2003775",
+      "teamId": "428",
+      "teamName": "SYNTAINICS MBC",
+      "source": "https://www.easycredit-bbl.de/teams/428/2026",
+      "ids": [
+        "bbl-2003775",
+        "dragons-bbl-329-player-1068",
+        "enbl-official-2810415",
+        "dragons-enbl-901-player-14507"
+      ],
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
+      "photoStatus": "verified"
     },
     {
       "id": "2000767",
@@ -6208,6 +6812,29 @@
       "photoStatus": "official-roster-image"
     },
     {
+      "id": "2005459",
+      "name": "Jahvon Henry-Blair",
+      "number": "1",
+      "dob": "27.03.1998",
+      "birthDate": "1998-03-27",
+      "born": 1998,
+      "height": 193,
+      "weight": 96,
+      "position": "PG",
+      "nationality": "CA",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005459",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005459",
+      "teamId": "554",
+      "teamName": "Veolia Towers Hamburg",
+      "source": "https://www.easycredit-bbl.de/teams/554/2026",
+      "ids": [
+        "bbl-2005459"
+      ],
+      "match": "New official BBL registration",
+      "existing": false,
+      "photoStatus": "official-roster-image"
+    },
+    {
       "id": "2004006",
       "name": "Noah Thomasson",
       "number": "2",
@@ -6225,7 +6852,8 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2004006",
-        "plk-0057"
+        "plk-0057",
+        "dragons-bbl-329-player-1048"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6256,6 +6884,33 @@
       "photoStatus": "verified"
     },
     {
+      "id": "2005454",
+      "name": "Juwan Gary",
+      "number": "4",
+      "dob": "17.02.2001",
+      "birthDate": "2001-02-17",
+      "born": 2001,
+      "height": 198,
+      "weight": 103,
+      "position": "SF",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005454",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005454",
+      "teamId": "554",
+      "teamName": "Veolia Towers Hamburg",
+      "source": "https://www.easycredit-bbl.de/teams/554/2026",
+      "ids": [
+        "bbl-2005454",
+        "bnxt-5241",
+        "lnb-official-10884",
+        "lnb-season-10884",
+        "dragons-bbl-329-player-14156"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
+    },
+    {
       "id": "2004487",
       "name": "Zakai Zeigler",
       "number": "5",
@@ -6274,7 +6929,8 @@
       "ids": [
         "bbl-2004487",
         "lnb-10474",
-        "sl-372"
+        "sl-372",
+        "dragons-bbl-329-player-1049"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6298,7 +6954,10 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2004488",
-        "hun-A403357"
+        "hun-A403357",
+        "dragons-bbl-329-player-1050",
+        "hun-official-A403357",
+        "dragons-hun-9-player-17922"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6346,7 +7005,8 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2004500",
-        "ncaam-1580"
+        "ncaam-1580",
+        "dragons-bbl-329-player-4586"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6369,7 +7029,8 @@
       "teamName": "Veolia Towers Hamburg",
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
-        "bbl-2002008"
+        "bbl-2002008",
+        "dragons-bbl-329-player-1046"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6394,11 +7055,37 @@
       "ids": [
         "bbl-2002267",
         "eurocup-014165",
-        "lnb-10724"
+        "lnb-10724",
+        "dragons-bbl-329-player-1041"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005564",
+      "name": "Amida Brimah",
+      "number": "14",
+      "dob": "11.02.1994",
+      "birthDate": "1994-02-11",
+      "born": 1994,
+      "height": 208,
+      "weight": 104,
+      "position": "C",
+      "nationality": "GH",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005564",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005564",
+      "teamId": "554",
+      "teamName": "Veolia Towers Hamburg",
+      "source": "https://www.easycredit-bbl.de/teams/554/2026",
+      "ids": [
+        "bbl-2005564",
+        "acb-30003505",
+        "dragons-acb-17-player-5730"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2004489",
@@ -6419,7 +7106,8 @@
       "ids": [
         "bbl-2004489",
         "bbl-56539",
-        "fec-59"
+        "fec-59",
+        "dragons-bbl-329-player-1042"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6442,7 +7130,8 @@
       "teamName": "Veolia Towers Hamburg",
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
-        "bbl-2004490"
+        "bbl-2004490",
+        "dragons-bbl-329-player-3909"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6466,7 +7155,8 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2004491",
-        "elite2-6066-47"
+        "elite2-6066-47",
+        "dragons-bbl-329-player-1051"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6490,7 +7180,8 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2000762",
-        "eurocup-003242"
+        "eurocup-003242",
+        "dragons-bbl-329-player-1043"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6514,7 +7205,8 @@
       "source": "https://www.easycredit-bbl.de/teams/554/2026",
       "ids": [
         "bbl-2004498",
-        "elite2-8527-52"
+        "elite2-8527-52",
+        "dragons-bbl-329-player-1052"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6539,8 +7231,8 @@
       "ids": [
         "bbl-2005033"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -6562,8 +7254,8 @@
       "ids": [
         "bbl-2005034"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -6585,8 +7277,8 @@
       "ids": [
         "bbl-2005035"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -6608,7 +7300,8 @@
       "ids": [
         "bbl-2004499",
         "bbl-2001596",
-        "bcl-0397"
+        "bcl-0397",
+        "dragons-bbl-329-player-1045"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6632,7 +7325,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001338",
-        "eurocup-012916"
+        "eurocup-012916",
+        "dragons-ec-97-player-1018",
+        "dragons-bbl-329-player-1018"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6656,7 +7351,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001861",
-        "eurocup-015098"
+        "eurocup-015098",
+        "dragons-ec-97-player-1019",
+        "dragons-bbl-329-player-1019"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6727,7 +7424,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2002028",
-        "eurocup-013504"
+        "eurocup-013504",
+        "dragons-ec-97-player-1020",
+        "dragons-bbl-329-player-1020"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6753,7 +7452,9 @@
         "bbl-2004105",
         "plk-0035",
         "bcl-0419",
-        "eurocup-015099"
+        "eurocup-015099",
+        "dragons-bbl-329-player-1021",
+        "dragons-ec-97-player-1021"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6777,30 +7478,12 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2003116",
-        "eurocup-006254"
+        "eurocup-006254",
+        "dragons-bbl-329-player-5719"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
-      "photoStatus": "verified",
-      "identityEvidence": {
-        "checked": "2026-10-19",
-        "ids": [
-          "bbl-2003116",
-          "eurocup-006254"
-        ],
-        "nameVariants": [
-          "Moses Pölking",
-          "Moses Poelking"
-        ],
-        "birthDate": "1997-11-30",
-        "height": 206,
-        "number": "6",
-        "sources": [
-          "https://www.easycredit-bbl.de/spieler/2003116",
-          "https://api-live.euroleague.net/v2/competitions/U/seasons/U2026/clubs/FRA/people"
-        ],
-        "basis": "Official current roster records agree on full name including explicit Pölking jersey spelling, exact birth date, height, jersey and Frankfurt membership."
-      }
+      "photoStatus": "verified"
     },
     {
       "id": "2002137",
@@ -6843,7 +7526,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001862",
-        "eurocup-012580"
+        "eurocup-012580",
+        "dragons-ec-97-player-1017",
+        "dragons-bbl-329-player-1017"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6891,7 +7576,9 @@
       "ids": [
         "bbl-2004397",
         "bsl-0168",
-        "eurocup-015124"
+        "eurocup-015124",
+        "dragons-ec-97-player-1022",
+        "dragons-bbl-329-player-1022"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6915,7 +7602,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001339",
-        "eurocup-013545"
+        "eurocup-013545",
+        "dragons-ec-97-player-3190",
+        "dragons-bbl-329-player-3190"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6939,7 +7628,8 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001340",
-        "eurocup-015101"
+        "eurocup-015101",
+        "dragons-ec-97-player-19120"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6963,7 +7653,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001599",
-        "eurocup-009077"
+        "eurocup-009077",
+        "dragons-ec-97-player-1015",
+        "dragons-bbl-329-player-1015"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -6987,7 +7679,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2001598",
-        "eurocup-007306"
+        "eurocup-007306",
+        "dragons-ec-97-player-1012",
+        "dragons-bbl-329-player-1012"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7036,7 +7730,9 @@
       "ids": [
         "bbl-2004224",
         "eurocup-010582",
-        "bbl-2002233"
+        "bbl-2002233",
+        "dragons-ec-97-player-1014",
+        "dragons-bbl-329-player-1014"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7060,7 +7756,8 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-2004731",
-        "eurocup-015210"
+        "eurocup-015210",
+        "autbsl-9596fe39-f4d8-11ee-819e-e161a640e4c8"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7084,7 +7781,9 @@
       "source": "https://www.easycredit-bbl.de/teams/426/2026",
       "ids": [
         "bbl-6640",
-        "eurocup-015109"
+        "eurocup-015109",
+        "dragons-ec-97-player-1013",
+        "dragons-bbl-329-player-1013"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7132,7 +7831,9 @@
       "ids": [
         "bbl-2003147",
         "eurocup-013897",
-        "bbl-2001124"
+        "bbl-2001124",
+        "dragons-ec-97-player-1016",
+        "dragons-bbl-329-player-1016"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7204,7 +7905,9 @@
       "ids": [
         "bbl-2004465",
         "bcl-0074",
-        "eurocup-015110"
+        "eurocup-015110",
+        "dragons-ec-97-player-1023",
+        "dragons-bbl-329-player-1023"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7227,7 +7930,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2002210"
+        "bbl-2002210",
+        "dragons-bbl-329-player-3078"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7251,7 +7955,8 @@
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
         "bbl-2004242",
-        "proa-2001581-439"
+        "proa-2001581-439",
+        "dragons-bbl-329-player-1078"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7259,7 +7964,7 @@
     },
     {
       "id": "2003917",
-      "name": "Jemarl Lemuel Baker Jr.",
+      "name": "Jemarl Baker Jr.",
       "number": "3",
       "dob": "12.06.1998",
       "birthDate": "1998-06-12",
@@ -7275,7 +7980,8 @@
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
         "bbl-2003917",
-        "proa-2001582-439"
+        "proa-2001582-439",
+        "dragons-bbl-329-player-1079"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7298,7 +8004,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2003920"
+        "bbl-2003920",
+        "dragons-bbl-329-player-1082"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7348,9 +8055,11 @@
         "bbl-2001098",
         "bcl-0306",
         "bclq-300214",
-        "bclq-stat-300214"
+        "bclq-stat-300214",
+        "dragons-bbl-329-player-908",
+        "dragons-bclq-125-player-908"
       ],
-      "match": "Full name and birth year",
+      "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "official-roster-image",
       "transferEvidence": {
@@ -7389,7 +8098,9 @@
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
         "bbl-2004953",
-        "ncaam-308"
+        "ncaam-308",
+        "dragons-bbl-329-player-1085",
+        "dragons-bcl-123-player-19484"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7412,10 +8123,13 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2005281"
+        "bbl-2005281",
+        "enbl-17",
+        "dragons-bbl-329-player-3189",
+        "rou-0034"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -7437,7 +8151,8 @@
       "ids": [
         "bbl-2004632",
         "hun-A768951",
-        "slovakia-rg110043-rgteam-977"
+        "slovakia-rg110043-rgteam-977",
+        "dragons-bbl-329-player-1084"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7460,11 +8175,37 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-6606"
+        "bbl-6606",
+        "dragons-bbl-329-player-1077"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005427",
+      "name": "London Perrantes",
+      "number": "32",
+      "dob": "03.10.1994",
+      "birthDate": "1994-10-03",
+      "born": 1994,
+      "height": 187,
+      "weight": 85,
+      "position": "PG",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005427",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005427",
+      "teamId": "483",
+      "teamName": "Science City Jena",
+      "source": "https://www.easycredit-bbl.de/teams/483/2026",
+      "ids": [
+        "bbl-2005427",
+        "dragons-bbl-329-player-4695",
+        "gbl-722A96BC"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2001024",
@@ -7483,7 +8224,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2001024"
+        "bbl-2001024",
+        "dragons-bbl-329-player-1075"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7506,7 +8248,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-5595"
+        "bbl-5595",
+        "dragons-bbl-329-player-1076"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7529,7 +8272,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2003919"
+        "bbl-2003919",
+        "dragons-bbl-329-player-1081"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7552,7 +8296,8 @@
       "teamName": "Science City Jena",
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
-        "bbl-2002168"
+        "bbl-2002168",
+        "dragons-bbl-329-player-1080"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7576,7 +8321,9 @@
       "source": "https://www.easycredit-bbl.de/teams/483/2026",
       "ids": [
         "bbl-2003921",
-        "seriea2-A783626-lnp-9678"
+        "seriea2-A783626-lnp-9678",
+        "dragons-glg-5945-player-14539",
+        "dragons-bbl-329-player-1083"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7600,7 +8347,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2001556",
-        "proa-2001556-473"
+        "proa-2001556-473",
+        "dragons-bbl-329-player-1171"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7623,10 +8371,11 @@
       "teamName": "Phoenix Hagen",
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
-        "bbl-2004505"
+        "bbl-2004505",
+        "dragons-bbl-329-player-1565"
       ],
-      "match": "New official BBL registration",
-      "existing": false,
+      "match": "Preserved official provider ID and reviewed aliases",
+      "existing": true,
       "photoStatus": "official-roster-image"
     },
     {
@@ -7647,7 +8396,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2003994",
-        "feb-0149"
+        "feb-0149",
+        "dragons-bbl-329-player-1126"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7671,7 +8421,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-6083",
-        "proa-6083-473"
+        "proa-6083-473",
+        "dragons-bbl-329-player-1120"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7740,7 +8491,8 @@
       "teamName": "Phoenix Hagen",
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
-        "bbl-2004122"
+        "bbl-2004122",
+        "dragons-bbl-329-player-4587"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7764,7 +8516,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2001559",
-        "proa-2001559-473"
+        "proa-2001559-473",
+        "dragons-bbl-329-player-1118"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7788,7 +8541,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-6084",
-        "proa-6084-473"
+        "proa-6084-473",
+        "dragons-bbl-329-player-1119"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7812,7 +8566,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2004180",
-        "gl-492"
+        "gl-492",
+        "dragons-bbl-329-player-1127"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7836,7 +8591,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-6082",
-        "proa-6082-473"
+        "proa-6082-473",
+        "dragons-bbl-329-player-1121"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7860,7 +8616,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2001637",
-        "proa-2001637-473"
+        "proa-2001637-473",
+        "dragons-bbl-329-player-1122"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7884,7 +8641,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2003993",
-        "acb-30003965"
+        "acb-30003965",
+        "dragons-bbl-329-player-1125"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7908,7 +8666,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2004453",
-        "feb-0172"
+        "feb-0172",
+        "dragons-bbl-329-player-1128"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7932,7 +8691,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2003992",
-        "plk-0014"
+        "plk-0014",
+        "dragons-bbl-329-player-1124"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7956,7 +8716,8 @@
       "source": "https://www.easycredit-bbl.de/teams/473/2026",
       "ids": [
         "bbl-2001859",
-        "proa-2001859-473"
+        "proa-2001859-473",
+        "dragons-bbl-329-player-1123"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -7980,7 +8741,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2004186",
-        "bnxt-3002"
+        "bnxt-3002",
+        "dragons-bbl-329-player-1162"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8003,7 +8765,8 @@
       "teamName": "Basketball Löwen Braunschweig",
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
-        "bbl-2004196"
+        "bbl-2004196",
+        "dragons-bbl-329-player-3910"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8027,50 +8790,12 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2001240",
-        "fec-319"
+        "fec-319",
+        "dragons-bbl-329-player-1159"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
-    },
-    {
-      "id": "2005169",
-      "name": "De'Jour Reaves",
-      "number": "3",
-      "dob": "10.09.2002",
-      "birthDate": "2002-09-10",
-      "born": 2002,
-      "height": 183,
-      "weight": 79,
-      "position": "PG",
-      "nationality": "US",
-      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005169",
-      "profile": "https://www.easycredit-bbl.de/spieler/2005169",
-      "teamId": "422",
-      "teamName": "Basketball Löwen Braunschweig",
-      "source": "https://www.easycredit-bbl.de/teams/422/2026",
-      "ids": [
-        "bbl-2005169",
-        "ncaam-248"
-      ],
-      "match": "Official BBL birth date, full name, height and college career reviewed",
-      "existing": false,
-      "photoStatus": "official-roster-image",
-      "identityEvidence": {
-        "id": "2005169",
-        "name": "De'Jour Reaves",
-        "birthDate": "2002-09-10",
-        "ids": [
-          "ncaam-248"
-        ],
-        "careerClubs": [
-          "Fordham"
-        ],
-        "height": 183,
-        "source": "https://www.easycredit-bbl.de/spieler/2005169",
-        "checked": "2026-10-15",
-        "basis": "Unique full name, 183 cm height, and Fordham NCAA career on the official BBL profile; existing NCAA row has no contradictory birth date."
-      }
     },
     {
       "id": "2003990",
@@ -8090,7 +8815,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2003990",
-        "proa-2001441-527"
+        "proa-2001441-527",
+        "dragons-bbl-329-player-3212"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8114,7 +8840,9 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2004193",
-        "ncaam-2428"
+        "ncaam-2428",
+        "dragons-bbl-329-player-1167",
+        "sl-207"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8138,7 +8866,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-56763",
-        "fec-276"
+        "fec-276",
+        "dragons-bbl-329-player-1158"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8255,7 +8984,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2004243",
-        "gl-442"
+        "gl-442",
+        "dragons-bbl-329-player-1168"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8278,7 +9008,8 @@
       "teamName": "Basketball Löwen Braunschweig",
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
-        "bbl-2004348"
+        "bbl-2004348",
+        "dragons-bbl-329-player-1165"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8302,7 +9033,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2001873",
-        "fec-280"
+        "fec-280",
+        "dragons-bbl-329-player-1161"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8326,7 +9058,8 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2003991",
-        "gl-156"
+        "gl-156",
+        "dragons-bbl-329-player-1166"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8351,7 +9084,8 @@
       "ids": [
         "bbl-2003989",
         "bbl-2001593",
-        "bcl-0361"
+        "bcl-0361",
+        "dragons-bbl-329-player-15634"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8375,11 +9109,40 @@
       "source": "https://www.easycredit-bbl.de/teams/422/2026",
       "ids": [
         "bbl-2000812",
-        "fec-282"
+        "fec-282",
+        "dragons-bbl-329-player-1160"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005560",
+      "name": "Kristupas Zemaitis",
+      "number": "31",
+      "dob": "24.06.1996",
+      "birthDate": "1996-06-24",
+      "born": 1996,
+      "height": 191,
+      "weight": 92,
+      "position": "PG",
+      "nationality": "LT",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005560",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005560",
+      "teamId": "422",
+      "teamName": "Basketball Löwen Braunschweig",
+      "source": "https://www.easycredit-bbl.de/teams/422/2026",
+      "ids": [
+        "bbl-2005560",
+        "lba-9292",
+        "eurocup-005516",
+        "dragons-lkl-337-player-1362",
+        "bsl-0171",
+        "dragons-ec-97-player-1362"
+      ],
+      "match": "Full name and birth year",
+      "existing": true,
+      "photoStatus": "official-roster-image"
     },
     {
       "id": "2003000",
@@ -8423,7 +9186,8 @@
       "ids": [
         "bbl-2004195",
         "eurocup-014110",
-        "bbl-2002106"
+        "bbl-2002106",
+        "dragons-bbl-329-player-1164"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
@@ -8449,11 +9213,52 @@
         "bbl-2004213",
         "bul-0178",
         "enbl-114",
-        "kosovo-rg117872-rgteam-1431"
+        "kosovo-rg117872-rgteam-1431",
+        "dragons-bbl-329-player-1163"
       ],
       "match": "Preserved official provider ID and reviewed aliases",
       "existing": true,
       "photoStatus": "verified"
+    },
+    {
+      "id": "2005169",
+      "name": "De'Jour Reaves",
+      "number": "3",
+      "dob": "10.09.2002",
+      "birthDate": "2002-09-10",
+      "born": 2002,
+      "height": 183,
+      "weight": 79,
+      "position": "PG",
+      "nationality": "US",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005169",
+      "profile": "https://www.easycredit-bbl.de/spieler/2005169",
+      "teamId": "422",
+      "teamName": "Basketball Löwen Braunschweig",
+      "source": "https://www.easycredit-bbl.de/teams/422/2026",
+      "ids": [
+        "bbl-2005169",
+        "ncaam-248",
+        "dragons-bbl-329-player-1169"
+      ],
+      "match": "Official BBL birth date, full name, height and college career reviewed",
+      "existing": true,
+      "photoStatus": "official-roster-image",
+      "identityEvidence": {
+        "id": "2005169",
+        "name": "De'Jour Reaves",
+        "birthDate": "2002-09-10",
+        "ids": [
+          "ncaam-248"
+        ],
+        "careerClubs": [
+          "Fordham"
+        ],
+        "height": 183,
+        "source": "https://www.easycredit-bbl.de/spieler/2005169",
+        "checked": "2026-10-15",
+        "basis": "Unique full name, 183 cm height, and Fordham NCAA career on the official BBL profile; existing NCAA row has no contradictory birth date."
+      }
     }
   ],
   "players": [
@@ -13560,7 +14365,7 @@
     {
       "id": "bbl-2004044",
       "code": "2004044",
-      "name": "DMitrik Trice",
+      "name": "D'Mitrik Trice",
       "league": "bbl",
       "team": "",
       "teamName": "",
@@ -15753,7 +16558,7 @@
     {
       "id": "bbl-2003917",
       "code": "2003917",
-      "name": "Jemarl Lemuel Baker Jr.",
+      "name": "Jemarl Baker Jr.",
       "league": "bbl",
       "team": "",
       "teamName": "",
@@ -19574,6 +20379,618 @@
       "usg": null,
       "astto": null,
       "age": null
+    },
+    {
+      "id": "bbl-2005402",
+      "code": "2005402",
+      "name": "Yankuba Sima Fatty",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1996,
+      "dob": "1996-07-28",
+      "birthDate": "1996-07-28",
+      "height": 211,
+      "weight": 102,
+      "country": "Spain",
+      "pos": "C",
+      "role": "Big",
+      "jersey": "77",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005402",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005557",
+      "code": "2005557",
+      "name": "Eugene German",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1997,
+      "dob": "1997-12-02",
+      "birthDate": "1997-12-02",
+      "height": 183,
+      "weight": 84,
+      "country": "United States",
+      "pos": "PG",
+      "role": "Guard",
+      "jersey": "2",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005557",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005520",
+      "code": "2005520",
+      "name": "Demarcus Demonia",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1999,
+      "dob": "1999-08-12",
+      "birthDate": "1999-08-12",
+      "height": 201,
+      "weight": 89,
+      "country": "United States",
+      "pos": "PF",
+      "role": "Forward",
+      "jersey": "8",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005520",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005481",
+      "code": "2005481",
+      "name": "Filip Stanic",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1998,
+      "dob": "1998-01-14",
+      "birthDate": "1998-01-14",
+      "height": 206,
+      "weight": 120,
+      "country": "Germany",
+      "pos": "C",
+      "role": "Big",
+      "jersey": "65",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005481",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005412",
+      "code": "2005412",
+      "name": "Justice Sueing",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1999,
+      "dob": "1999-03-15",
+      "birthDate": "1999-03-15",
+      "height": 198,
+      "weight": 95,
+      "country": "United States",
+      "pos": "SF",
+      "role": "Forward",
+      "jersey": "22",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005412",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005387",
+      "code": "2005387",
+      "name": "Ryan Mikesell",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1996,
+      "dob": "1996-12-29",
+      "birthDate": "1996-12-29",
+      "height": 201,
+      "weight": 96,
+      "country": "United States",
+      "pos": "SF",
+      "role": "Forward",
+      "jersey": "33",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005387",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005536",
+      "code": "2005536",
+      "name": "Petar Popovic",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1996,
+      "dob": "1996-09-13",
+      "birthDate": "1996-09-13",
+      "height": 194,
+      "weight": 92,
+      "country": "Montenegro",
+      "pos": "PG",
+      "role": "Guard",
+      "jersey": "30",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005536",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005459",
+      "code": "2005459",
+      "name": "Jahvon Henry-Blair",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1998,
+      "dob": "1998-03-27",
+      "birthDate": "1998-03-27",
+      "height": 193,
+      "weight": 96,
+      "country": "Canada",
+      "pos": "PG",
+      "role": "Guard",
+      "jersey": "1",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005459",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005454",
+      "code": "2005454",
+      "name": "Juwan Gary",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 2001,
+      "dob": "2001-02-17",
+      "birthDate": "2001-02-17",
+      "height": 198,
+      "weight": 103,
+      "country": "United States",
+      "pos": "SF",
+      "role": "Forward",
+      "jersey": "4",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005454",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005564",
+      "code": "2005564",
+      "name": "Amida Brimah",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1994,
+      "dob": "1994-02-11",
+      "birthDate": "1994-02-11",
+      "height": 208,
+      "weight": 104,
+      "country": "Ghana",
+      "pos": "C",
+      "role": "Big",
+      "jersey": "14",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005564",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005427",
+      "code": "2005427",
+      "name": "London Perrantes",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1994,
+      "dob": "1994-10-03",
+      "birthDate": "1994-10-03",
+      "height": 187,
+      "weight": 85,
+      "country": "United States",
+      "pos": "PG",
+      "role": "Guard",
+      "jersey": "32",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005427",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
+    },
+    {
+      "id": "bbl-2005560",
+      "code": "2005560",
+      "name": "Kristupas Zemaitis",
+      "league": "bbl",
+      "season": "2026/27",
+      "team": "",
+      "teamName": "",
+      "born": 1996,
+      "dob": "1996-06-24",
+      "birthDate": "1996-06-24",
+      "height": 191,
+      "weight": 92,
+      "country": "Lithuania",
+      "pos": "PG",
+      "role": "Guard",
+      "jersey": "31",
+      "img": "https://api.basketball-bundesliga.de/images/player/portrait/2026/2005560",
+      "_rosterOnly": true,
+      "_strictIdentity": true,
+      "qualified": false,
+      "g": null,
+      "gameLog": [],
+      "pct": {},
+      "z": {},
+      "arch": [],
+      "mpg": null,
+      "min": null,
+      "ppg": null,
+      "rpg": null,
+      "apg": null,
+      "spg": null,
+      "bpg": null,
+      "topg": null,
+      "fgp": null,
+      "f3p": null,
+      "ftp": null,
+      "efg": null,
+      "ts": null,
+      "pir": null,
+      "eff": null,
+      "pts40": null,
+      "reb40": null,
+      "ast40": null,
+      "stl40": null,
+      "blk40": null,
+      "tov40": null,
+      "usg": null,
+      "astto": null,
+      "age": null
     }
   ],
   "supersededRegistrations": [
@@ -19595,13 +21012,16 @@
       "source": "https://www.easycredit-bbl.de/teams/540/2026",
       "ids": [
         "bbl-2001098",
+        "dragons-bbl-329-player-908",
+        "bbl-2005199",
         "bcl-0306",
         "bclq-300214",
-        "bclq-stat-300214"
+        "bclq-stat-300214",
+        "dragons-bclq-125-player-908"
       ],
-      "match": "Preserved official provider ID and reviewed aliases",
+      "match": "Official BBL ID",
       "existing": true,
-      "photoStatus": "verified",
+      "photoStatus": "official-roster-image",
       "supersededBy": "2005199",
       "transferEvidence": {
         "name": "Christian Skladanowski",
@@ -19676,10 +21096,10 @@
   ],
   "coverage": {
     "teams": 18,
-    "registrations": 334,
-    "numbers": 334,
-    "newProviderIds": 21,
-    "notInCurrentPublication": 2
+    "registrations": 346,
+    "numbers": 346,
+    "newProviderIds": 12,
+    "notInCurrentPublication": 0
   },
   "unresolved": []
 }

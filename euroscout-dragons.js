@@ -29,6 +29,13 @@ function officialDirectory(){
   const entry={key:'official:'+team.id,dbKey:team.currentKey||team.key||'',code:team.code||team.id,officialCode:team.code||'',name:team.name,aliases:team.aliases||[]};teams.push(entry);
   for(const row of (official.roster||[]).filter(player=>player.teamId===team.id))players.push({team:entry,name:row.name,ids:row.ids||[row.id],row});
  }
+ // Domestic registrations also supply the sponsored/short-name aliases used
+ // by the Israeli feed. Keep each statistics row under its source team ID.
+ const israel=window.EUROSCOUT_ISRAEL_2026;
+ if(israel)for(const team of israel.teams||[]){
+  const entry={key:'israel:'+team.id,dbKey:team.key,code:team.code,officialCode:team.id,name:team.name,aliases:team.aliases||[],rosterProvider:'isr'};teams.push(entry);
+  for(const row of (israel.roster||[]).filter(player=>player.teamId===team.id))players.push({team:entry,name:row.name,ids:row.ids||[row.id],row:{...row,birthDate:row.dob}});
+ }
  const plk=window.EuroScoutPLK?.directory();
  if(plk)for(const team of plk.teams){
   const entry={key:'plk:'+team.id,dbKey:team.key,code:team.code,officialCode:team.id,name:team.name,aliases:team.aliases||[]};teams.push(entry);
@@ -49,11 +56,11 @@ function directTeamMatch(source,directory){
  const code=clean(source.team),name=clean(source.teamName),queries=[code,name].filter(Boolean);
  const cacheKey=String(source.league||'')+'|'+code+'|'+name;if(directory.teamCache?.has(cacheKey))return directory.teamCache.get(cacheKey);
  let matches=directory.teams.filter(team=>[team.code,team.name,...team.aliases].some(alias=>queries.includes(clean(alias))));
- if(matches.length){const provider={ec:'eurocup',el:'euroleague',ita:'lba',otp:'slo',pol:'plk',gre:'gbl',swe:'sbl'}[String(source.league||'').split('-')[1]]||String(source.league||'').split('-')[1],preferred=matches.filter(t=>t.dbKey?.startsWith(provider+'|')),match=uniqueTeam(preferred)||uniqueTeam(matches);directory.teamCache?.set(cacheKey,match);return match;}
+ if(matches.length){const provider={ec:'eurocup',el:'euroleague',ita:'lba',otp:'slo',pol:'plk',gre:'gbl',swe:'sbl',isr:'il'}[String(source.league||'').split('-')[1]]||String(source.league||'').split('-')[1],preferred=matches.filter(t=>t.dbKey?.startsWith(provider+'|')),match=uniqueTeam(preferred)||uniqueTeam(matches);directory.teamCache?.set(cacheKey,match);return match;}
  matches=directory.teams.filter(team=>[team.name,...team.aliases].some(alias=>queries.some(query=>{
   const candidate=clean(alias);return query.length>=6&&candidate.length>=6&&(candidate.startsWith(query+' ')||query.startsWith(candidate+' '));
  })));
- const provider={ec:'eurocup',el:'euroleague',ita:'lba',otp:'slo',pol:'plk',gre:'gbl',swe:'sbl'}[String(source.league||'').split('-')[1]]||String(source.league||'').split('-')[1];
+ const provider={ec:'eurocup',el:'euroleague',ita:'lba',otp:'slo',pol:'plk',gre:'gbl',swe:'sbl',isr:'il'}[String(source.league||'').split('-')[1]]||String(source.league||'').split('-')[1];
  const preferred=matches.filter(t=>t.dbKey?.startsWith(provider+'|'));let match=uniqueTeam(preferred)||uniqueTeam(matches);
  if(!match&&provider){const tail=name.split(' ').at(-1),local=directory.teams.filter(t=>t.dbKey?.startsWith(provider+'|')&&tail?.length>=5&&clean(t.name).split(' ').at(-1)===tail&&!['basket','basketball','lions','eagles','bears','dragons'].includes(tail));if(local.length===1)match=local[0];}
  directory.teamCache?.set(cacheKey,match);return match;
@@ -212,6 +219,19 @@ function resolve(source,directory,raw){
  const row={};for(const field of ['name','born','birthDate','height','weight','age','country','nationality','img','role','position','pos']){const value=rows.map(r=>r[field]).find(v=>v!=null&&v!==''&&v!=='Unknown');if(value!=null)row[field]=value;}
  row.name=item.name;const id=item.ids.find(id=>byId.has(id))||item.ids[0];return id?{id,ids:item.ids,player:byId.get(id),row,team}:null;
 }
+// Matchup may load official rosters after the statistics snapshot is ready.
+// Refresh those club links without cloning/reloading the player catalogue.
+function refreshRosterClubAliases(){
+ if(!feed)return 0;
+ const directory=officialDirectory();directory.teams=directory.teams.filter(t=>t.rosterProvider);directory.teamCache=new Map();let changed=0;
+ for(const league of feed.leagues||[])if(/2026\D+(?:20)?27/.test(league.meta.season||''))for(const team of league.teams||[]){
+  const match=directTeamMatch({team:team.code,teamName:team.name,league:league.meta.id},directory);
+  if(!match?.rosterProvider||!league.meta.id.startsWith('dragons-'+match.rosterProvider+'-')||![match.name,...match.aliases].some(alias=>clean(alias)===clean(team.name)))continue;
+  const key=league.meta.id+'|'+team.code;if(clubAliases.get(key)!==match.dbKey)changed++;
+  clubAliases.set(key,match.dbKey);verifiedClubPairs.set(key,match.dbKey);
+ }
+ return changed;
+}
 function supplement(data){
  const extra=window.ESPrivateFixtures;
  return {...data,leagues:[...data.leagues.filter(l=>!l._privateSupplement),...(extra?.statsLeagues()||[]).map(l=>({...l,_privateSupplement:true}))],leagueRosters:[...(data.leagueRosters||[]).filter(p=>!p._privateSupplement),...(extra?.rosterPacks()||[]).map(p=>({...p,_privateSupplement:true}))],_privateVersion:extra?.generated()||''};
@@ -242,7 +262,7 @@ function connectData(raw,data){
   // destination used by manual assignments and official roster registrations.
   if(/2026\D+(?:20)?27/.test(league.meta.season))for(const team of league.teams||[]){
    const match=teamMatch({team:team.code,teamName:team.name,league:league.meta.id},directory);
-   if(match?.dbKey&&team.code!=null){const key=league.meta.id+'|'+team.code;clubAliases.set(key,match.dbKey);if(directory.feedTeams.official.has(league.meta.id+'|'+clean(team.code)))verifiedClubPairs.set(key,match.dbKey);}
+   if(match?.dbKey&&team.code!=null){const key=league.meta.id+'|'+team.code;clubAliases.set(key,match.dbKey);const registeredIsrael=match.rosterProvider==='isr'&&/^dragons-isr-/.test(league.meta.id)&&[match.name,...match.aliases].some(alias=>clean(alias)===clean(team.name));if(registeredIsrael||directory.feedTeams.official.has(league.meta.id+'|'+clean(team.code)))verifiedClubPairs.set(key,match.dbKey);}
   }
   for(const player of league.players||[]){
    player.league=league.meta.id;player.statsSeason=league.meta.statsSeason;player._dragonsData=true;player._verifiedExternal=true;player._sourceSeason=league.meta.season;
@@ -357,5 +377,5 @@ function finish(raw){
  for(const league of raw.leagues||[])for(const player of league.players||[])if(player.statisticsCoverage?.partial)for(const key of ['astto','ts','efg','ftr','r3a','pps','pts40','reb40','ast40','stl40','blk40','tov40'])player[key]=null;
  renderBadge();
 }
-window.EuroScoutDragons={apply,preload,refresh,ncaaStats,generated:()=>feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
+window.EuroScoutDragons={apply,preload,refresh,ncaaStats,generated:()=>feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,refreshRosterClubAliases,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
 })();
