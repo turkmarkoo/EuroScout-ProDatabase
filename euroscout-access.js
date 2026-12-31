@@ -14,8 +14,10 @@ async function request(path,options={}){const ctl=new AbortController(),timer=se
 async function get(path){const r=await request('/'+path);return r.status===404?null:r.json();}
 function field(doc,key){return doc?.fields?.[key]?.stringValue;}
 async function commit(path,fields,condition){const w={update:{name:'projects/'+PROJECT+'/databases/(default)/documents/'+path,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,{stringValue:String(v)}]))}};if(condition)w.currentDocument=condition;return request(':commit',{method:'POST',body:JSON.stringify({writes:[w]})});}
+function esHeap(){try{const m=performance.memory;return m?Math.round(m.usedJSHeapSize/1048576)+'/'+Math.round(m.jsHeapSizeLimit/1048576)+' MB':'heap n/a';}catch(e){return 'heap n/a';}}
+function esLog(m){try{console.log('[ES-probe] '+m+'  ['+esHeap()+']');}catch(e){}}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');}
-async function payloadBytes(root,id){const meta=await get(root+'/'+id),count=Number(field(meta,'chunks'));if(!meta||!Number.isInteger(count)||count<1||count>300)throw Error('Private data setup is incomplete.');const chunks=new Array(count);for(let i=0;i<count;i+=18)await Promise.all(Array.from({length:Math.min(18,count-i)},async(_,j)=>{const doc=await get(root+'/'+id+'/chunks/'+(i+j));if(!doc)throw Error('Protected data chunk missing.');chunks[i+j]=Uint8Array.from(atob(field(doc,'content')),x=>x.charCodeAt(0));}));const bytes=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let pos=0;for(let i=0;i<chunks.length;i++){bytes.set(chunks[i],pos);pos+=chunks[i].length;chunks[i]=null;}if(await digest(bytes)!==field(meta,'sha256'))throw Error('Protected data integrity check failed.');return bytes;}
+async function payloadBytes(root,id){const meta=await get(root+'/'+id),count=Number(field(meta,'chunks'));if(!meta||!Number.isInteger(count)||count<1||count>300)throw Error('Private data setup is incomplete.');const chunks=new Array(count);for(let i=0;i<count;i+=18)await Promise.all(Array.from({length:Math.min(18,count-i)},async(_,j)=>{const doc=await get(root+'/'+id+'/chunks/'+(i+j));if(!doc)throw Error('Protected data chunk missing.');chunks[i+j]=Uint8Array.from(atob(field(doc,'content')),x=>x.charCodeAt(0));}));const bytes=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let pos=0;for(let i=0;i<chunks.length;i++){bytes.set(chunks[i],pos);pos+=chunks[i].length;chunks[i]=null;}esLog('payload '+root+'/'+id+': '+count+' chunks, '+(bytes.length/1048576).toFixed(1)+' MB compressed');if(await digest(bytes)!==field(meta,'sha256'))throw Error('Protected data integrity check failed.');return bytes;}
 async function readPayload(root,id){const bytes=await payloadBytes(root,id);return new TextDecoder().decode(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
 async function readJSONPayload(root,id){
  if(typeof Worker!=='function')return JSON.parse(await readPayload(root,id));
@@ -40,7 +42,8 @@ function decodeJSON(bytes,gzip){
    if(!(buffer instanceof ArrayBuffer))return finish(Error('Protected data could not be decoded. Retry the database.'));
    /* terminate first: the worker's copy is freed before the parse allocates ours */
    if(!stop())return;
-   try{resolve(JSON.parse(new TextDecoder().decode(new Uint8Array(buffer))));}
+   esLog('decompressed to '+(buffer.byteLength/1048576).toFixed(1)+' MB of JSON; decoding to text now');
+   try{const text=new TextDecoder().decode(new Uint8Array(buffer));esLog('text ready ('+text.length+' chars); parsing now');const value=JSON.parse(text);esLog('parsed OK');resolve(value);}
    catch(error){reject(Error('Protected data could not be decoded. Retry the database.'));}
   };
   worker.onerror=()=>finish(Error('Protected data could not be decoded. Retry the database.'));
