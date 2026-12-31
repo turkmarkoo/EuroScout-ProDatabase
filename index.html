@@ -1966,7 +1966,9 @@ function effective26(p,m){m=m||next26Get();
   if(manual)return canonKey(manual);
   const imported=[gid(p),p.id,...(p._grp||[]).map(x=>x.id)].some(id=>m[id]);
   const registration=p=>window.EuroScoutKzsPro?.key(p)||window.EuroScoutIsrael?.key(p)||window.EuroScoutBBL?.key(p)||window.EuroScoutEuroCup?.key(p)||window.EuroScoutOfficialRosters?.key(p)||window.EuroScoutTransferConfirmations?.key(p)||window.EuroScoutABA?.key(p)||window.EuroScoutElite2?.key(p)||window.EuroScoutExpansion?.key(p)||window.EuroScoutUSARosters?.key(p)||window.EuroScoutNCAA?.key(p);
-  const registered=window.EuroScoutUSARosters?.key(p)||window.EuroScoutLeagueRosters?.key(p)||window.EuroScoutPLK?.key(p)||window.EuroScoutDragons?.key(p)||registration(p)||(p._grp||[]).filter(person=>person!==p).map(registration).find(Boolean)||(typeof recordIds==='function'?recordIds(p).filter(id=>id!==p.id&&!(p._grp||[]).some(person=>person.id===id)).map(id=>player(id)).filter(Boolean).map(registration).find(Boolean):null);
+  /* Official league registrations are checked BEFORE the Dragons feed: the feed links by most
+     recent date and had Haemek/Eilat/Galil players pointing at Hapoel Tel Aviv. It now fills gaps only. */
+  const registered=window.EuroScoutUSARosters?.key(p)||window.EuroScoutLeagueRosters?.key(p)||window.EuroScoutPLK?.key(p)||registration(p)||window.EuroScoutDragons?.key(p)||(p._grp||[]).filter(person=>person!==p).map(registration).find(Boolean)||(typeof recordIds==='function'?recordIds(p).filter(id=>id!==p.id&&!(p._grp||[]).some(person=>person.id===id)).map(id=>player(id)).filter(Boolean).map(registration).find(Boolean):null);
   if(registered)return canonKey(registered);
   return imported?null:window.EuroScoutManualPlayers?.key(p)||null;
 }
