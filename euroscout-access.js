@@ -15,7 +15,7 @@ async function get(path){const r=await request('/'+path);return r.status===404?n
 function field(doc,key){return doc?.fields?.[key]?.stringValue;}
 async function commit(path,fields,condition){const w={update:{name:'projects/'+PROJECT+'/databases/(default)/documents/'+path,fields:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,{stringValue:String(v)}]))}};if(condition)w.currentDocument=condition;return request(':commit',{method:'POST',body:JSON.stringify({writes:[w]})});}
 async function digest(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');}
-async function payloadBytes(root,id){const meta=await get(root+'/'+id),count=Number(field(meta,'chunks'));if(!meta||!Number.isInteger(count)||count<1||count>300)throw Error('Private data setup is incomplete.');const chunks=new Array(count);for(let i=0;i<count;i+=18)await Promise.all(Array.from({length:Math.min(18,count-i)},async(_,j)=>{const doc=await get(root+'/'+id+'/chunks/'+(i+j));if(!doc)throw Error('Protected data chunk missing.');chunks[i+j]=Uint8Array.from(atob(field(doc,'content')),x=>x.charCodeAt(0));}));const bytes=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let pos=0;chunks.forEach(x=>{bytes.set(x,pos);pos+=x.length;});if(await digest(bytes)!==field(meta,'sha256'))throw Error('Protected data integrity check failed.');return bytes;}
+async function payloadBytes(root,id){const meta=await get(root+'/'+id),count=Number(field(meta,'chunks'));if(!meta||!Number.isInteger(count)||count<1||count>300)throw Error('Private data setup is incomplete.');const chunks=new Array(count);for(let i=0;i<count;i+=18)await Promise.all(Array.from({length:Math.min(18,count-i)},async(_,j)=>{const doc=await get(root+'/'+id+'/chunks/'+(i+j));if(!doc)throw Error('Protected data chunk missing.');chunks[i+j]=Uint8Array.from(atob(field(doc,'content')),x=>x.charCodeAt(0));}));const bytes=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let pos=0;for(let i=0;i<chunks.length;i++){bytes.set(chunks[i],pos);pos+=chunks[i].length;chunks[i]=null;}if(await digest(bytes)!==field(meta,'sha256'))throw Error('Protected data integrity check failed.');return bytes;}
 async function readPayload(root,id){const bytes=await payloadBytes(root,id);return new TextDecoder().decode(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
 async function readJSONPayload(root,id){
  if(typeof Worker!=='function')return JSON.parse(await readPayload(root,id));
@@ -23,15 +23,32 @@ async function readJSONPayload(root,id){
  return decodeJSON(bytes,true);
 }
 api.readResponseJSON=async response=>typeof Worker==='function'?decodeJSON(new Uint8Array(await response.arrayBuffer()),false):response.json();
+/* Decode one payload at a time. Each decode holds a full copy of the database, so
+   two or three running together exhaust the renderer; the queue trades a little time
+   for a peak the tab survives. */
+let decodeChain=Promise.resolve();
 function decodeJSON(bytes,gzip){
- return new Promise((resolve,reject)=>{
-  const worker=new Worker('euroscout-payload-worker.js?v=20261202-profile-performance');
-  const finish=(error,value)=>{clearTimeout(timer);worker.terminate();error?reject(error):resolve(value);};
+ const run=()=>new Promise((resolve,reject)=>{
+  const worker=new Worker('euroscout-payload-worker.js?v=20261231-low-memory-decode');
+  let done=false;
+  const stop=()=>{if(done)return false;done=true;clearTimeout(timer);worker.terminate();return true;};
+  const finish=(error,value)=>{if(stop())error?reject(error):resolve(value);};
   const timer=setTimeout(()=>finish(Error('Protected data decoding timed out. Retry the database.')),30000);
-  worker.onmessage=e=>e.data?.error?finish(Error(e.data.error)):finish(null,e.data.value);
+  worker.onmessage=e=>{
+   if(e.data?.error)return finish(Error(e.data.error));
+   const buffer=e.data?.buffer;
+   if(!(buffer instanceof ArrayBuffer))return finish(Error('Protected data could not be decoded. Retry the database.'));
+   /* terminate first: the worker's copy is freed before the parse allocates ours */
+   if(!stop())return;
+   try{resolve(JSON.parse(new TextDecoder().decode(new Uint8Array(buffer))));}
+   catch(error){reject(Error('Protected data could not be decoded. Retry the database.'));}
+  };
   worker.onerror=()=>finish(Error('Protected data could not be decoded. Retry the database.'));
   worker.postMessage({bytes:bytes.buffer,gzip},[bytes.buffer]);
  });
+ const next=decodeChain.then(run,run);
+ decodeChain=next.then(()=>{},()=>{});
+ return next;
 }
 
 async function writePayload(root,id,data){const bytes=new Uint8Array(await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),size=300000,count=Math.max(1,Math.ceil(bytes.length/size));for(let i=0;i<count;i++){const part=bytes.subarray(i*size,(i+1)*size);let text='';for(let k=0;k<part.length;k+=8192)text+=String.fromCharCode(...part.subarray(k,k+8192));await commit(root+'/'+id+'/chunks/'+i,{content:btoa(text)},{exists:false});}await commit(root+'/'+id,{chunks:count,sha256:await digest(bytes)},{exists:false});}
