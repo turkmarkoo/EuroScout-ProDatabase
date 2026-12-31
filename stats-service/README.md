@@ -25,3 +25,12 @@ Hosting checks follow the [D1 limits](https://developers.cloudflare.com/d1/platf
 `sync.py --settings PRIVATE_SETTINGS.json` connects that projection to a bounded delta refresh. Settings and the published baseline are private. DragonsData invokes it after local collection when its private `stats-query.json` exists. A UTC-day ledger reserves estimated indexed writes before importing, reconciles actual writes on success and conservatively retains reservations after interruptions. New historical additions may be deferred without removing any published row or current-season addition. If current corrections cannot fit either, the complete import is deferred. No background cloud collector or paid subscription is enabled: the next DragonsData Refresh retries pending history. Snapshot failures retain the last good baseline and do not fail the underlying source collection.
 
 When a native-verified person group contains older link aliases, `stable_person_ids` retains an existing statistics identity within that competition/season. The canonical group is established by native source links, never by matching names in the projection. This removes duplicate aliases without renumbering unrelated historical records. A planned identity correction still requires a reviewed delta: normal refreshes stop unexpected disappearing rows.
+
+
+### Reviewed missing records
+
+The refresh retains a small incidental gap and stops on a larger unexpected loss. After comparing the previous published index with the new projection, an operator can record specific reviewed row IDs in the private settings field `reviewedRetainedIds`. Only those exact IDs are exempt from the incidental-gap count. Unknown missing rows and missing leagues still stop publication under the existing limits.
+
+Retained rows keep their original metrics, IDs, nationality links and update timestamps. Coverage metadata identifies them as previously published, absent from the latest projection and not newly verified. The settings list and retention implementation are included in the refresh fingerprint. Keep this list in private settings; do not commit player rows or private snapshots.
+
+An interrupted process may leave `refresh.lock`. Verify that no stats refresh or projection process is running before clearing a stale lock; retain `published.sqlite` and the write ledger.

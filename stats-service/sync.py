@@ -6,6 +6,7 @@ from contextlib import closing
 from collections import Counter,defaultdict
 from prepare import prepare
 from delta import export
+from retain import retain_missing
 
 def stable_person_ids(source,baseline):
     """Choose a retained stats ID within native-verified groups, never by matching names."""
@@ -43,7 +44,7 @@ def defer_historical_additions(baseline,candidate,target,current_season):
             scopes={(r['season'],r['competition'],r['teamId']) for r in remaining}
             meta['teams']=[t for t in meta['teams'] if (t['season'],t['competition'],t['id']) in scopes]
             meta['records']=len(remaining)
-            meta['coverage']={'historicalPending':len(pending),'message':str(len(pending))+' additional historical records are queued for the next refresh with sufficient free allowance. Current-season records are included.'}
+            meta['coverage']={**meta.get('coverage',{}),'historicalPending':len(pending),'message':str(len(pending))+' additional historical records are queued for the next refresh with sufficient free allowance. Current-season records are included.'}
             meta['version']=hashlib.sha256(json.dumps(remaining,sort_keys=True).encode()).hexdigest()[:24]
             staged.execute("UPDATE stats_meta SET value=? WHERE key='catalogue'",(json.dumps(meta,ensure_ascii=False),));staged.commit()
             return meta
@@ -67,7 +68,7 @@ def wrangler_result(output):
 def sync(config,dry_run=False):
     cfg=json.loads(Path(config).read_text(encoding='utf-8'));directory=Path(cfg['stateDir']);directory.mkdir(parents=True,exist_ok=True)
     app=Path(cfg['appRoot']);service=app/'stats-service';private=Path(cfg['privateDir']);ledger_path=directory/'write-ledger.json'
-    fingerprint=hashlib.sha256(b''.join((private/f).read_bytes() for f in ['euroscout-feed.json','scout-board-feed.json'])+(service/'catalogue.py').read_bytes()+(service/'project.cjs').read_bytes()).hexdigest()
+    fingerprint=hashlib.sha256(b''.join((private/f).read_bytes() for f in ['euroscout-feed.json','scout-board-feed.json'])+(service/'catalogue.py').read_bytes()+(service/'project.cjs').read_bytes()+(service/'retain.py').read_bytes()+json.dumps(sorted(cfg.get('reviewedRetainedIds',[]))).encode()).hexdigest()
     marker=directory/'last-success.json'
     if not dry_run and marker.exists() and json.loads(marker.read_text())['fingerprint']==fingerprint:return {'status':'unchanged'}
     lock=directory/'refresh.lock'
@@ -80,12 +81,14 @@ def sync(config,dry_run=False):
         baseline=directory/'published.sqlite'
         source['canonicalStatsIds']=stable_person_ids(source,baseline)
         candidate=directory/'candidate.sqlite';built=prepare([source],countries,candidate)
+        retained=retain_missing(baseline,candidate,reviewed_ids=cfg.get('reviewedRetainedIds',[]))
+        if retained:built.update(records=retained['records'],version=retained['version'])
         delta=directory/'delta.sql'
         changes=export(baseline,candidate,delta) # unexpected removals stop, retaining published data
         estimate=estimate_writes(baseline,candidate,delta)
         date=datetime.now(timezone.utc).date().isoformat();ledger=json.loads(ledger_path.read_text()) if ledger_path.exists() else {'date':date,'writes':0}
         if ledger['date']!=date:ledger={'date':date,'writes':0}
-        result={'status':'validated' if dry_run else 'updated','records':built['records'],'changes':changes['addedOrChanged'],'estimatedWrites':estimate,'previousDailyWrites':ledger['writes'],'version':built['version']}
+        result={'status':'validated' if dry_run else 'updated','records':built['records'],'changes':changes['addedOrChanged'],'estimatedWrites':estimate,'previousDailyWrites':ledger['writes'],'version':built['version'],'retainedPrevious':retained['coverage']['retainedPrevious'] if retained else 0}
         if dry_run:return result
         if ledger['writes']+estimate>cfg.get('dailyWriteLimit',100000):
             staged=directory/'current-priority.sqlite'
