@@ -5,6 +5,6 @@ const c={window:{EUROSCOUT_BBL_ROSTERS:{teams:[{id:'422',key:teamA.key,name:team
 vm.createContext(c);
 for(const [start,end]of [['function officialRosterRow','function jerseyOrder'],['function officialDirectories','window.addEventListener'],['function rosterNameTokens','function liveRoster']])vm.runInContext(s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start))),c);
 let index=c.buildClubIndex();assert.equal(index.get(teamA.key)[0],reaves);assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'3');
-manualNumber='00';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'00');manualNumber='0';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'0');manualNumber='';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'');manualNumber=null;
+manualNumber='00';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'00');manualNumber='0';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'0');manualNumber='';assert.equal(c.shirt({...reaves,_liveClub:teamA.key}),'3','An empty edit uses the official jersey instead of hiding it');manualNumber=null;
 assignments={[reaves.id]:teamB.key};index=c.buildClubIndex();assert(!index.get(teamA.key)?.includes(reaves));assert.equal(index.get(teamB.key)[0],reaves);assert.equal(c.officialRosterRow({...reaves,_liveClub:teamB.key}),null);
-console.log('PASS official BBL membership and jersey fallback; manual club and numbers (including 0, 00 and explicit blank) win; former-club numbers cannot leak into the new club');
+console.log('PASS official BBL membership and jersey fallback; manual club and numbers (including 0 and 00) win, blank resets to official, former-club numbers cannot leak into the new club');

@@ -11,7 +11,7 @@ const root=path.resolve(__dirname,'..'),baseline=process.argv.includes('--baseli
   const file=path.resolve(root,u.pathname.slice(1)||'index.html');
   if(u.pathname==='/euroscout-live-notes.js'){
    let body=baseline?execFileSync('git',['show','75f7960:euroscout-live-notes.js'],{cwd:root,encoding:'utf8'}):fs.readFileSync(file,'utf8');
-   body=body.replace('function liveRoster(key){','window.__rosterTest={buildClubIndex,resetRosters,sameRosterPerson,matchupDirectoriesReady};\nfunction liveRoster(key){');
+   body=body.replace('function liveRoster(key){','window.__rosterTest={buildClubIndex,resetRosters,sameRosterPerson,matchupDirectoriesReady,shirt};\nfunction liveRoster(key){');
    return route.fulfill({contentType:'text/javascript',body});
   }
   return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.fulfill({status:404,body:''});
@@ -31,12 +31,34 @@ const root=path.resolve(__dirname,'..'),baseline=process.argv.includes('--baseli
    const p=row.ids.map(player).find(Boolean),key=EuroScoutIsrael.key(p);
    return !p||!(index.get(key)||[]).some(r=>__rosterTest.sameRosterPerson(r,p));
   }).map(p=>p.name);
-  return {players,buildMs,assigned,missing,registeredIsrael:israel.length,missingIsrael};
+  const numbers=israel.filter(row=>row.number!=='').map(row=>{const p=player(row.id),key=EuroScoutIsrael.key(p);return {id:row.id,expected:row.number,shown:__rosterTest.shirt({...p,_liveClub:key})};});
+  return {players,buildMs,assigned,missing,registeredIsrael:israel.length,missingIsrael,officialNumberCount:numbers.length,numberErrors:numbers.filter(r=>r.expected!==r.shown)};
  });
  if(baseline){for(const p of result.players)assert(!p.keys.includes(p.expected),p.name+' must reproduce the mismatch');console.log(JSON.stringify({reproduced:true,players:result.players,missingIsrael:result.missingIsrael,missingAssigned:result.missing.length}));return;}
  for(const p of result.players)assert.deepEqual(p.keys,[p.expected],p.name+' must use the database club, with no stale competition entry');
  assert.deepEqual(result.missingIsrael,[],'Every published Israeli registration must appear at its assigned club');
  assert.deepEqual(result.missing,[],'All assigned catalogue players must remain reachable on a matchup roster');
+ assert.deepEqual(result.numberErrors,[],'Every published Israeli jersey number appears without a manual entry');
+ assert(result.officialNumberCount>=200);
+ const rishon=await page.evaluate(async()=>{
+  const row=EuroScoutIsrael.data.roster.find(r=>r.name==='Denver Jones'),p=player(row.id),key=EuroScoutIsrael.key(p);
+  await saveRec(p,{jerseyNumbers:{['2026/27|'+key]:''},report:JSON.stringify({nOff:'Keep the original scouting note'})});
+  STATE.scouting.a=canonKey('il|RIS');STATE.scouting.b=key;STATE.view='scouting';render();
+  return EuroScoutIsrael.data.roster.filter(r=>r.teamId==='2122').map(r=>({name:r.name,number:r.number}));
+ });
+ const rishonRows=page.locator('.mx-col[data-slot=a] .rosterRow');assert.equal(await rishonRows.count(),rishon.length);
+ for(const p of rishon)assert.equal(await rishonRows.filter({hasText:p.name}).locator('.rrNum').textContent(),p.number,p.name+' uses the official jersey');
+ const denver=()=>page.locator('.mx-col[data-slot=b] .rosterRow').filter({hasText:'Denver Jones'});
+ assert.equal(await denver().locator('.rrNum').textContent(),'2','A legacy saved blank cannot mask the official number');
+ await denver().click();
+ for(const [input,expected] of [['7','7'],['','2']]){
+  await page.locator('#liveNumber').click();await page.locator('#jerseyForm input[name=jersey]').fill(input);
+  assert((await page.locator('#jerseyForm').textContent()).includes('Leave empty to use the official roster number'));
+  await page.locator('#jerseyForm button[type=submit],#jerseyForm button.primary').click();
+  await page.waitForFunction(()=>!document.getElementById('jerseyForm'));
+  assert.equal(await denver().locator('.rrNum').textContent(),expected);
+ }
+ assert.equal(await page.evaluate(()=>parseReport(recOf(player(EuroScoutIsrael.data.roster.find(r=>r.name==='Denver Jones').id)).report).nOff),'Keep the original scouting note');
  await page.evaluate(()=>{
   const session={id:'keep-saved-club-aliases',gameDate:'2026-12-28',a:{key:'il|HOL',name:'Hapoel Holon'},b:{key:'il|RMG',name:'Maccabi Ramat Gan'},competition:{id:'il',name:'Israeli Super League'},players:[],scoreA:'0',scoreB:'0',mode:'Video'};
   localStorage.setItem('euroscout:session:active:v1',JSON.stringify(session));window.__savedMatchup=JSON.stringify(session);
@@ -69,5 +91,5 @@ const root=path.resolve(__dirname,'..'),baseline=process.argv.includes('--baseli
  });
  assert.deepEqual(manual,{moved:true,old:false,free:false,retired:false,restored:true,waitsForIsrael:true,statsUntouched:true,sessionKeysPreserved:true});
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({passed:true,...result,manual,savedMatchupAndNotesPreserved:true,externalRequestsBlocked:true}));
+ console.log(JSON.stringify({passed:true,...result,rishonPlayers:rishon.length,emptyNumberUsesOfficial:true,manualNumberOverridesAndReset:true,manual,savedMatchupAndNotesPreserved:true,externalRequestsBlocked:true}));
  }finally{await browser.close();}})().catch(e=>{console.error(e.stack);process.exitCode=1;});
