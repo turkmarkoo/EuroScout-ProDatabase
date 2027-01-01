@@ -13,7 +13,7 @@ assert.match(live,/getBoundingClientRect\(\)\.top.*--matchup-workspace/,'workspa
 assert.match(css,/main#app\{height:var\(--matchup-workspace/,'the matchup must fit below all page chrome');
 assert.match(css,/\.mx-col\{[^}]*max-height:100%[^}]*contain:layout/);
 assert.match(css,/\.rosterList\{[^}]*height:100%[^}]*overflow-y:scroll/);
-const source=html.slice(html.indexOf('let CORE_FULL_PROMISE='),html.indexOf('function loadCoreEnrichmentScripts()'));
+const source=html.slice(html.indexOf('let CORE_BROWSE_PROMISE='),html.indexOf('function loadCoreEnrichmentScripts()'));
 let appended=[];const events=[];
 const context={STATE:{data:null},window:{dispatchEvent:e=>events.push(e.type)},document:{querySelector:()=>null,createElement:()=>({}),head:{appendChild:node=>{appended.push(node.src);queueMicrotask(()=>node.onload());}}},Event:class Event{constructor(type){this.type=type;}},Map,Promise,console};
 vm.createContext(context);vm.runInContext(source,context);

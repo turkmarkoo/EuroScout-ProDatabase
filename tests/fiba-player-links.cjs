@@ -30,7 +30,9 @@ const live=fs.readFileSync('euroscout-live-notes.js','utf8'),helpers=live.slice(
 const fixturePlayer={id:'profile',name:'Registered Player',born:2000},manual={};
 const x={window:{},Map,Set,fold:s=>String(s||'').toLowerCase(),gid:p=>p.id,canonKey:k=>k,officialRosterRow:()=>null,next26Get:()=>manual,next26bGet:()=>({}),autoAppliedGet:()=>({}),assignPool:()=>[fixturePlayer],allPlayersEvery:()=>[fixturePlayer],manual26Key:()=>manual.profile||null,effective26keys:()=>['other|club'],allClubs:()=>[],officialDirectories:()=>[{teams:[{id:'fiba-team',key:'bcl26|TST',currentKey:'bcl26|TST'}],roster:[{teamId:'fiba-team',ids:['profile']}]}]};
 vm.createContext(x);vm.runInContext(helpers+';this.build=buildClubIndex;this.same=sameRosterPerson;',x);
-assert.equal(x.build().get('bcl26|TST').length,1,'Domestic assignments cannot suppress an international registration');
+assert.equal(x.build().get('other|club').length,1,'Matchup follows the database current-club assignment');
+assert.equal(x.build().has('bcl26|TST'),false,'An older international registration cannot relocate an assigned player');
+x.effective26keys=()=>[];assert.equal(x.build().get('bcl26|TST').length,1,'Official registrations still fill an unknown current assignment');
 manual.profile='manual|choice';x.effective26keys=()=>['manual|choice'];assert.equal(x.build().has('bcl26|TST'),false,'Explicit manual assignments remain authoritative');
 assert.equal(x.same({id:'a',name:'Same Player',born:2000,dob:'2000-01-01'},{id:'b',name:'Same Player',born:2000,dob:'2000-01-02'}),false,'A full DOB conflict cannot be hidden by visual roster deduplication');
 console.log('PASS competition-specific roster visibility, manual assignments and full DOB conflicts.');
