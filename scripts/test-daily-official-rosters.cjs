@@ -31,4 +31,6 @@ const live=fs.readFileSync('euroscout-live-notes.js','utf8');let saved='';Object
 for(const name of ['numberKey','jerseyRecords','jerseyNumbers','storedShirt','officialRosterRow','shirt']){const line=live.split('\n').find(l=>l.startsWith('function '+name+'('));vm.runInContext(line,context);}
 const selected={...original,_liveClub:'bbl|NEW'};assert.equal(context.shirt(selected),'0');saved='42';assert.equal(context.shirt(selected),'42');saved='00';assert.equal(context.shirt(selected),'00');
 const changed=structuredClone(pack);changed.checked='2027-01-03T10:00:00Z';changed.roster[0].number='7';api.apply(raw,[changed]);saved='';assert.equal(context.shirt(selected),'7','daily refresh must invalidate jersey lookup');
+const earlier=structuredClone(changed),later=structuredClone(changed);earlier.checked='2027-01-04T21:00:00+01:00';later.checked='2027-01-04T20:30:00Z';earlier.roster[0].number='5';later.roster[0].number='6';
+api.apply(raw,[earlier,later]);assert.equal(api.current(original,'bbl|NEW').number,'6','roster freshness must compare instants across time zones');
 console.log('Official roster identity, no-game registrations, manual overrides, stats preservation and matchup jersey refresh passed.');

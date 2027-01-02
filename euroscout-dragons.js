@@ -377,5 +377,5 @@ function finish(raw){
  for(const league of raw.leagues||[])for(const player of league.players||[])if(player.statisticsCoverage?.partial)for(const key of ['astto','ts','efg','ftr','r3a','pps','pts40','reb40','ast40','stl40','blk40','tov40'])player[key]=null;
  renderBadge();
 }
-window.EuroScoutDragons={apply,preload,refresh,ncaaStats,generated:()=>feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,refreshRosterClubAliases,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
+window.EuroScoutDragons={apply,preload,refresh,ncaaStats,generated:()=>feed?.statsGenerated||feed?.generated||'',link,key,clubKey:k=>clubAliases.get(k)||null,clubPairs:()=>[...verifiedClubPairs],recordLinks:()=>links.filter(([source])=>source.startsWith('dragons-')),finish,connectData,refreshRosterClubAliases,resolve,fetchLocal,fixtures(){return reader()&&feed?feed.fixtures:[];},active(){return !!(reader()&&feed);}};
 })();

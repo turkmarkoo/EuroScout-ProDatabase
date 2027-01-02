@@ -14,7 +14,7 @@ function apply(raw,packs){
  // statistics attached without allowing a newer stats timestamp to erase a roster.
  const chosen=new Map(),official=p=>p.membershipEvidence==='official_roster'||p.complete===true;
  for(const p of packs){const old=chosen.get(p.id);if(!old){chosen.set(p.id,p);continue;}
-  const preferred=official(p)!==official(old)?(official(p)?p:old):String(p.checked||'')>=String(old.checked||'')?p:old;
+  const preferred=official(p)!==official(old)?(official(p)?p:old):(Date.parse(p.checked)||0)>=(Date.parse(old.checked)||0)?p:old;
   chosen.set(p.id,{...preferred,stats:preferred.stats?.length?preferred.stats:(preferred===p?old.stats:p.stats)||[],pastPlayers:[...(old.pastPlayers||[]),...(p.pastPlayers||[])]});
  }
  packs=[...chosen.values()];
