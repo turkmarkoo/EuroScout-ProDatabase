@@ -1,19 +1,27 @@
 /* Protected 2026/27 rosters from league and federation sources. */
 (function(){
 'use strict';
-const season='2026/27', leagueIds={lba:'dragons-ita-',sbl:'dragons-swe-',fin:'dragons-fin-',hun:'dragons-hun-',bnxt:'dragons-bnxt-',enbl:'dragons-enbl-',aba2:'dragons-aba2-',denmark:'dragons-den-',slovakia:'dragons-svk-',nbl:'dragons-aus-',britain:'dragons-gbr-',cebl:'dragons-cebl-',bul:'dragons-bul-',lnb:'dragons-fra-',elite2:'dragons-fra2-',swiss:'dragons-sui-',cze:'dragons-cze-',elb:'dragons-lebl-'};
+const season='2026/27', leagueIds={euroleague:'dragons-el-',eurocup:'dragons-ec-',bbl:'dragons-bbl-',il:'dragons-isr-',plk:'dragons-pol-',aba:'dragons-aba-',acb:'dragons-acb-',vtb:'dragons-vtb-',lkl:'dragons-lkl-',slo:'dragons-otp-',lba:'dragons-ita-',sbl:'dragons-swe-',fin:'dragons-fin-',hun:'dragons-hun-',bnxt:'dragons-bnxt-',enbl:'dragons-enbl-',aba2:'dragons-aba2-',denmark:'dragons-den-',slovakia:'dragons-svk-',nbl:'dragons-aus-',britain:'dragons-gbr-',cebl:'dragons-cebl-',bul:'dragons-bul-',lnb:'dragons-fra-',elite2:'dragons-fra2-',swiss:'dragons-sui-',cze:'dragons-cze-',elb:'dragons-lebl-'};
 const secondary=new Set(['enbl','aba2']);
-let directories=[], players=new Map(), registrations=new Map();
+let directories=[], players=new Map(), registrations=new Map(), registeredNames=new Map();
 
 function apply(raw,packs){
  // A dated public directory fills the league gap without bypassing the
  // blocked collector. A later connected roster pack takes precedence.
  packs=[...(packs||[])];
  if(window.EUROSCOUT_ESTLAT_ROSTERS&&!packs.some(p=>p.id==='elb'))packs.push(window.EUROSCOUT_ESTLAT_ROSTERS);
+ // Complete registrations outrank appearance-only supplements. Keep their
+ // statistics attached without allowing a newer stats timestamp to erase a roster.
+ const chosen=new Map(),official=p=>p.membershipEvidence==='official_roster'||p.complete===true;
+ for(const p of packs){const old=chosen.get(p.id);if(!old){chosen.set(p.id,p);continue;}
+  const preferred=official(p)!==official(old)?(official(p)?p:old):String(p.checked||'')>=String(old.checked||'')?p:old;
+  chosen.set(p.id,{...preferred,stats:preferred.stats?.length?preferred.stats:(preferred===p?old.stats:p.stats)||[],pastPlayers:[...(old.pastPlayers||[]),...(p.pastPlayers||[])]});
+ }
+ packs=[...chosen.values()];
  const leagues=new Map(raw.leagues.map(l=>[l.meta.id,l]));
  const original=new Map(raw.leagues.flatMap(l=>l.players).map(p=>[p.id,p]));
  const names=new Map(),biographies=new Map();
- directories=[];players=new Map();registrations=new Map();
+ directories=[];players=new Map();registrations=new Map();registeredNames=new Map();
  if(!packs?.length)return;
  for(const league of raw.leagues){
   league.players=league.players.filter(p=>!p._leagueRosterOnly);
@@ -41,7 +49,10 @@ function apply(raw,packs){
    const nameMatches=[...oldTeams.values()].filter(t=>[t.name,t.city,...t.aliases||[]].some(n=>n&&normName(n)===normName(team.name)));
    const old=oldTeams.get(team.code)||(nameMatches.length===1?nameMatches[0]:null);
    const code=old?.code||team.code;
-   team={...team,code,key:team.key||pack.id+'|'+code};
+   // A source's numeric team ID is not a new catalogue club. When a published
+   // name resolves to an existing team, use that team's actual catalogue code.
+   const key=old&&(!team.key||team.key===pack.id+'|'+team.code)?pack.id+'|'+code:team.key||pack.id+'|'+code;
+   team={...team,code,key};
    const aliases=[...new Set([old?.name,...old?.aliases||[],...team.aliases||[]].filter(n=>n&&n!==team.name))];
    oldTeams.set(team.code,{...old,...team,aliases,country:team.country||old?.country||pack.country,league:pack.id});
    return [team.id,{...team,aliases}];
@@ -70,7 +81,8 @@ function apply(raw,packs){
     const p=original.get(link.id);
     return p&&normName(p.name)===normName(link.name)&&normName(p.teamName)===normName(link.priorClub)?[p]:[];
    });
-   const direct=source.linkedEuroScoutId?original.get(source.linkedEuroScoutId):pack.id==='aba2'?original.get('aba-'+officialId):providerMatches[0]||reviewed[0]||null;
+   const stable=(source.catalogueIds||[]).map(id=>original.get(id)).filter(p=>p&&(!source.born||!p.born||Number(source.born)===Number(p.born))&&(!source.birthDate||!(p.birthDate||p.dob)||source.birthDate===(p.birthDate||p.dob)));
+   const direct=source.linkedEuroScoutId?original.get(source.linkedEuroScoutId):pack.id==='aba2'?original.get('aba-'+officialId):stable[0]||providerMatches[0]||reviewed[0]||null;
    const compatibleDirect=direct&&(!source.born||!direct.born||Number(direct.born)===Number(source.born))&&(!source.birthDate||!(direct.birthDate||direct.dob)||(direct.birthDate||direct.dob)===source.birthDate);
    const exact=[...new Map([source.name,...source.nameAliases||[]].map(normName).filter(Boolean).flatMap(name=>names.get(name)||[]).map(p=>[p.id,p])).values()];
    const compatible=exact.filter(p=>!source.birthDate||!(p.birthDate||p.dob)||(p.birthDate||p.dob)===source.birthDate);
@@ -83,12 +95,12 @@ function apply(raw,packs){
    // Stable federation IDs can still attach the historical Bulgarian record.
    if((pack.id==='bul'||pack.id==='elb')&&source.identityReview)matches=[];
    const possibleMatches=matches.map(p=>p.id);
-   if((pack._privateSupplement||pack.id==='elb')&&matches.length>1&&new Set(matches.map(p=>typeof gid==='function'?gid(p):p.id)).size>1){
+   if(matches.length>1&&new Set(matches.map(p=>typeof gid==='function'?gid(p):p.id)).size>1){
     const exactDates=matches.filter(p=>source.birthDate&&(p.birthDate||p.dob)===source.birthDate);
     matches=exactDates.length===1?exactDates:[];
    }
    const providerIds=providerMatches.filter(p=>(!source.born||!p.born||Number(source.born)===Number(p.born))&&(!source.birthDate||!(p.birthDate||p.dob)||(p.birthDate||p.dob)===source.birthDate)).map(p=>p.id);
-   const ids=[...new Set([...(compatibleDirect?[direct.id]:[]),...providerIds,...matches.map(p=>p.id),id])];
+   const ids=[...new Set([...(compatibleDirect?[direct.id]:[]),...stable.map(p=>p.id),...providerIds,...matches.map(p=>p.id),id])];
    if(pack.id==='bul')for(const linkedId of ids){
     const base=original.get(linkedId);if(!base)continue;
     const updated={...base,...biographies.get(linkedId)};
@@ -101,7 +113,7 @@ function apply(raw,packs){
     updated.nativeName=source.nativeName;updated.nameAliases=source.nameAliases;
     biographies.set(linkedId,updated);
    }
-   const record={...source,ids,possibleMatches:matches.length?[]:possibleMatches,teamKey:team?.key,teamName:team?.name,league:pack.id};
+   const record={...source,ids,possibleMatches:matches.length?[]:possibleMatches,teamKey:team?.key,teamName:team?.name,league:pack.id,checkedAt:pack.checked};
    league.players.push({id,code:id,name:source.name,league:pack.id,team:team?.code||'',teamName:team?.name,
     born:source.born,birthDate:source.birthDate,height:source.height,weight:source.weight,country:source.country,pos:source.pos,role:source.role,
     nativeName:source.nativeName,nameAliases:source.nameAliases,nameSource:source.nameSource,
@@ -111,6 +123,7 @@ function apply(raw,packs){
    players.set(pack.id+'|'+officialId,record);
    if(active.length===1&&team){
     roster.push(record);
+    for(const name of new Set([record.name,...record.nameAliases||[]].map(normName).filter(Boolean))){if(!registeredNames.has(name))registeredNames.set(name,[]);registeredNames.get(name).push(record);}
     if(packSeason===season)for(const id of ids)addRegistration(id,record);
    }
   }
@@ -125,12 +138,23 @@ function apply(raw,packs){
 function currentRows(p){
  if(!p)return [];
  const rows=new Set();
- for(const id of [p.id,p.linkedEuroScoutId,...(p._grp||[]).map(r=>r.id)])for(const row of registrations.get(id)||[])rows.add(row);
+ const ids=typeof recordIds==='function'?recordIds(p):[p.id,...(p._grp||[]).map(r=>r.id)];
+ for(const id of [...ids,p.linkedEuroScoutId])for(const row of registrations.get(id)||[])rows.add(row);
  return [...rows];
 }
 function current(p,club){
  const rows=currentRows(p);
- if(club)return rows.find(row=>canonKey(row.teamKey)===canonKey(club))||null;
+ if(club){
+  let matches=rows.filter(row=>canonKey(row.teamKey)===canonKey(club));
+  // An intentional solo profile or a saved merge alias can keep its own note
+  // identity. A unique published name/birth-year match inside this exact club
+  // may supply its jersey without creating a merge or changing its assignment.
+  if(!matches.length&&p){const dob=p.birthDate||p.dob,born=Number(p.born||p.birthYear||String(dob||'').slice(0,4));
+   if(born)matches=(registeredNames.get(normName(p.name))||[]).filter(row=>canonKey(row.teamKey)===canonKey(club)&&Number(row.born)===born&&(!dob||!row.birthDate||dob===row.birthDate)&&(!p.height||!row.height||Math.abs(Number(p.height)-Number(row.height))<=5));
+   if(new Set(matches.map(row=>row.birthDate).filter(Boolean)).size>1)matches=[];
+  }
+  return matches.sort((a,b)=>Number(b.number!=null&&b.number!=='')-Number(a.number!=null&&a.number!=='')||(Date.parse(b.checkedAt)||0)-(Date.parse(a.checkedAt)||0))[0]||null;
+ }
  const primary=rows.filter(row=>!secondary.has(row.league));
  const clubs=new Map(primary.map(row=>[canonKey(row.teamKey),row]));
  return clubs.size===1?[...clubs.values()][0]:null;
